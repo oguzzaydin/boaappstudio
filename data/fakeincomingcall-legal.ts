@@ -417,6 +417,26 @@ export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
 /* -------------------------------------------------------------------------- */
 
 export const fakeIncomingCallTr: Partial<AppData> = {
+  screenshots: [
+    "/screenshots/fake-incoming-call/tr/1.webp",
+    "/screenshots/fake-incoming-call/tr/2.webp",
+    "/screenshots/fake-incoming-call/tr/3.webp",
+    "/screenshots/fake-incoming-call/tr/4.webp",
+    "/screenshots/fake-incoming-call/tr/5.webp",
+    "/screenshots/fake-incoming-call/tr/6.webp",
+    "/screenshots/fake-incoming-call/tr/7.webp",
+    "/screenshots/fake-incoming-call/tr/8.webp"
+  ],
+  screenshotAlts: [
+    "Ortamdan kibarca çık, tek dokunuşla. Tam ihtiyacın olduğunda gerçekçi bir arama.",
+    "Telefonunun kendi arama ekranı gibi. 14 arama stili ya da telefona uyum sağlayan Otomatik.",
+    "10 saniyede çıkış yolu. Ertele'ye dokun, arama kısa bir geri sayımla gelir.",
+    "Çıkışını önceden planla. Hızlı süreler ya da belirli bir saat. İstediğin an iptal et.",
+    "Açınca bir ses konuşur. Cevaplayınca kısa bir ses kaydı çalar.",
+    "Ana ekrandan tek dokunuşla başlat. Ana ekran widget'ı ya da Arka Plana Dokunma ayarları.",
+    "Kim arasın, sen seç. Hazır arayanlar ya da kendi adın ve fotoğrafın.",
+    "Temiz bir çıkış için her şey hazır. Görünüm, izinler ve daha fazlası için ayarlar."
+  ],
   tagline: "Sıkıcı ortamlardan kurtulmak için gelen arama simüle edin.",
   description:
     "Fake Incoming Call - Prank, arayan adı, zil sesi ve gecikmeyi özelleştirerek gerçekçi bir gelen arama simüle etmenizi sağlar. Planlanmış aramayı çalmadan önce iptal edebilirsiniz; arama sırasında reklam gösterilmez. Sıkıcı veya garip ortamlardan eğlenceli bir şekilde çıkmanız için yalnızca eğlence amacıyla tasarlanmıştır.",

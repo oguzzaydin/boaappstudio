@@ -13,14 +13,18 @@ export const rollbyeTr: Partial<AppData> = {
     "/screenshots/rollbye/tr/4.webp",
     "/screenshots/rollbye/tr/5.webp",
     "/screenshots/rollbye/tr/6.webp",
+    "/screenshots/rollbye/tr/7.webp",
+    "/screenshots/rollbye/tr/8.webp"
   ],
   screenshotAlts: [
-    "Kaydır, tut ya da sil. Sağa tut. Sola Silme Kutusu.",
-    "Ay ay temizle. Kitaplık ilerlemeni net gör.",
-    "Silmeden önce gözden geçir. Android 11 ve sonrası: önce Çöp Kutusu'na gider.",
-    "Ekran görüntüleri, büyük videolar ve daha fazlası. Benzer ve bulanık fotoğraf araçları Premium'da.",
-    "Ne kadar yer açtığını gör. Her ayın özeti net ve sakin.",
-    "Fotoğrafların cihazında kalır. Hesap gerekmez.",
+    "Galerini temizle, anıların kalsın. Sağa kaydır tut, sola Silme Kutusu'na ekle.",
+    "Kaydırma sınırı yok. Kaydırmak ve silmek için Premium gerekmez.",
+    "Sen onaylamadan hiçbir şey silinmez. Sonra Çöp Kutusu'nda yaklaşık 30 gün kalır (Android 11 ve sonrası).",
+    "Ay ay ilerle. Kaldığın yerden devam et.",
+    "Ne kadar yer açacağını gör. Her ay bir özete eklenir.",
+    "En çok yer kaplayanları bul. Ekran görüntüleri ve büyük videolar gruplu.",
+    "Fotoğrafların telefonunda kalır. Hesap yok. Yükleme yok.",
+    "Gönül rahatlığıyla temizle. Hatırlatıcı, görünüm ve izin ayarları."
   ],
   monetization: "Ücretsiz • isteğe bağlı Premium",
   adNote:

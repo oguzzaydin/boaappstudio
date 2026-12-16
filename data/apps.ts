@@ -83,14 +83,14 @@ export const apps: AppData[] = [
       "/screenshots/fake-incoming-call/8.webp"
     ],
     screenshotAlts: [
-      "Incoming call from Mom on a phone, with Remind Me, Message, Decline, and a highlighted Accept button. The headline reads: Need a way out? Let your phone ring.",
-      "Fake Call home screen with caller Mom, a Call now button, timers for 5 seconds, 10 seconds, 30 seconds, and 1 minute, and Schedule later. The headline reads: One tap and it rings.",
-      "Schedule screen for Mom with a 30 second timer selected, and a card that says the call is coming up in 6 seconds. The headline reads: Set a timer, cancel anytime.",
-      "Settings screen with Shake to call and Volume trigger switched on, plus System, Light, and Dark appearance choices. The headline reads: Start with a shake or volume keys.",
-      "Caller library with scenarios for Mom pickup, Boss meeting, Courier, Doctor reminder, Friend pickup, and Neighbor. The headline reads: Choose who is calling.",
-      "Caller settings with the name Mom, a Select Contact button, a phone number field, call sound switched on, and a ringtone choice, next to photos labeled Mom, Boss, and Bestie. The headline reads: Any name, photo or ringtone.",
-      "Answered call with Mom at 4 seconds, and a calm pickup line: Hi, can you step outside for a minute? The headline reads: Answer, and a voice speaks.",
-      "Call screen theme picker with Auto match and several layout thumbnails. The headline reads: Looks like your phone's call screen. The line under it says: Auto match, or pick one of 14 layouts."
+      "Your polite way out, one tap away. A realistic call screen, right when you need it.",
+      "Looks like your phone's own call screen. 14 call styles, or Auto match to your phone.",
+      "Out of there in 10 seconds. Tap Nix and the call follows a short countdown.",
+      "Plan your exit in advance. Quick timers or an exact time. Cancel anytime.",
+      "No awkward silence on the line. A short voice line plays when you answer.",
+      "Start it from your home screen. Home-screen widget or Back Tap settings.",
+      "Choose who calls you. Ready-made callers, or your own name and photo.",
+      "Everything for a clean exit. Settings for appearance, permissions and more."
     ],
     storeLinks: {
       googlePlay: "https://play.google.com/store/apps/details?id=com.boaapps.fakeincomingcall",
@@ -251,18 +251,22 @@ export const apps: AppData[] = [
       "/screenshots/rollbye/3.webp",
       "/screenshots/rollbye/4.webp",
       "/screenshots/rollbye/5.webp",
-      "/screenshots/rollbye/6.webp"
+      "/screenshots/rollbye/6.webp",
+      "/screenshots/rollbye/7.webp",
+      "/screenshots/rollbye/8.webp"
     ],
     screenshotAlts: [
-      "Swipe to keep or delete. Right keeps. Left adds to Delete Box.",
-      "Clean month by month. See progress across your library.",
-      "Review before you delete. Android 11+: items go to Trash first.",
-      "Find screenshots, large videos, and more. Similar and blurry tools are Premium.",
-      "See what you freed. Clear totals after each month.",
-      "Your photos stay on your device. No account needed."
+      "Clean your gallery. Keep every memory. Right keeps, left goes to the Delete Box.",
+      "No swipe limits. Swiping and deleting never need Premium.",
+      "Nothing goes until you say OK. Then Trash keeps it about 30 days (Android 11+).",
+      "One month at a time. Pick up right where you left off.",
+      "See how much you will clear. Each month adds until a summary.",
+      "Find what takes the most space. Screenshots and large videos, grouped.",
+      "Your photos stay on your phone. No account. No uploads.",
+      "Tidy up with confidence. Settings for reminders, appearance and permissions."
     ],
     storeLinks: {
-      googlePlay: "#",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.boaapps.rollbye",
       appStore: "#"
     },
     monetization: "Free • optional Premium",

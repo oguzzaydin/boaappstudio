@@ -6,7 +6,7 @@ import { faqNode, organizationJsonLd, pageMetadata, websiteJsonLd } from "@/lib/
 
 export const metadata = pageMetadata({
   title: "Boa Apps Studio – Privacy-Focused Mobile Apps",
-  description: "Transparent, privacy-focused mobile apps from Boa Apps Studio, including Fake Incoming Call - Prank.",
+  description: "Transparent, privacy-focused mobile apps from Boa Apps Studio, including Fake Incoming Call - Prank and Rollbye.",
   path: "/",
   absoluteTitle: true,
 });
