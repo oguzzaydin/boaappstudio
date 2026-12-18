@@ -1,6 +1,7 @@
 import type { AppData } from "./apps";
 import type { LegalLocale } from "./rollbye-legal";
 import { FIC_APP_ID, fakeIncomingCallTr } from "./fakeincomingcall-legal";
+import { CENGEL_APP_ID, cengelTr } from "./cengel-bulmaca-legal";
 
 export const rollbyeTr: Partial<AppData> = {
   tagline: "Kaydırarak Temizle",
@@ -156,6 +157,9 @@ export function applyAppLocale(app: AppData, locale: LegalLocale): AppData {
   }
   if (locale === "tr" && app.id === FIC_APP_ID) {
     return { ...app, ...fakeIncomingCallTr };
+  }
+  if (locale === "tr" && app.id === CENGEL_APP_ID) {
+    return { ...app, ...cengelTr };
   }
   return app;
 }

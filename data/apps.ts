@@ -402,6 +402,147 @@ export const apps: AppData[] = [
     locales: ["en", "tr"]
   },
 
+  {
+    id: "cengel-bulmaca",
+    name: "Çengel Bulmaca: Günlük Kelime",
+    tagline: "Turkish daily crossword puzzle game",
+    description:
+      "Çengel Bulmaca: Günlük Kelime brings the classic Turkish newspaper crossword to your phone. Solve 123 handcrafted puzzles, play the puzzle of the day, keep your daily streak, and zoom in to read the clues. The game works offline.",
+    version: "1.0.0",
+    icon: "/icons/cengel-bulmaca.png",
+    screenshots: [
+      "/screenshots/cengel-bulmaca/tr/1.webp",
+      "/screenshots/cengel-bulmaca/tr/2.webp",
+      "/screenshots/cengel-bulmaca/tr/3.webp",
+      "/screenshots/cengel-bulmaca/tr/4.webp",
+      "/screenshots/cengel-bulmaca/tr/5.webp",
+      "/screenshots/cengel-bulmaca/tr/6.webp"
+    ],
+    screenshotAlts: [
+      "Newspaper crossword in your pocket. Large newspaper pages, playable offline.",
+      "Solve puzzles along the way. A puzzle path that moves forward level by level.",
+      "Large pages in three difficulties. Easy, Medium, and Hard newspaper puzzles.",
+      "Zoom in and read the clue easily. Arrows show the direction of the word.",
+      "Grow your streak every day. Puzzle of the day and daily streak.",
+      "Handwriting and dark theme. Choose what you like in Settings."
+    ],
+    storeLinks: {
+      googlePlay: "#",
+      appStore: "#"
+    },
+    monetization: "Free • optional Pro",
+    adNote:
+      "Rewarded ads are shown only when you choose to watch one for a hint. Optional Pro (yearly subscription or one-time lifetime unlock) removes ads and unlocks unlimited hints.",
+    privacyPolicy: "/apps/cengel-bulmaca/privacy",
+    termsUrl: "/apps/cengel-bulmaca/terms",
+    deleteDataUrl: "/apps/cengel-bulmaca/delete-data",
+    features: [
+      "123 handcrafted Turkish crossword puzzles",
+      "Puzzle of the day and daily streak",
+      "Easy, Medium, and Hard newspaper-size pages",
+      "A puzzle path that moves forward level by level",
+      "Zoom in to read clues; arrows show the word direction",
+      "Handwriting font and dark theme",
+      "Play offline; progress stays on your device",
+      "Optional Pro: ad-free play and unlimited hints"
+    ],
+    lastUpdated: "December 18, 2026",
+    packageName: "com.boaapps.cengel",
+    collectionLimits:
+      "Puzzle progress, puzzle states, streaks, and settings are stored only on your device. There is no account, no sign-in, and no Boa Apps Studio backend or user database. The app does not request contacts, precise location, camera, or photo library access.",
+    dataUsageNote:
+      "We respect your privacy. Your puzzle progress and settings stay on your device, and there is no account. Advertising data may be processed by Google AdMob for rewarded hint ads; where required, consent is requested first. Purchases are processed by Apple or Google Play and validated with RevenueCat.",
+    advertisingIntro:
+      "To keep the app free, we use rewarded ads from Google AdMob. A rewarded ad is shown only when you choose to watch one to get a hint. Pro removes ads.",
+    advertisingServices: [
+      {
+        name: "Google AdMob",
+        description:
+          "We use Google AdMob to show rewarded hint ads, only when you choose to watch one. AdMob may process the advertising identifier (on iOS the IDFA only if you allow tracking in Apple’s App Tracking Transparency prompt), advertising data, device and app information, approximate location derived from your IP address, and diagnostics. Where required, the Google UMP consent form is shown before ads are requested."
+      }
+    ],
+    childrenPrivacyNote:
+      "Çengel Bulmaca: Günlük Kelime is a puzzle game for a general audience and is not directed at children under 13. We do not knowingly collect personal data from children under 13. If you believe a child under 13 has provided personal data through the app, contact us and we will help delete it. We do not sell, rent, or trade your personal data to third parties.",
+    privacyHighlights: [
+      {
+        icon: "Smartphone",
+        title: "Progress Stays on Device",
+        description:
+          "Puzzle progress, streaks, and settings are stored only on your phone.",
+        color: "emerald"
+      },
+      {
+        icon: "Shield",
+        title: "No Account Required",
+        description:
+          "The game does not ask you to create an account or sign in.",
+        color: "blue"
+      },
+      {
+        icon: "CheckCircle",
+        title: "Ads Only When You Choose",
+        description:
+          "Rewarded ads appear only when you choose to watch one for a hint. Pro removes ads.",
+        color: "purple"
+      }
+    ],
+    dataCollection: [
+      {
+        icon: "Smartphone",
+        title: "Game data on your device",
+        description:
+          "Puzzle progress, puzzle states, streaks, and settings are stored only on your device and are not sent to Boa Apps Studio."
+      },
+      {
+        icon: "Ad",
+        title: "Advertising Data",
+        description:
+          "Google AdMob may process the advertising identifier and technical data when rewarded hint ads are used. Consent is requested first where required."
+      },
+      {
+        icon: "Database",
+        title: "Purchases",
+        description:
+          "Optional Pro purchases (yearly subscription or lifetime unlock) are processed by Apple or Google Play and validated with RevenueCat using an anonymous app user ID. Your card details never reach us."
+      }
+    ],
+    applicationCategory: "GameApplication",
+    operatingSystem: "ANDROID, IOS",
+    ogImage: "/og/cengel-bulmaca.jpg",
+    ogImageAlt:
+      "Çengel Bulmaca feature graphic with the words Her gün bir çengel on a newspaper-style background.",
+    ogImageWidth: 1024,
+    ogImageHeight: 500,
+    faqs: [
+      {
+        question: "Does the game work offline?",
+        answer:
+          "Yes. Puzzles can be solved without an internet connection. An internet connection is needed for ads and purchases."
+      },
+      {
+        question: "Is the game free?",
+        answer:
+          "Yes. The game is free. You can choose to watch a rewarded ad to get a hint. Optional Pro removes ads and unlocks unlimited hints."
+      },
+      {
+        question: "What does Pro include?",
+        answer:
+          "Pro gives ad-free play and unlimited hints. It is available as a yearly subscription or a one-time lifetime unlock, sold by the App Store or Google Play."
+      },
+      {
+        question: "Is my progress stored online?",
+        answer:
+          "No. Your puzzle progress, streaks, and settings stay on your device. There is no account."
+      },
+      {
+        question: "How many puzzles are there?",
+        answer:
+          "The game includes 123 handcrafted Turkish crossword puzzles in Easy, Medium, and Hard difficulties, plus a puzzle of the day."
+      }
+    ],
+    locales: ["en", "tr"]
+  },
+
   // {
   //   id: "fake-low-battery",
   //   name: "Fake Low Battery",

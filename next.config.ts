@@ -48,6 +48,26 @@ const nextConfig: NextConfig = {
         destination: "/apps/fakeincomingcall",
         permanent: true,
       },
+      {
+        source: "/apps/cengelbulmaca",
+        destination: "/apps/cengel-bulmaca",
+        permanent: true,
+      },
+      {
+        source: "/apps/cengelbulmaca/privacy",
+        destination: "/apps/cengel-bulmaca/privacy",
+        permanent: true,
+      },
+      {
+        source: "/apps/cengelbulmaca/terms",
+        destination: "/apps/cengel-bulmaca/terms",
+        permanent: true,
+      },
+      {
+        source: "/apps/cengelbulmaca/delete-data",
+        destination: "/apps/cengel-bulmaca/delete-data",
+        permanent: true,
+      },
     ];
   },
 };

@@ -13,6 +13,10 @@ Apps are free and ad-supported. They do not require an account. Prank apps simul
 - [Rollbye terms of use](https://boaappstudio.com/apps/rollbye/terms)
 - [Rollbye delete data](https://boaappstudio.com/apps/rollbye/delete-data)
 - [Rollbye support](https://boaappstudio.com/apps/rollbye/support)
+- [Çengel Bulmaca: Günlük Kelime](https://boaappstudio.com/apps/cengel-bulmaca): Turkish daily crossword (çengel bulmaca) and newspaper puzzle game with 123 handcrafted puzzles, a puzzle of the day, and a daily streak. It works offline, progress stays on the device, and there is no account. It is free with optional rewarded hint ads. Optional Pro (yearly subscription or lifetime unlock) removes ads and unlocks unlimited hints.
+- [Çengel Bulmaca privacy policy](https://boaappstudio.com/apps/cengel-bulmaca/privacy)
+- [Çengel Bulmaca terms of use](https://boaappstudio.com/apps/cengel-bulmaca/terms)
+- [Çengel Bulmaca delete data](https://boaappstudio.com/apps/cengel-bulmaca/delete-data)
 
 ## Pages
 
