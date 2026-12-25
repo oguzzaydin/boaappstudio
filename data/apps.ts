@@ -111,7 +111,7 @@ export const apps: AppData[] = [
       "Core features work offline",
       "For entertainment purposes only"
     ],
-    lastUpdated: "November 21, 2026",
+    lastUpdated: "December 26, 2026",
     packageName: "com.boaapps.fakeincomingcall",
     collectionLimits:
       "The app does not request permission to read your contacts, call log, precise location, or photo library, and it does not require an account. Callers, schedules, and settings are stored only on your device.",
