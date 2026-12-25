@@ -123,7 +123,7 @@ export const apps: AppData[] = [
       {
         name: "Google AdMob",
         description:
-          "We use Google AdMob to show app-open, interstitial, and (only when you choose) rewarded ads. AdMob may process the advertising ID and technical data. Where required, the Google UMP consent form is shown before ads."
+          "We use Google AdMob to show app-open, interstitial, banner, and (only when you choose) rewarded ads. AdMob may process the advertising ID and technical data. Where required, the Google UMP consent form is shown before ads."
       }
     ],
     childrenPrivacyNote:
