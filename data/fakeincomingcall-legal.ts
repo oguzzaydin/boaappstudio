@@ -176,7 +176,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Reklamlar ve onay",
       paragraphs: [
-        "Ücretsiz sürüm Google AdMob reklamları gösterir: bir uygulama açılış reklamı, arama bittikten sonra gibi doğal geçişlerde geçiş reklamları yalnızca bir öğenin kilidini açmak için izlemeyi seçtiğinizde ödüllü reklamlar ve bazı kullanıcılarda ana ekranda bir banner reklam. Kurulum sırasında ve sahte arama sürerken reklam gösterilmez.",
+        "Ücretsiz sürüm Google AdMob reklamları gösterir: bir uygulama açılış reklamı, arama bittikten sonra gibi doğal geçişlerde geçiş reklamları, yalnızca bir öğenin kilidini açmak için izlemeyi seçtiğinizde ödüllü reklamlar ve bazı kullanıcılarda ana ekranda bir banner reklam. Kurulum sırasında ve sahte arama sürerken reklam gösterilmez.",
         "AdMob; reklamları göstermek, ölçmek, sıklığını sınırlamak ve dolandırıcılığı önlemek için cihazınızın reklam kimliğini, IP adresinizi ve cihazınız ile reklama ilişkin teknik bilgileri işleyebilir. Gerekli olduğu yerlerde (örneğin AEA, Birleşik Krallık ve İsviçre) uygulama, reklam istenmeden önce Google'ın User Messaging Platform (UMP) onay formunu gösterir. Seçiminiz reklamların kişiselleştirilip kişiselleştirilmeyeceğini belirler; onay vermezseniz Google, yasanın izin verdiği yerlerde kişiselleştirilmemiş reklam göstermeye devam edebilir.",
         "Reklam kimliğinizi Android ayarlarından istediğiniz zaman sıfırlayabilir veya silebilirsiniz (cihaza göre Ayarlar > Google > Reklamlar veya Ayarlar > Gizlilik > Reklamlar). \"Reklamları kaldır (ömür boyu)\" ürününü satın alırsanız uygulama hiç reklam istemez.",
       ],
