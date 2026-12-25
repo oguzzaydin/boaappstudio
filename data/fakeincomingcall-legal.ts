@@ -2,7 +2,7 @@ import type { AppData } from "./apps";
 import type { LegalBlock, LegalDoc, LegalLocale } from "./rollbye-legal";
 
 export const FIC_APP_ID = "fakeincomingcall";
-export const FIC_UPDATED = "2026-11-21";
+export const FIC_UPDATED = "2026-12-26";
 
 export const ficLegalPaths = {
   app: "/apps/fakeincomingcall",
@@ -12,8 +12,8 @@ export const ficLegalPaths = {
 } as const;
 
 export const ficLastUpdated: Record<LegalLocale, string> = {
-  en: "November 21, 2026",
-  tr: "21 Kasım 2026",
+  en: "December 26, 2026",
+  tr: "26 Aralık 2026",
 };
 
 export const ficUi = {
@@ -75,7 +75,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Advertising and consent",
       paragraphs: [
-        "The free version shows ads from Google AdMob: an app-open ad, interstitial ads at natural breaks such as after a call ends, and rewarded ads only when you choose to watch one to unlock an item. Ads are not shown during setup or during an active fake call.",
+        "The free version shows ads from Google AdMob: an app-open ad, interstitial ads at natural breaks such as after a call ends, rewarded ads only when you choose to watch one to unlock an item, and, for some users, a banner ad on the home screen. Ads are not shown during setup or during an active fake call.",
         "AdMob may process your device's advertising ID, IP address, and technical information about your device and the ad to show, measure, and limit ads and to prevent fraud. Where required (for example in the EEA, the UK, and Switzerland), the app shows Google's User Messaging Platform (UMP) consent form before ads are requested. Your choice decides whether ads may be personalised; if you do not consent, Google may still show non-personalised ads where the law allows.",
         "You can reset or delete your advertising ID at any time in your Android settings (Settings > Google > Ads, or Settings > Privacy > Ads, depending on your device). If you buy \"Remove ads forever\", the app stops requesting ads altogether.",
       ],
@@ -83,13 +83,13 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Optional purchase: Remove ads forever",
       paragraphs: [
-        "Where available, you can buy a one-time, non-subscription product called \"Remove ads forever\". It removes all ads in the app and does not change any other feature.",
+        "Where available, you can buy a one-time, non-subscription product called \"Remove ads forever\". It removes all ads in the app and unlocks the premium features, such as all call themes, that free users can open by watching an ad.",
       ],
       bullets: [
         "Payment: purchases are processed by Google Play under the Google Play Terms of Service and the Google Privacy Policy. Your card number, bank details, and other payment information never reach us.",
         "Purchase verification: to verify and restore your purchase, the app uses RevenueCat, a service of Venice Labs Inc., acting as our service provider. RevenueCat processes a random, anonymous app user ID created by the app; your purchase data for this app (product ID, purchase token, purchase and refund status, timestamps, store country, currency, and price); and basic technical data (app and OS version, device locale, and the IP address of the request). We do not send your name, email address, contacts, call settings, photos, or advertising ID to RevenueCat. RevenueCat is not a content server: it never receives your callers, schedules, or other app content. RevenueCat privacy policy: https://www.revenuecat.com/privacy",
         "Restore: after a reinstall, the app may silently check with Google Play whether your Google account already owns the purchase. You can also tap \"Restore purchases\" in Settings at any time.",
-        "Refunds: refunds are handled by Google Play under its refund policies. If a purchase is refunded or revoked, ads may return the next time you open the app.",
+        "Refunds: refunds are handled by Google Play under its refund policies. If a purchase is refunded or revoked, ads may return and premium features may lock again the next time you open the app.",
         "Devices without Google Play services (for example Huawei AppGallery builds): the purchase is not offered and RevenueCat is not used.",
       ],
     },
@@ -176,7 +176,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Reklamlar ve onay",
       paragraphs: [
-        "Ücretsiz sürüm Google AdMob reklamları gösterir: bir uygulama açılış reklamı, arama bittikten sonra gibi doğal geçişlerde geçiş reklamları ve yalnızca bir öğenin kilidini açmak için izlemeyi seçtiğinizde ödüllü reklamlar. Kurulum sırasında ve sahte arama sürerken reklam gösterilmez.",
+        "Ücretsiz sürüm Google AdMob reklamları gösterir: bir uygulama açılış reklamı, arama bittikten sonra gibi doğal geçişlerde geçiş reklamları, yalnızca bir öğenin kilidini açmak için izlemeyi seçtiğinizde ödüllü reklamlar ve bazı kullanıcılarda ana ekranda bir banner reklam. Kurulum sırasında ve sahte arama sürerken reklam gösterilmez.",
         "AdMob; reklamları göstermek, ölçmek, sıklığını sınırlamak ve dolandırıcılığı önlemek için cihazınızın reklam kimliğini, IP adresinizi ve cihazınız ile reklama ilişkin teknik bilgileri işleyebilir. Gerekli olduğu yerlerde (örneğin AEA, Birleşik Krallık ve İsviçre) uygulama, reklam istenmeden önce Google'ın User Messaging Platform (UMP) onay formunu gösterir. Seçiminiz reklamların kişiselleştirilip kişiselleştirilmeyeceğini belirler; onay vermezseniz Google, yasanın izin verdiği yerlerde kişiselleştirilmemiş reklam göstermeye devam edebilir.",
         "Reklam kimliğinizi Android ayarlarından istediğiniz zaman sıfırlayabilir veya silebilirsiniz (cihaza göre Ayarlar > Google > Reklamlar veya Ayarlar > Gizlilik > Reklamlar). \"Reklamları kaldır (ömür boyu)\" ürününü satın alırsanız uygulama hiç reklam istemez.",
       ],
@@ -184,13 +184,13 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "İsteğe bağlı satın alma: Reklamları kaldır (ömür boyu)",
       paragraphs: [
-        "Sunulduğu yerlerde, \"Reklamları kaldır (ömür boyu)\" adlı, tek seferlik ve abonelik olmayan bir ürün satın alabilirsiniz. Bu ürün uygulamadaki tüm reklamları kaldırır; diğer özellikleri değiştirmez.",
+        "Sunulduğu yerlerde, \"Reklamları kaldır (ömür boyu)\" adlı, tek seferlik ve abonelik olmayan bir ürün satın alabilirsiniz. Bu ürün uygulamadaki tüm reklamları kaldırır ve ücretsiz kullanıcıların reklam izleyerek açabildiği premium özelliklerin (örneğin tüm arama temaları) kilidini açar.",
       ],
       bullets: [
         "Ödeme: satın alımlar, Google Play Hizmet Şartları ve Google Gizlilik Politikası kapsamında Google Play tarafından işlenir. Kart numaranız, banka bilgileriniz ve diğer ödeme bilgileriniz bize hiçbir zaman ulaşmaz.",
         "Satın alım doğrulaması: satın alımınızı doğrulamak ve geri yüklemek için uygulama, Venice Labs Inc. tarafından sunulan ve bizim adımıza hizmet sağlayıcı (veri işleyen) olarak çalışan RevenueCat'i kullanır. RevenueCat şunları işler: uygulamanın ürettiği rastgele ve anonim bir uygulama kullanıcı kimliği; bu uygulamaya ait satın alma verileriniz (ürün kimliği, satın alma belirteci, satın alma ve iade durumu, zaman damgaları, mağaza ülkesi, para birimi ve fiyat); temel teknik veriler (uygulama ve işletim sistemi sürümü, cihaz dili ve isteğin IP adresi). RevenueCat'e adınızı, e-posta adresinizi, rehberinizi, arama ayarlarınızı, fotoğraflarınızı veya reklam kimliğinizi göndermeyiz. RevenueCat bir içerik sunucusu değildir; arayanlarınızı, planlarınızı veya diğer uygulama içeriğinizi hiçbir zaman almaz. RevenueCat gizlilik politikası: https://www.revenuecat.com/privacy",
         "Geri yükleme: yeniden kurulumdan sonra uygulama, Google hesabınızın bu ürüne zaten sahip olup olmadığını Google Play üzerinden sessizce kontrol edebilir. Ayarlar'daki \"Satın alımları geri yükle\" düğmesini istediğiniz zaman da kullanabilirsiniz.",
-        "İadeler: iadeler, Google Play'in iade politikalarına göre Google Play tarafından yürütülür. Satın alım iade edilir veya iptal edilirse, uygulamayı bir sonraki açışınızda reklamlar geri gelebilir.",
+        "İadeler: iadeler, Google Play'in iade politikalarına göre Google Play tarafından yürütülür. Satın alım iade edilir veya iptal edilirse, uygulamayı bir sonraki açışınızda reklamlar geri gelebilir ve premium özellikler yeniden kilitlenebilir.",
         "Google Play hizmetleri olmayan cihazlar (örneğin Huawei AppGallery sürümleri): satın alma sunulmaz ve RevenueCat kullanılmaz.",
       ],
     },
@@ -275,8 +275,8 @@ export const ficTermsSections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Free, ads, and the optional purchase",
       paragraphs: [
-        "The app is free to download and use and is supported by ads. Where available, you can buy \"Remove ads forever\", a one-time, non-consumable, non-subscription product sold through Google Play. It removes all ads and does not add or lock any other feature. The price is shown in Google Play before you confirm.",
-        "Purchases are tied to the Google account used to buy them and can be restored on a new install with the same account. Payments, cancellations, and refunds are handled by Google Play under the Google Play Terms of Service and refund policies. If a purchase is refunded or revoked, ads may return. Builds distributed outside Google Play (for example on Huawei AppGallery) do not offer the purchase. Nothing in these terms limits any mandatory consumer rights you have under the law of your country.",
+        "The app is free to download and use and is supported by ads. Where available, you can buy \"Remove ads forever\", a one-time, non-consumable, non-subscription product sold through Google Play. It removes all ads and unlocks the premium features, such as all call themes, that free users can open by watching an ad. The price is shown in Google Play before you confirm.",
+        "Purchases are tied to the Google account used to buy them and can be restored on a new install with the same account. Payments, cancellations, and refunds are handled by Google Play under the Google Play Terms of Service and refund policies. If a purchase is refunded or revoked, ads may return and premium features may lock again. Builds distributed outside Google Play (for example on Huawei AppGallery) do not offer the purchase. Nothing in these terms limits any mandatory consumer rights you have under the law of your country.",
       ],
     },
   ],
@@ -301,8 +301,8 @@ export const ficTermsSections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Ücretsiz kullanım, reklamlar ve isteğe bağlı satın alma",
       paragraphs: [
-        "Uygulamayı indirmek ve kullanmak ücretsizdir; uygulama reklamlarla desteklenir. Sunulduğu yerlerde, Google Play üzerinden satılan, tek seferlik, tüketilemeyen ve abonelik olmayan \"Reklamları kaldır (ömür boyu)\" ürününü satın alabilirsiniz. Bu ürün tüm reklamları kaldırır; başka bir özellik eklemez veya kilitlemez. Fiyat, onaylamadan önce Google Play'de gösterilir.",
-        "Satın alımlar, satın almada kullanılan Google hesabına bağlıdır ve aynı hesapla yapılan yeni bir kurulumda geri yüklenebilir. Ödemeler, iptaller ve iadeler Google Play Hizmet Şartları ve iade politikalarına göre Google Play tarafından yürütülür. Satın alım iade edilir veya iptal edilirse reklamlar geri gelebilir. Google Play dışında dağıtılan sürümler (örneğin Huawei AppGallery) satın alma sunmaz. Bu koşulların hiçbir hükmü, ülkenizin hukukundan doğan zorunlu tüketici haklarınızı sınırlamaz.",
+        "Uygulamayı indirmek ve kullanmak ücretsizdir; uygulama reklamlarla desteklenir. Sunulduğu yerlerde, Google Play üzerinden satılan, tek seferlik, tüketilemeyen ve abonelik olmayan \"Reklamları kaldır (ömür boyu)\" ürününü satın alabilirsiniz. Bu ürün tüm reklamları kaldırır ve ücretsiz kullanıcıların reklam izleyerek açabildiği premium özelliklerin (örneğin tüm arama temaları) kilidini açar. Fiyat, onaylamadan önce Google Play'de gösterilir.",
+        "Satın alımlar, satın almada kullanılan Google hesabına bağlıdır ve aynı hesapla yapılan yeni bir kurulumda geri yüklenebilir. Ödemeler, iptaller ve iadeler Google Play Hizmet Şartları ve iade politikalarına göre Google Play tarafından yürütülür. Satın alım iade edilir veya iptal edilirse reklamlar geri gelebilir ve premium özellikler yeniden kilitlenebilir. Google Play dışında dağıtılan sürümler (örneğin Huawei AppGallery) satın alma sunmaz. Bu koşulların hiçbir hükmü, ülkenizin hukukundan doğan zorunlu tüketici haklarınızı sınırlamaz.",
       ],
     },
   ],
@@ -465,7 +465,7 @@ export const fakeIncomingCallTr: Partial<AppData> = {
     {
       name: "Google AdMob",
       description:
-        "Uygulama açılış, geçiş ve (yalnızca siz seçtiğinizde) ödüllü reklamlar göstermek için Google AdMob kullanırız. AdMob reklam kimliğini ve teknik verileri işleyebilir. Gerekli yerlerde reklamlardan önce Google UMP onay formu gösterilir.",
+        "Uygulama açılış, geçiş, banner ve (yalnızca siz seçtiğinizde) ödüllü reklamlar göstermek için Google AdMob kullanırız. AdMob reklam kimliğini ve teknik verileri işleyebilir. Gerekli yerlerde reklamlardan önce Google UMP onay formu gösterilir.",
     },
   ],
   analyticsServices: [
