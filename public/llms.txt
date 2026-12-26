@@ -17,6 +17,11 @@ Apps are free and ad-supported. They do not require an account. Prank apps simul
 - [Çengel Bulmaca privacy policy](https://boaappstudio.com/apps/cengel-bulmaca/privacy)
 - [Çengel Bulmaca terms of use](https://boaappstudio.com/apps/cengel-bulmaca/terms)
 - [Çengel Bulmaca delete data](https://boaappstudio.com/apps/cengel-bulmaca/delete-data)
+- [Walking to You (Sana Yürüyorum)](https://boaappstudio.com/apps/sanayuruyorum): Write a short letter that moves towards its recipient as you walk. The recipient opens it from a link in a browser, without the app. Letters and steps stay on the phone, and there is no account. It is free with optional rewarded ads and an optional Plus subscription. Not yet available in the stores.
+- [Walking to You privacy policy](https://boaappstudio.com/apps/sanayuruyorum/privacy)
+- [Walking to You terms of use](https://boaappstudio.com/apps/sanayuruyorum/terms)
+- [Walking to You delete data](https://boaappstudio.com/apps/sanayuruyorum/delete-data)
+- [Walking to You support](https://boaappstudio.com/apps/sanayuruyorum/support)
 
 ## Pages
 

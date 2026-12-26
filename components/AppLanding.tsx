@@ -32,6 +32,7 @@ const landingCopy = {
         dataUsageDefault:
             "We respect your privacy. This app does not collect precise location data or access your contacts. Advertising IDs may be used for ad relevance.",
         support: "Support",
+        supportPage: "Support page",
         supportIntro: "Found a bug or have a suggestion?",
         responseTime: "Response time: Within 24-48 hours",
         faqIntro: (name: string) => `Answers about ${name}.`,
@@ -56,6 +57,7 @@ const landingCopy = {
         dataUsageDefault:
             "Gizliliğine saygı duyuyoruz. Bu uygulama hassas konum toplamaz ve kişilerine erişmez. Reklam kimlikleri, reklamların ilgisini artırmak için kullanılabilir.",
         support: "Destek",
+        supportPage: "Destek sayfası",
         supportIntro: "Hata mı buldun veya bir önerin mi var?",
         responseTime: "Yanıt süresi: 24-48 saat içinde",
         faqIntro: (name: string) => `${name} hakkında yanıtlar.`,
@@ -73,6 +75,7 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
     const termsHref = localeHref(app.termsUrl ?? `/terms-of-service/${app.id}`, locale);
     const privacyHref = localeHref(app.privacyPolicy, locale);
     const deleteDataHref = app.deleteDataUrl ? localeHref(app.deleteDataUrl, locale) : null;
+    const supportHref = app.supportPageUrl ? localeHref(app.supportPageUrl, locale) : null;
     const softwareApp = appJsonLd(app);
 
     return (
@@ -214,12 +217,18 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
                                 </div>
                                 <h3 className="font-bold text-slate-900">{t.monetization}</h3>
                             </div>
-                            <p className="text-sm text-slate-600 leading-relaxed mb-1">
-                                {t.monetizationP1(app.monetization.toLowerCase())}
-                            </p>
-                            <p className="text-sm text-slate-600 leading-relaxed">
-                                {t.monetizationP2}
-                            </p>
+                            {app.monetizationNote ? (
+                                <p className="text-sm text-slate-600 leading-relaxed">{app.monetizationNote}</p>
+                            ) : (
+                                <>
+                                    <p className="text-sm text-slate-600 leading-relaxed mb-1">
+                                        {t.monetizationP1(app.monetization.toLowerCase())}
+                                    </p>
+                                    <p className="text-sm text-slate-600 leading-relaxed">
+                                        {t.monetizationP2}
+                                    </p>
+                                </>
+                            )}
                             {app.adNote ? (
                                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{app.adNote}</p>
                             ) : null}
@@ -275,6 +284,11 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
                                 <Mail className="mr-2 h-4 w-4" /> support@boaappstudio.com
                             </Link>
                             <p className="mt-2 text-xs text-slate-400">{t.responseTime}</p>
+                            {supportHref ? (
+                                <Link href={supportHref} className="mt-4 inline-block text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
+                                    {t.supportPage}
+                                </Link>
+                            ) : null}
                         </div>
 
                     </div>
