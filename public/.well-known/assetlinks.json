@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.boaapps.sanayuruyorum",
+      "sha256_cert_fingerprints": [
+        "1D:19:A6:50:BC:24:DE:73:E0:DE:B1:89:7A:2B:DA:3C:6B:72:62:CF:E2:49:D3:B7:76:A8:E3:04:F6:E3:20:8F",
+        "C9:B5:7F:1A:86:68:AF:50:39:6E:FE:32:55:38:44:34:39:5A:86:8C:07:78:CD:2B:38:82:93:A7:A7:CA:CB:82",
+        "16:4B:3D:86:68:E7:41:FD:15:25:BF:51:BD:F3:3C:0C:8C:F6:B8:90:C9:BD:37:55:2B:FB:26:B3:30:B9:12:12"
+      ]
+    }
+  }
+]
