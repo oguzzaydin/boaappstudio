@@ -55,7 +55,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "What the app does and does not do",
       paragraphs: [
-        "The app shows a simulated incoming call screen for entertainment. It works offline-first. There is no account, no sign-in, and no Boa Apps Studio backend or user database that stores your settings or your calls.",
+        "The app shows a simulated incoming call screen for entertainment. It works offline-first. There is no account and no sign-in, and we do not store your settings or your calls on a server. The only feature that uses our server is the optional \"Rescue me\", described below.",
         "The app does not make, receive, or record real phone calls. It does not request permission to read your contacts, your call log, your precise location, or your photo library.",
       ],
       bullets: [
@@ -70,6 +70,21 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       heading: "Data stored only on your device",
       paragraphs: [
         "Caller names, numbers and photos, ringtones, scheduled calls, themes, language, trigger settings, unlocked items, and your ad-free status are stored locally in the app's storage. We do not receive this data. It is removed when you clear the app's storage or uninstall the app.",
+      ],
+    },
+    {
+      heading: "Rescue me (optional)",
+      paragraphs: [
+        "If you start a rescue, you send a link to someone you trust, and that person can make your phone ring from their browser. Only then does our server store the data below. We use it only to run the rescue.",
+      ],
+      bullets: [
+        "A push token, so that the call can reach your phone.",
+        "The name your rescuer types. You see it in the app.",
+        "The times of calls and signals, whether a call reached your phone, and whether your phone was silent. Your rescuer sees this on their page.",
+        "Hashes of the keys that protect the link, not the keys themselves.",
+        "This data is deleted when you end the rescue. Otherwise the link stops working after 4 hours and the data is deleted within about an hour after that.",
+        "The server runs on Cloudflare, and calls are delivered through Google's Firebase Cloud Messaging. Cloudflare also processes the IP addresses of your phone and your rescuer's browser and keeps technical logs for a few days.",
+        "The rescuer's page has no ads and no analytics. It saves one key in the browser, so that the link keeps working for that person.",
       ],
     },
     {
@@ -105,7 +120,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Legal bases (EEA, UK and Türkiye)",
       bullets: [
-        "Performance of a contract (GDPR Art. 6(1)(b); KVKK Art. 5(2)(c)): providing the app's features and, if you buy it, delivering and restoring \"Remove ads forever\".",
+        "Performance of a contract (GDPR Art. 6(1)(b); KVKK Art. 5(2)(c)): providing the app's features, including \"Rescue me\" when you start it, and, if you buy it, delivering and restoring \"Remove ads forever\".",
         "Consent (GDPR Art. 6(1)(a); KVKK Art. 5(1)): personalised advertising and access to device identifiers where the law requires consent. You can withdraw consent at any time without affecting earlier processing.",
         "Legitimate interests (GDPR Art. 6(1)(f); KVKK Art. 5(2)(f)): keeping the app free with non-personalised ads, measuring usage, fixing crashes, keeping the app secure, and preventing fraud.",
         "Legal obligations (GDPR Art. 6(1)(c); KVKK Art. 5(2)(ç)): keeping purchase records where tax or accounting rules require it.",
@@ -114,19 +129,20 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Sharing and service providers",
       paragraphs: [
-        "We share data only with the service providers named in this policy: Google (AdMob, UMP, Firebase, and Google Play) and RevenueCat (Venice Labs Inc.). We do not sell your personal data, and we do not rent or trade it. We may disclose information if the law requires it.",
+        "We share data only with the service providers named in this policy: Google (AdMob, UMP, Firebase, and Google Play), RevenueCat (Venice Labs Inc.), and Cloudflare (only for \"Rescue me\"). We do not sell your personal data, and we do not rent or trade it. We may disclose information if the law requires it.",
       ],
     },
     {
       heading: "International transfers",
       paragraphs: [
-        "Google and RevenueCat may process data outside your country, including in the United States. Where this happens, transfers rely on appropriate safeguards such as the European Commission's Standard Contractual Clauses or an adequacy decision. For users in Türkiye, transfers abroad are carried out under Article 9 of the Personal Data Protection Law No. 6698 (KVKK) and its secondary legislation.",
+        "Google, RevenueCat, and Cloudflare may process data outside your country, including in the United States. Where this happens, transfers rely on appropriate safeguards such as the European Commission's Standard Contractual Clauses or an adequacy decision. For users in Türkiye, transfers abroad are carried out under Article 9 of the Personal Data Protection Law No. 6698 (KVKK) and its secondary legislation.",
       ],
     },
     {
       heading: "How long data is kept",
       bullets: [
         "On-device data: until you clear the app's storage or uninstall the app.",
+        "\"Rescue me\" data: until you end the rescue, or about 5 hours at most.",
         "Analytics and crash data: kept by Google for the retention periods set in our Firebase project and Google's terms, then deleted automatically.",
         "Purchase records (RevenueCat and Google Play): as long as needed to provide and restore the purchase and to meet legal, tax, and accounting obligations. You can ask us to delete the RevenueCat record earlier.",
         "Support emails: only as long as needed to handle your request and any follow-up.",
@@ -156,7 +172,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Uygulama ne yapar, ne yapmaz",
       paragraphs: [
-        "Uygulama, eğlence amacıyla sahte bir gelen arama ekranı gösterir ve çevrimdışı öncelikli çalışır. Hesap ve oturum açma yoktur; ayarlarınızı veya aramalarınızı saklayan bir Boa Apps Studio sunucusu ya da kullanıcı veritabanı yoktur.",
+        "Uygulama, eğlence amacıyla sahte bir gelen arama ekranı gösterir ve çevrimdışı öncelikli çalışır. Hesap ve oturum açma yoktur; ayarlarınızı veya aramalarınızı bir sunucuda saklamayız. Sunucumuzu kullanan tek özellik, aşağıda anlatılan isteğe bağlı \"Kurtar Beni\" özelliğidir.",
         "Uygulama gerçek telefon araması yapmaz, almaz veya kaydetmez. Rehberinizi, arama kayıtlarınızı, hassas konumunuzu veya fotoğraf galerinizi okuma izni istemez.",
       ],
       bullets: [
@@ -171,6 +187,21 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       heading: "Yalnızca cihazınızda saklanan veriler",
       paragraphs: [
         "Arayan adları, numaraları ve fotoğrafları, zil sesleri, planlanmış aramalar, temalar, dil, tetikleyici ayarları, açılmış öğeler ve reklamsız kullanım durumunuz uygulamanın yerel depolamasında tutulur. Bu verileri biz almayız. Uygulama verilerini temizlediğinizde veya uygulamayı kaldırdığınızda silinirler.",
+      ],
+    },
+    {
+      heading: "Kurtar Beni (isteğe bağlı)",
+      paragraphs: [
+        "Bir kurtarma başlatırsanız güvendiğiniz birine bağlantı gönderirsiniz ve bu kişi tarayıcısından telefonunuzu çaldırabilir. Sunucumuz aşağıdaki verileri yalnızca bu durumda saklar. Bunları yalnızca kurtarmayı çalıştırmak için kullanırız.",
+      ],
+      bullets: [
+        "Aramanın telefonunuza ulaşabilmesi için bir bildirim anahtarı.",
+        "Kurtarıcınızın yazdığı ad. Bu adı uygulamada görürsünüz.",
+        "Aramaların ve işaretlerin saatleri, aramanın telefonunuza ulaşıp ulaşmadığı ve telefonunuzun sessizde olup olmadığı. Kurtarıcınız bunları kendi sayfasında görür.",
+        "Bağlantıyı koruyan anahtarların kendisi değil, yalnızca özetleri (hash).",
+        "Kurtarmayı bitirdiğinizde bu veriler silinir. Bitirmezseniz bağlantı 4 saat sonra çalışmaz olur ve veriler bundan sonra yaklaşık bir saat içinde silinir.",
+        "Sunucu Cloudflare üzerinde çalışır, aramalar Google'ın Firebase Cloud Messaging hizmetiyle iletilir. Cloudflare ayrıca telefonunuzun ve kurtarıcınızın tarayıcısının IP adresini işler ve teknik kayıtları birkaç gün tutar.",
+        "Kurtarıcının sayfasında reklam ve analitik yoktur. Bağlantının o kişide çalışmaya devam etmesi için tarayıcıya tek bir anahtar kaydedilir.",
       ],
     },
     {
@@ -206,7 +237,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Hukuki sebepler (AEA, Birleşik Krallık ve Türkiye)",
       bullets: [
-        "Sözleşmenin kurulması ve ifası (GDPR m.6/1-b; KVKK m.5/2-c): uygulama özelliklerini sunmak ve satın almanız halinde \"Reklamları kaldır (ömür boyu)\" ürününü sağlamak ve geri yüklemek.",
+        "Sözleşmenin kurulması ve ifası (GDPR m.6/1-b; KVKK m.5/2-c): başlattığınızda \"Kurtar Beni\" dahil uygulama özelliklerini sunmak ve satın almanız halinde \"Reklamları kaldır (ömür boyu)\" ürününü sağlamak ve geri yüklemek.",
         "Açık rıza / onay (GDPR m.6/1-a; KVKK m.5/1): yasanın onay gerektirdiği yerlerde kişiselleştirilmiş reklamlar ve cihaz tanımlayıcılarına erişim. Onayınızı istediğiniz zaman geri çekebilirsiniz; bu, önceki işlemeleri etkilemez.",
         "Meşru menfaat (GDPR m.6/1-f; KVKK m.5/2-f): uygulamayı kişiselleştirilmemiş reklamlarla ücretsiz tutmak, kullanımı ölçmek, çökmeleri düzeltmek, uygulamayı güvende tutmak ve dolandırıcılığı önlemek.",
         "Hukuki yükümlülük (GDPR m.6/1-c; KVKK m.5/2-ç): vergi veya muhasebe kurallarının gerektirdiği yerlerde satın alma kayıtlarını saklamak.",
@@ -215,19 +246,20 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Paylaşım ve hizmet sağlayıcılar",
       paragraphs: [
-        "Verileri yalnızca bu politikada adı geçen hizmet sağlayıcılarla paylaşırız: Google (AdMob, UMP, Firebase ve Google Play) ve RevenueCat (Venice Labs Inc.). Kişisel verilerinizi satmayız, kiralamayız veya takas etmeyiz. Yasanın gerektirdiği durumlarda bilgi açıklayabiliriz.",
+        "Verileri yalnızca bu politikada adı geçen hizmet sağlayıcılarla paylaşırız: Google (AdMob, UMP, Firebase ve Google Play), RevenueCat (Venice Labs Inc.) ve Cloudflare (yalnızca \"Kurtar Beni\" için). Kişisel verilerinizi satmayız, kiralamayız veya takas etmeyiz. Yasanın gerektirdiği durumlarda bilgi açıklayabiliriz.",
       ],
     },
     {
       heading: "Yurt dışına aktarım",
       paragraphs: [
-        "Google ve RevenueCat verileri, Amerika Birleşik Devletleri dahil olmak üzere ülkeniz dışında işleyebilir. Bu durumda aktarımlar, Avrupa Komisyonu'nun standart sözleşme hükümleri veya yeterlilik kararı gibi uygun güvencelere dayanır. Türkiye'deki kullanıcılar için yurt dışına aktarım, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 9. maddesi ve ilgili ikincil mevzuat kapsamında yapılır.",
+        "Google, RevenueCat ve Cloudflare verileri, Amerika Birleşik Devletleri dahil olmak üzere ülkeniz dışında işleyebilir. Bu durumda aktarımlar, Avrupa Komisyonu'nun standart sözleşme hükümleri veya yeterlilik kararı gibi uygun güvencelere dayanır. Türkiye'deki kullanıcılar için yurt dışına aktarım, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 9. maddesi ve ilgili ikincil mevzuat kapsamında yapılır.",
       ],
     },
     {
       heading: "Veriler ne kadar süre saklanır",
       bullets: [
         "Cihazdaki veriler: uygulama verilerini temizleyene veya uygulamayı kaldırana kadar.",
+        "\"Kurtar Beni\" verileri: kurtarmayı bitirene kadar, en fazla yaklaşık 5 saat.",
         "Analitik ve çökme verileri: Firebase projemizde ayarlı saklama süreleri ve Google şartları boyunca Google tarafından saklanır, ardından otomatik olarak silinir.",
         "Satın alma kayıtları (RevenueCat ve Google Play): satın alımı sağlamak ve geri yüklemek ile yasal, vergisel ve muhasebesel yükümlülükleri yerine getirmek için gereken süre boyunca. RevenueCat kaydının daha önce silinmesini talep edebilirsiniz.",
         "Destek e-postaları: yalnızca talebinizi ve olası takibini yürütmek için gereken süre boyunca.",
@@ -309,8 +341,8 @@ export const ficTermsSections: Record<LegalLocale, LegalBlock[]> = {
 };
 
 export const ficTermsPrivacyNote: Record<LegalLocale, string> = {
-  en: "For Fake Call: Prank & Escape, your callers, schedules, and settings stay on your device. There is no account. Ads are provided by Google AdMob, and the optional purchase is billed by Google Play and verified with RevenueCat. You can delete your data as described on the data deletion page.",
-  tr: "Sahte Arama: Şaka ve Kaçış uygulamasında arayanlarınız, planlarınız ve ayarlarınız cihazınızda kalır. Hesap yoktur. Reklamlar Google AdMob tarafından sunulur; isteğe bağlı satın alma Google Play tarafından faturalandırılır ve RevenueCat ile doğrulanır. Verilerinizi veri silme sayfasında anlatıldığı gibi silebilirsiniz.",
+  en: "For Fake Call: Prank & Escape, your callers, schedules, and settings stay on your device. There is no account. Our server is used only for the optional \"Rescue me\", for a few hours. Ads are provided by Google AdMob, and the optional purchase is billed by Google Play and verified with RevenueCat. You can delete your data as described on the data deletion page.",
+  tr: "Sahte Arama: Şaka ve Kaçış uygulamasında arayanlarınız, planlarınız ve ayarlarınız cihazınızda kalır. Hesap yoktur. Sunucumuz yalnızca isteğe bağlı \"Kurtar Beni\" için ve birkaç saatliğine kullanılır. Reklamlar Google AdMob tarafından sunulur; isteğe bağlı satın alma Google Play tarafından faturalandırılır ve RevenueCat ile doğrulanır. Verilerinizi veri silme sayfasında anlatıldığı gibi silebilirsiniz.",
 };
 
 /* -------------------------------------------------------------------------- */
@@ -321,13 +353,14 @@ export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
   en: {
     title: "Delete your data — Fake Call: Prank & Escape",
     summary:
-      "Fake Call: Prank & Escape has no account and no cloud database, so most of your data lives only on your phone. This page explains how to delete it, and how to ask us to delete purchase, analytics, or other records held by our service providers.",
+      "Fake Call: Prank & Escape has no account, and most of your data lives only on your phone. This page explains how to delete it, and how to ask us to delete purchase, analytics, or other records held by our service providers.",
     updatedLabel: "Last updated: December 26, 2026",
     sections: [
       {
         heading: "1. There is no account to delete",
         paragraphs: [
           "The app does not ask you to sign up, and Boa Apps Studio does not run a server or user database that stores your callers, schedules, photos, or settings. There is therefore no online account to close.",
+          "The optional \"Rescue me\" feature stores a few details on our server while a rescue runs. Tap \"End the rescue\" in the app to delete them at once. Otherwise they are deleted automatically within about 5 hours.",
         ],
       },
       {
@@ -368,13 +401,14 @@ export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
   tr: {
     title: "Verilerinizi silin — Sahte Arama: Şaka ve Kaçış",
     summary:
-      "Sahte Arama: Şaka ve Kaçış uygulamasında hesap ve bulut veritabanı yoktur; verilerinizin çoğu yalnızca telefonunuzda bulunur. Bu sayfa, bu verileri nasıl sileceğinizi ve hizmet sağlayıcılarımızda tutulan satın alma, analitik veya diğer kayıtların silinmesini nasıl talep edeceğinizi açıklar.",
+      "Sahte Arama: Şaka ve Kaçış uygulamasında hesap yoktur; verilerinizin çoğu yalnızca telefonunuzda bulunur. Bu sayfa, bu verileri nasıl sileceğinizi ve hizmet sağlayıcılarımızda tutulan satın alma, analitik veya diğer kayıtların silinmesini nasıl talep edeceğinizi açıklar.",
     updatedLabel: "Son güncelleme: 26 Aralık 2026",
     sections: [
       {
         heading: "1. Silinecek bir hesap yok",
         paragraphs: [
           "Uygulama kayıt olmanızı istemez; Boa Apps Studio arayanlarınızı, planlarınızı, fotoğraflarınızı veya ayarlarınızı saklayan bir sunucu ya da kullanıcı veritabanı işletmez. Bu nedenle kapatılacak çevrimiçi bir hesap yoktur.",
+          "İsteğe bağlı \"Kurtar Beni\" özelliği, kurtarma sürerken sunucumuzda birkaç bilgi saklar. Bunları hemen silmek için uygulamada \"Kurtarmayı bitir\"e dokunun. Dokunmazsanız yaklaşık 5 saat içinde kendiliğinden silinirler.",
         ],
       },
       {
