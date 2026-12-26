@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JrDS3F0XbQ08vEyE9+IDqPjGDU5XUY3l7aCLGU2XKrM='; style-src 'sha256-X4UxKSMClitPPsW/ros4fVJwsGFqayEjzc0HuBx0r2A='; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lKTrGQjdOSqv1yiOmALco9oegdfJVJfxZLp9TYV2xNw='; style-src 'sha256-H+BuT8/89ILj++Pp8mrsgdtiNVk7f0zD1gbbpRUq29w='; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no">
@@ -23,71 +23,113 @@
 @font-face{font-family:Caveat;font-weight:400 700;font-display:swap;src:url(fonts/caveat-latin-ext.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+1C4-1CC,U+1D4,U+1E5,U+1E7,U+1E9-1EB,U+1EF,U+1F1-1F5,U+1FA-21B,U+21F,U+237,U+259,U+292,U+2BC,U+2C7,U+2C9,U+2DD,U+300-301,U+303-304,U+308,U+323,U+1E0C-1E0D,U+1E24-1E25,U+1E44-1E45,U+1E5A-1E5B,U+1E62-1E63,U+1E6C-1E6D,U+1E80-1E85,U+1E92-1E93,U+1EF2-1EF3,U+1EF8-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6,U+20A9,U+20AE,U+20B4,U+20B8-20BA,U+20BD}
 @font-face{font-family:Caveat;font-weight:400 700;font-display:swap;src:url(fonts/caveat-latin.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
 @font-face{font-family:Caveat;font-weight:400 700;font-display:swap;src:url(fonts/caveat-extra.woff2) format('woff2');unicode-range:U+2D8-2D9,U+2DB,U+302,U+306-307,U+30A-30C,U+30F,U+311,U+326-328,U+335,U+3BC,U+1EB8-1EB9,U+1EBC-1EBD,U+1ECA-1ECD,U+1EE4-1EE5,U+2010,U+2021,U+2030,U+2052,U+2070,U+2074-2079,U+2080-2089,U+2120,U+2153-2154,U+215B-215E,U+2219,U+2248,U+2260,U+2264-2265,U+27E8-27E9,U+F6C3,U+FB00-FB04}
-:root{--panel:#fff;--ink:#10323d;--soft:#4c6a73;--tint:#e3f0f1;--link:#17505f;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--panel:#0f2a33;--ink:#eaf6f7;--soft:#a3c2c9;--tint:#1b404b;--link:#8fd0de}}
+/* Every page is one picture with the text standing on it. Safari paints its
+   status bar in the background color, so that is the sky or the wall. The
+   gradient repeats: ground below the page, sky or wall above it. */
+:root{--ui:Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--far:#1c5a69;--near:#9c6a40;--text:#fff;color-scheme:light}
+.sys{--ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;min-height:100%}
-body{background:var(--panel);color:var(--ink);font:400 1.0625rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
-canvas{display:block;width:100%;height:46vh;height:46svh;min-height:220px;image-rendering:pixelated}
-main{width:100%;max-width:40rem;margin:0 auto;padding:1.25rem 1rem;flex:1}
-h1{font-size:1.5rem;line-height:1.25;margin:0 0 .5rem;overflow-wrap:anywhere}
-p{margin:0 0 1rem;overflow-wrap:anywhere}
-#body{color:var(--soft)}
-#body:empty{display:none}
-button{display:block;width:100%;min-height:52px;margin:0 0 1rem;padding:.75rem 1rem;border:0;border-radius:8px;background:#d63a22;color:#fff;font:inherit;font-weight:700;line-height:1.3;cursor:pointer}
-button:active{background:#b3240f}
-:focus-visible{outline:3px solid var(--link);outline-offset:3px}
-article{background:var(--tint);border-radius:8px;padding:1.5rem;margin:0 0 1rem}
+body{position:relative;background:var(--far) linear-gradient(var(--near) 50%,var(--far) 50%);color:#fff;font:400 17px/1.5 var(--ui);display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.road{--near:#173f49}
+canvas{display:block;position:absolute;inset:0 0 auto 0;width:100%;image-rendering:pixelated}
+main{position:relative;z-index:2;display:flex;flex-direction:column;flex:1;width:100%;max-width:30rem;margin:0 auto;padding:56px 24px 44px}
+h1{font-size:46px;line-height:54px;font-weight:600;letter-spacing:-.5px;text-align:center;margin:0 0 8px;overflow-wrap:anywhere;color:var(--text)}
+.road h1{font-size:38px;line-height:44px}
+.nobody h1,h1.long{font-size:32px;line-height:40px}
+#body{color:var(--text);font-size:18px;line-height:26px;font-weight:500;text-align:center;width:100%;max-width:290px;margin:0 auto;overflow-wrap:anywhere;text-wrap:balance}
+.sys h1{line-height:1.3;letter-spacing:0}
+.sys #body{line-height:1.5}
+#gap{flex:1 0 auto}
+main button{display:block;width:100%;min-height:52px;margin:0;padding:12px 22px;border:0;border-radius:4px;background:#d63a22;box-shadow:0 4px 0 #8e1f0e;color:#fff;font:600 17px/1.3 var(--ui);overflow-wrap:anywhere;cursor:pointer}
+main button:active{background:#b3240f}
+:focus-visible{outline:3px solid #ffd95a;outline-offset:3px}
 article:focus{outline:none}
-#text{white-space:pre-wrap}
-#from{font-weight:700;text-align:end;margin:0}
-footer{padding:0 1rem 1.5rem;text-align:center}
-footer a{display:inline-block;padding:.75rem;color:var(--soft)}
-@media (min-width:700px){canvas{height:52vh}}
-#gap,#dear{display:none}
-/* The door: the picture is the whole page and the text stands on it.
-   Safari paints its status bar in the background color, so that is the wall.
-   The gradient repeats: floor below the page, wall above it. */
-.door{--ui:Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;background:#1c5a69 linear-gradient(#9c6a40 50%,#1c5a69 50%);color:#fff;font-family:var(--ui);--link:#ffd95a}
-.sys .door{--ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.door canvas{position:absolute;inset:0 0 auto 0;height:auto;min-height:0}
-.door main{position:relative;display:flex;flex-direction:column;max-width:30rem;padding:56px 24px 44px;transition:opacity .25s}
-.door h1{font-size:46px;line-height:54px;font-weight:600;letter-spacing:-.5px;text-align:center;margin:0 0 8px}
-.sys .door h1{line-height:1.3;letter-spacing:0}
-.door h1.long{font-size:32px;line-height:40px}
-.door #body{color:#fff;font-size:18px;line-height:26px;font-weight:500;text-align:center;max-width:290px;margin:0 auto}
-.sys .door #body{line-height:1.5}
-.door #gap{display:block;flex:1 0 auto}
-.door button{overflow-wrap:anywhere;min-height:52px;border-radius:4px;margin:0;padding:12px 22px;font-size:17px;font-weight:600;box-shadow:0 4px 0 #8e1f0e}
-.door footer{position:relative;padding:0 24px 20px}
-.door footer a{color:#fff;font-size:14px}
-.door.opening main{opacity:0;pointer-events:none}
-.door.opened main{flex:0 0 auto;padding:0 20px 8px}
+footer{position:relative;z-index:2;width:100%;max-width:30rem;margin:0 auto;padding:0 20px 12px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}
+.door:not(.opened) main{padding-bottom:48px}
+.door:not(.opened) footer{padding:0}
+.road main,.nobody main{padding-bottom:8px}
+#report,#back{display:flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font:400 14px/1.4 var(--ui);text-decoration:underline;cursor:pointer}
+.opened footer{justify-content:space-between}
+/* The envelope. Sizes are those of the drawings, three pixels to one. */
+#mail{position:absolute;inset:0 0 auto 0;height:100vh;height:100svh;z-index:1;direction:ltr;cursor:pointer;-webkit-user-select:none;user-select:none}
+/* A finger on the open envelope pulls the letter instead of scrolling. */
+.mail.flap #mail{touch-action:pinch-zoom}
+/* Not fixed: Safari would color its bars after it, even when it is gone. */
+#dim{position:absolute;inset:0;background:#0c2a3c;opacity:0}
+.env{position:absolute;left:0;top:0;width:330px;height:216px;transform-origin:0 0}
+.env>*,#packet>*{position:absolute}
+.env i{position:absolute;left:0;top:0;width:100%;height:100%;background-size:100% 100%;image-rendering:pixelated}
+.env .p-zarf_acik_kapak{top:-126px;height:126px;transform-origin:50% 100%}
+.env .p-zarf_kapak{height:132px;transform-origin:50% 0}
+#seal{left:132px;top:92px;width:66px;height:66px}
+#initial{position:absolute;inset:0;font:600 26px/66px var(--ui);text-align:center;color:#8e1f0e}
+#face{color:#10323d;font-family:Caveat,cursive;font-weight:600;white-space:nowrap}
+#face.plain{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#sender{left:26px;top:22px;width:112px;overflow:hidden;font-size:24px;line-height:28px}
+#address{left:40px;top:122px;width:260px;font-size:50px;line-height:58px}
+.env #stamp{left:222px;top:22px;width:90px;height:102px;transform:rotate(2deg)}
+#mark{left:136px;top:24px;width:138px;height:84px;transform:rotate(-7deg);color:#3f5c65;text-align:center;font-family:var(--ui)}
+#count,#unit{position:absolute;left:9px;width:60px}
+#count{top:22px;font-size:15px;line-height:17px;font-weight:600}
+#unit{top:39px;font-size:12px;line-height:14px;font-weight:500}
+[dir=rtl] #sender{left:192px;text-align:right}
+[dir=rtl] #address{left:30px;text-align:right}
+[dir=rtl] .env #stamp{left:18px;transform:rotate(-2deg)}
+[dir=rtl] #mark{left:56px;transform:rotate(7deg)}
+[dir=rtl] #count,[dir=rtl] #unit{left:auto;right:9px}
+[dir=rtl] .p-damga{transform:scaleX(-1)}
+#packet{position:absolute;left:0;top:0;transform-origin:0 0}
+.fold{left:0;width:100%;height:100%;transform-style:preserve-3d}
+.fold>div{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fold .paper{position:absolute;left:0;width:100%;margin:0}
+.fold .outer{transform:rotateX(180deg);background:linear-gradient(#e3dfd3 0,#f5f2ea 10px,#f8f6f0)}
+.mail main{pointer-events:none}
+.mail h1{font-size:28px;line-height:36px;letter-spacing:0;padding-top:22px;transition:opacity .25s}
+.sys .mail h1{line-height:1.3}
+.mail #body{display:none}
+.mail #open{pointer-events:auto;position:fixed;left:max(24px,50vw - 216px);right:max(24px,50vw - 216px);bottom:48px;width:auto}
+.opening h1,.opening #body,.pulled h1{opacity:0}
+.opening h1,.opening #body{transition:opacity .25s}
+.opened main{flex:0 0 auto;padding:0 20px 8px}
 .opened h1,.opened #body,.opened #gap{display:none}
-.door article{min-height:360px;margin:0 0 20px;padding:36px 24px 0;border-radius:0;color:#10323d;background:#fdfdfb repeating-linear-gradient(transparent 0 35px,#cfe0e6 35px 36px);box-shadow:0 6px 0 #6e4727;font:500 29px/36px Caveat,cursive;animation:lay .35s ease-out}
-.door article.plain{font:400 20px/36px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.door #dear{display:block;font:inherit;font-weight:600;margin:0 0 36px;overflow-wrap:anywhere}
-.door article p{margin:0 0 36px}
-.door #from{margin:0;padding-bottom:36px;font-weight:600}
-@keyframes lay{from{opacity:0;transform:translateY(-24px)}}
-@media (prefers-reduced-motion:reduce){.door main{transition:none}.door article{animation:none}}
-</style>
+.laying article,.laying main button,.laying footer{visibility:hidden}
+.opened #mail{pointer-events:none}
+.laying #packet{z-index:1}
+.paper,article{direction:inherit;min-height:342px;padding:36px 24px 0;color:#10323d;background:#fdfdfb repeating-linear-gradient(transparent 0 35px,#cfe0e6 35px 36px);font:500 29px/36px Caveat,cursive}
+article{position:relative;margin:0 0 20px;box-shadow:0 6px 0 #6e4727}
+.plain.paper,article.plain{font:400 20px/36px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.paper h2,.paper p,article h2,article p{font:inherit;margin:0 0 36px;overflow-wrap:anywhere}
+.paper h2,article h2,.paper p:last-child,article p:last-child{font-weight:600}
+.paper p:first-of-type,article p:first-of-type{white-space:pre-wrap}
+.paper p:last-child,article p:last-child{text-align:end;margin:0;padding-bottom:36px}
+.crease{position:absolute;left:0;right:0;height:9px;background:linear-gradient(rgba(16,50,61,0),rgba(16,50,61,.09) 4px,rgba(16,50,61,0) 5px)}
+@media (max-height:500px){main{padding-top:16px}.door:not(.opened) main{padding-bottom:16px}h1{font-size:32px;line-height:40px}.mail h1{padding-top:0;font-size:22px;line-height:28px}.mail #open{bottom:16px}}
+@media (prefers-reduced-motion:reduce){.mail h1,.opening h1,.opening #body{transition:none}}
+.p-zarf_on{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAABICAYAAAAXrsDQAAABT0lEQVR42u3dMQrCQBBA0cniSWzSWwrexLNYeBZvYiuWgXgVkViIIVHRTnbg/Sog0+yHZHd/YdOtl0O80B778Xm1P7z+HOfddnzuN22Y//98sWg554tFyzlfLFrO+aZbL4fpEOrmKb38Mo36pM1elaTlkTaKIy0fhbR8tMf+/RyH+qW9neOmW07UK20mjrQ80lb7w0McaXl47kma2+06TLecDuP1S5u9Kj9dw6BOaaM40hKe40jLx8ceh/qlfe1xqFdaRDyyDmmR7sK5kKbHQY+DHqfHIfQ46HF6HGl6HEKPgx6nx0GPQ+hxehz0OIQeBz1Oj4MeBz0u9DjocdDj9Dg9LvQ46HHQ4/Q4hB4HPU6PIy30OOhx0OP0OOhxCD1Oj4MeBz0OepweBz0OelzocdDjoMeFC+eFP93LOT87x1m0PPPFouWcby7dafDVyMcdMYv9igX8slEAAAAASUVORK5CYII=)}.p-zarf_ic{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAABICAYAAAAXrsDQAAABH0lEQVR42u3YsQ3CMBBG4SRQIIEEc1BCSw/j0VGzRZbILtkAekRQFBLHjr9Xurzn/+7scne8vAokR6UEabJebbaqIHEgDtOKuz8fqjgyfWpa7k/XwVtl29TF4XxT6VgT1zb113PSIhc3hqAu+RjGX60StkoQR9xsqy7MOImLKVlTpzaFriBxEuf9tihx/zze52hZqSxPP1ulv8hEE5eDtLFbeajRkP0DvO/l7BLyeR7qslc5piKWGe45YMYhlY4gcRInTSHTJ3E5J863lq0SOc24HBNfLaHQOf6napUSh5DtW+IkDsSBOOJAHIgjDsSBOBBHHIgDccSBOBAH4ogDcSCOOBAH4kAccSAOxBEH4kAccSAOxIE44kAciCMOCfEGrRBQToTa3N8AAAAASUVORK5CYII=)}.p-zarf_acik_kapak{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAAAqCAYAAABSkm6BAAACZElEQVR42u2bv0oDQRDGZxYfQdBABJEgPoS1RYogiK2ktBRJYQoJkiIWQSwtQ9ogiEWK1D5ECBICHpiA7xCrO2K4i7u3f7Ize1tdcbfc3e++75ud5QCYjkU0Xi6i8ZLr8wmu0NKOC3AEoM2mE5hNJ2zhIUeVzaYTqDZ7AAAw7NTh8Og4OW+vfIKF4jyHBgBQbfYS5XFSH3KyxhhU2hh26gAAifqoKw+5QMsClgaQAzzkZo2q8KgCFKFB45J7yDHPVJRHNfcwFJVxs04ROjSq1okhWSMn68RQVUbdOpErtK+3m+T44PyZHTzkZo2rwNaHKkCfrXOHchcka3xHnwAAUCpXlK77+XiF3dOLP0XLqvoW0XjpCzzklGex2jaBy2ObPlqnoASt+9KVmrdUriirjdqSQfiy4SkDrXHd2Ko7xPB82KBFbqW+yeLEZ+sUIa3POFkncu2C6K7jfF8yILVS39fheoMWXVpjrT0AzuP9/tJZ7glfoD0+PZAHV2sPnOUeusgz7kpLU57t3MNQrDFW9N1tS2ue+agP+2dXqfOvz23TOrHIM5q5J2x0QTZBm4/6SgoxqbZt5p7pbgsWKku3ORvXmVQf2oKWlQVUhq37NwVP2LLGTQ+ta12ydqtjn7Y+OlPWiTrQbFljXutyNZ8N9akqT+T5w1MVmqrCTL/k9fmy7kdXyarPubpgV/2DVrgoQnz72rPuJ4896sLO223BogtCs9uC2yr1qVed/z1L3lyVrTqFDjRZm0g7jws00/Ega51Cpwsi+/KzzouBqoa6bzsJpj9CmSUDFr1Gmr1OUUADknt8vwPServWYk+sAAAAAElFTkSuQmCC)}.p-zarf_cep{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAABICAYAAAAXrsDQAAACV0lEQVR42u3dMW7CQBCF4fUoh0CiQaKhDEfIyTlBFEo3CBdBQqJBSXqnAkEIjmN2Z99bv+0SQcOvb5QhYId6vWqDDtWp16u2Oh627X7XhBBCWDy/VHpZsIOFEMJkOgvV8bA9i9vvGsUDjjaZzs4/X4U7xZM+TGWX5yac9OEquzx270mT6SzoDxfMaJ3iNDqxRuO/w2l04igbFE768isbHE768ip7OJz05VEWJZz0+SvrtQ70PVob/KNFEafR6TMak4XT6EyvLGk46UunLHk46UujzC3cGPWlVOYabkz6UiuLug5obfCP5iqu1NHpNRqzhytpdHorgwjHrC+XMphwjPpyKoMLx6APQRlkOGR9KMqgwyHpQ1MGHw5BH6KyLAs409KOHg1enPfoRB6NlOE8RieDMtpwKfQxKaMOF1Mfm7Iiwj2ij1VZMeGG6GNWRrMOxF4bSolWjLi/RmcJo7FIcftdc442Xyyv9NXrVTtfLG8eJ3Egyk7RTmdTv939XQn6qNeB34L1OSUEtLFF+/kc1tFJ+87JkGBd+vTOCaiy0kanjT0a6+iE/0dqymDM+kzROPVBflgoRzA2faZonPpgPhCLFIxBnykapz6I7w4gB0Nd2rOEY1GGPDpN0ThHp+tXiUsIhqLPFI1TX/LLZZQcLKc+UzROfUmvLDSmYN5rQ9RwY1WWY3SaonGOzigXGlUwf32maJz6Bl9MW8Hy6jNF49Q36L4DCpZ/begVTsrwRqcpGufo7LwNmYLh6jNF49R3c6tNBePQV71vXnWXDsLz9PX5oVeB8HwDDlGfrA5SHfgAAAAASUVORK5CYII=)}.p-zarf_kapak{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAAAsCAYAAACEy42cAAAClElEQVR42u2boW7CQBjH/yA2i+EZUEPUoMiCoW8wheAByNQSzIJgMyRThAdAkCzZG3QTZEFhEEzxDJhZJpaJ7Zq23JVrdne977hPNQ2UpL98//7+SanUgnZ3ORtGl3e3YNNY7eJjfH/BTwlTvQAABONF6vQ8rKMzmISVWtDuAsByNowAoNkK4w+xL23ub/yNNDi766vU8gTjBeZhHQDQGUxCAKgAAIPHADZb4RFpD88ctGzybddRDAwAPjer1yo7YCc7g0m4XUf81f1bXz96ojEJDQB27QYXWrxxyclGZz/aYzPqpS7WeP/wN1rD84zdXwA4PE1T0ZhcLi44UXQmLwrAw1M0wePL76MosRyiLTsJjgcvaZ0enlposUeMelLQcsGJopMB9JVBrepnrVEETBpcXnT6yqBO9WW2rDA4XxnMqr7MtSpFfzwZnf1of5TRPjoFqp8QOzaHp6l0NP4bnK8M+lVfGzhfGfSqvlZw0pVhtTu76MxqflHV1w7OVwY9qm8MnK8MalXfKLhzrwwqVd84uDzrdLYycFRfhTWWAo63fU5WBoHq69oyI+Bcrww6Vb90cLzopF4ZZFRfJzCj4JypDIZU3ypw1CuDSdW3DhzVymBa9a0ER6oylKT6VoOzvjKUqPrWg7O1MpSt+iTA2VQZbFF9UuBKrwwWqT45cGVVBttUnyQ42cqgAmD2lW9bVJ8sOCOVwWLVJw9OW2WwXPWdAKe6MlBQfWfAnbJOmcrAU32brdEpcHlvluVWBoHqU9sy0uCKVgaKqu8sOF508irD89tDrupTBBaHCGVw7Mazvz+zZxZvtuvIGWjkN+5UZaCq+mcDLu+5R1H1zwqcqDK4Eo3Og8tun4vQnJ5a0O5mAbo0P1AesHpIRKeWAAAAAElFTkSuQmCC)}.p-muhur_sol{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAA3klEQVR42mNgGEiwQkv8/wot8f+k6GEkxlA9AW44X+vYPUZiDGYhxlAJAz2E4LF7DGQZjOxlmKHHj50iOfgYcRnIwMDAcP/bD7hCRS4O8oMC2dswV8IMJMVQBgYGBiZk1+IzlFTAhC7w4sIlrIaS4lqsBiOHKyWACZsgJUGA12CauRhbcFyzUvpPssER114ywiKOGsGA4eJLH75SzdVwg2GuvvThK9zVlKQQFBfjMhzZgq0GUv/JijyY4bBkh8sCsovNSx++wgsjcsoLrMkNOUhwRS5FNQh6dYQcTAMGAI2AaGKI0Kd/AAAAAElFTkSuQmCC)}.p-muhur_sag{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAA3ElEQVR42tWUoQ6DMBCGr80EAVNHggOJIFhQU3uGPSIvwCvsARCVQ89hILibYrl1pYErS7a6NpevX/7cHcAvnCaPsclj3FIrOHB6v+qHlSH3gi/nCgoVQaEi60ds47ZMMA2Dt7duGD/MJSfrfpqhn2ZnzS6wrjNMwwAWYwo3I5HcDqHwJW8WWNcZrsFt1vKI/rZZe4OpdaGil7X81pRuBue3u1iL4ZDJc8XRDSMPbFrbbJcJlD6dYNrSsRYcaFsm6IICAJx8W4zm6rXddJ2hCbPt5N3GFLq25P/zPAHDcVfl3Pe5twAAAABJRU5ErkJggg==)}.p-damga{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAcCAYAAAAeC42RAAAA60lEQVR42t1YSw6FIAykhON5Ereew60n8X6+lQlBKAWmkL7utJUOQ+0H5zpk24/HLRZCgryvk5YDjwFLALXaq8i2H09vOIx8O8T46zRmTQIkZ6/JPHGgpcefs9MGTzXQLY4la9TIaNF/4hIZ49xa6fvWZ4cCzYEv/SuvLbe5oj7nBJGZNAuW13SgCt4q8LCiuEGyykrGR7JKmM12zOJ9ncQxzOmnAs8dfa3AlfTeGRVvNY+HOI7SmEKGhrRxa+5VZpR8ZFYhVGco6RDTrII4AUiHiOwy/3+QsDa6dQ28Nd2SYdnK9YTZCyGz8gP/qGGYo3OMzAAAAABJRU5ErkJggg==)}.stamp-0{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAiCAYAAABIiGl0AAABc0lEQVR42mNgGAzgPxTQkg9jM2ITpCVgZGRkhFsMs9SgYQFNLb3QkAC3nGmgopUJ2fv0DOqB9TG9EhayXSMvjlkIKXy4eR5WcXnfJIocwIIvjh9unseQ9fc+Vo3TNs8jy/L/////H9B8zAILd3wpu6yzBNPHVWvpm4+NKlZRz8ek5ONzHWEEEx6+BAiLYxZKXL1y5mQGNxN9rHK7zlxkCE/PxZkACcZxXqscw48/2IKXmcHNRJ9h15mLGJZjE6NaWf2gLZiBgYEBbvl1a2WG69bKeC2lelmNbBEhS2F2seArsW40/cVpwI8/qxj4GfLhfM2jd6mfj3GBXWcu0q6sZmBgYLCqQeUfa4HQ4em5JGcngvlY3jeJQaMOkk+FGFCDXKOOmeyKgqiyGp/BVKmdYHH89wn24nAL1wvM4N88j0HGkIdE6xKIj2MZQx4Gq/PSWMWpVlY/Of+FaI2kqB1U9fHIa1cz0rtdjTWE6dFNpbcnMQAAgvIOhxz423QAAAAASUVORK5CYII=)}.stamp-1{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAiCAYAAABIiGl0AAABWklEQVR42mNgGAzgPxTQkg9jM2ITpCVgZGRkhFsMt3RrN21t9S6FW840UNHKhOx9egb1wPqYXgkL2a6RF8cshBQK1m3GKv6+yZciB7Dgi2PBus0MVj9u43QQOZb//////4DmYxZYuONL2cv6KjDEFKrW0jcfG1Wsop6Pcfn2fZMvRuI61xFGMOHhS4CwOGahxNUrZ05mcDPRxyq368xFBsH0XJwJEG8cC9ZtZpD3LWawP47dYjcTfYZdZy5iWI5NjGpl9YO2YBTLr1srM1y3VsZrKdXLamSLCFlKcVmNnp00j95l0Dx6l7r5GBfYdeYibcpqSHbqZRD69xdF/B0TM0QuPZfk7ERUPiYEhmRZjdK81U3xwlDw5PwXhmMcTzHErX5IM8gY8pBk2eU524ivj2UMeRiszktjFadaWf3k/BeiNZKidlDF8chrVzPSu12NNYTp0U2ltycxAABhKg9GXKdgFgAAAABJRU5ErkJggg==)}.stamp-2{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAiCAYAAABIiGl0AAABaUlEQVR42mNgGAzgPxTQkg9jM2ITpCVgZGRkhFsMt/RWNG1tVVsKt5xpoKKVCdn79AzqgfUxvRIWsl2jcTx441gw8jFePk3iWDDyMYOVrDzcMnQ+2XFMigHkWIZsFwvcIGM7qOsfMrxfLotXs5Ws/MDm461d/8jOxyyUuNq7jImooMcWgiywcBcwsv1PTvzdeHiPYeXsaQxuJvpY5XeducggGJkLtxwjjsmNPw15JQY3E32GXWcuYliOTQzFx7BwFzS2I9ryY48fovBhlsvmBzEwMDAwPJ64Dqul/////49RHxNKzYTiDtkiXD7FiGNq1VCaR++Slo+xZpcNi7Gn5oBYjLgkFbCg5+P3y2UZBCMfQgoTaKECi08YGzkNQNTnEh0lsDhmoUbwkpo2MOJYt+s9SZpJVX95DoE4ljHkYTh2/iEKzcDAgFWM7AYBtnxMK/D+7KHRdjX9ASO929VYQ5ge3VR6exIDAAAFghHBRNzV8AAAAABJRU5ErkJggg==)}.stamp-3{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAiCAYAAABIiGl0AAABiklEQVR42mNgGAzgPxTQkg9jM2ITpCVgZGRkhFsMs9SmIoymlh7pWAW3nGmgopUJ2fv0DOqB9TG9EhayXaNxPBrHNAMssHD//////6u7XzBou0rg1XB19wsMMUJ6sMUxC0xA0NiOYakzE0M0Hsuv7n7BkCf1nMFcUxpFPJoIB1M1jr1SpMmOYxZK4mnbnKd4owBfVMDjWMDI9j8xhqCD3N2/GVbOnsbgZqKPVX7XmYsM4em5cMsx4hgGljoTSuiowTvZlZXBzUSfYdeZixiWYxND8TEs3AWN7Yi0nIEheu8/OPs9AwPcctn8IAYGBgaGxxPXYbX0/////zHqY1JTJrp6ZItw+RRrPqZGwaB59C5p+RgbsEmpxN6EmdOOEZdklVzIvtV2lWCI3v2CYakzE4N8ZCukUIHGJ4yNnAa0XSUYwtNziY4SWByzUCN4SU0bGHH88c0XkjSTqp5gHMsY8jBE7/2CQkOyEKYY2Q0CbPmYVuD92UOj7Wr6A0Z6t7mwhjA9uqn09iQGAACekBRS/wNvLgAAAABJRU5ErkJggg==)}.stamp-4{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAiCAYAAABIiGl0AAABeElEQVR42mNgGAzgPxTQkg9jM2ITpCVgZGRkhFsMs1QiMIGmlr5YvwBuOdNARSsTsvfpGdQD62N6JSxku0bjePDH8c9H9/DyaRLHPx/dY7jg/BFuGTqfLnFMimXIdrHgM4RdTgmvIRecP1Iex4LGdgzvzx5iuOD8EY6J9Y18ig7J+ZiFGin04ZwrJAc9CyzcBYxs/1MSh067eRhWzp7M4Gaij1V+15mLDILGdgwfzh3GjOOHZfpkx+E+1y8M8ib6DLvOXMSwHJsYC3K4CxrbkWyxwV5+OPs9AwODG9Ry2fwgBgYGBobHE9ehWPr/////GPUxu5wSHJMC0NUjW4Qr6OFxTO0aSvPoXeLzMc7s0nURe2ouw4xLogsSfG0uWFFosJcfTsPiHlkMFtSEcsD7s4fgvmahZvCSkjZQ4lhU+BWK5JNHxBmCro/kshodyBjyMBjsRaUhWQhTjOQGAb58TG2AHMejbS66AUZ6t6uxhjA9uqn09iQGAADu7ygCL+M3igAAAABJRU5ErkJggg==)}.stamp-5{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAiCAYAAABIiGl0AAABaklEQVR42mNgGAzgPxTQkg9jM2ITpCVgZGRkhFsMs3TC8es0tbTAUhNuOdNARSsTsvfpGdQD62N6JSxku0bjmG6AhVAcN+ak49RcP2UmWXFMMB835qQziDH8x4nxOYooHzMyMjISk7Jvnj0MZ6sb29I3jpUNrYmOCqrlY3VjWwYWJia4b98vl2V4v1yWJMthdrEQqwE5mGFA0NgOr8/xJT6ccdyYk86gLSnNwMDAwPD6+ROsmlfOnMzgZqKPVW7XmYsM4enpGJZTJR+7megz7DpzEauluBxEtbIaZvl1a2WG69bKBC2lalmNbBEhn5KVj/EBzaN3ScrHLPiKQ1jJhQtgi1+qldX4SqpXDPgrNWzZCVZWsxDS2JiTzvB+uSwi70Y+pqiSwNq81U3xwqroyfkvcDa6I2QMeYi27PKcbYTjGBkgG47sY1IsxRvHyD4jBpCqnuj6eLTNRVUH0LtdjTWE6dFNpbcnMQAAiuQYEtrXgEcAAAAASUVORK5CYII=)}.stamp-6{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAiCAYAAABIiGl0AAABcUlEQVR42mNgGAzgPxTQkg9jM2ITpCVgZGRkhFsMs/S6tTJNLdU8ehduOdNARSsTsvfpGdQD62N6JSxku0bjGCew+iGNQtMljq1+SDPc3DgfhaZbHHOdOTXC8zGlcU2wrIbFKzag7p/IcIzjKVllNQulQYfP5/gcxQJzASmll6VvHMPxzYsYVs6czOBmoo9Vza4zFxms0nMxLKcojo9vXsTAwMDA4Gaiz7DrzEWsluJyEFH5GF/8wgDM8uvWygzXrZUJWkpxWa3un4hiOTY2PoAzjq1+SDO8P3uIgYGBgeHVk7tEp1hi8zFFqRpb/BILWHDF8TGOpwyCxnZ44zg8PRev4diy0/////8TlY+fPX4AZzvmNDLsn1LPwMDAwLB/Sj2DY04jSQUIzjgO01RHlT3/haABGHrwgMvozVtYEOimeGEofoJkuYwhDwafFHB5zjbs7WpBYzua1kywXDLarqYrYKR3uxprCNOjm0pvT2IAAJzFGYWx72veAAAAAElFTkSuQmCC)}.stamp-7{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAiCAYAAABIiGl0AAABaElEQVR42mNgGAzgPxTQkg9jM2ITpCVgZGRkhFsMs/TjlHyaWsqfMxFuOdNARSsTsvfpGdQD62N6JSxku4ZGHCvMP0//OFaYf57hGMdTqljOwMDAwEIojrFZBBN7kGhIVhwzMjIyshDyZX9TPZx/koGBoR9Zvq6RLMvhPmZkZGTE5+vmmjoMsdqWJvrE8d2VCig03fKxcvgDFJrSfMxCjGJ8wYovleOLf7xx/CDRkEGhrhGn5pUzJzO4mehjldt15iKDQnouhuWwOCaYqnOTEnDKu5noM+w6cxHDcmxiZMdx5LJWhshlrTgtv26tzHDdWpmgpVQtq5EtIuRTkvIxAwMDw/KoarwGaR69S1I+ZqHEp7vOXCS/siDU5qKkUkBP0chtLoKpWujfX5zy75iYqVNW21y4TbIBpOi5TGwcyxjyMDw5/wWvPFXqY3yWYAOkqkeuj0fb1XQDjPRuV2MNYXp0U+ntSQwAAKjPFU2+trXQAAAAAElFTkSuQmCC)}</style>
 </head>
 <body>
 <canvas id="scene" role="img" aria-label=""></canvas>
+<div id="mail" aria-hidden="true" hidden>
+<div id="dim"></div>
+<div id="inside" class="env"><i class="p-zarf_ic"></i><i id="flap" class="p-zarf_acik_kapak"></i></div>
+<div id="packet"></div>
+<div id="pocket" class="env"><i class="p-zarf_cep"></i><i id="lid" class="p-zarf_kapak"></i><div id="seal"><i class="p-muhur_sol"></i><i class="p-muhur_sag"></i><b id="initial"></b></div></div>
+<div id="face" class="env"><i class="p-zarf_on"></i><span id="sender"></span><i id="stamp"></i><div id="mark"><i class="p-damga"></i><b id="count"></b><small id="unit"></small></div><span id="address"></span></div>
+</div>
 <main>
 <h1 id="title" aria-live="polite"></h1>
 <p id="body"></p>
 <div id="gap"></div>
 <button id="open" type="button" hidden></button>
-<article id="letter" tabindex="-1" hidden><h2 id="dear"></h2><p id="text"></p><p id="from"></p></article>
+<article id="letter" tabindex="-1" hidden><i class="crease"></i><i class="crease"></i><h2 id="dear"></h2><p id="text"></p><p id="from"></p></article>
 <button id="reply" type="button" hidden></button>
 </main>
-<footer><a id="report" href="mailto:support@boaappstudio.com"></a></footer>
+<footer><button id="back" type="button" hidden></button><a id="report" href="mailto:support@boaappstudio.com"></a></footer>
 <script>(function () {
 'use strict';
-var TEXTS = {"af":{"incomingWalking":"{name} stap na jou toe","incomingDoor":"{name} is by jou deur","openDoor":"Maak die deur oop","writeBack":"Skryf terug","brokenTitle":"Hierdie skakel kan nie gelees word nie","brokenBody":"’n Deel ontbreek dalk. Vra weer vir die skakel.","reportAbuse":"Rapporteer misbruik","dearName":"Liewe {name},","walkBack":"Stap ’n antwoord na {name}","incomingLeft":{"one":"{count} tree was oor toe dit gedeel is","other":"{count} treë was oor toe dit gedeel is"},"doorWalked":{"one":"{count} tree om vir jou ’n brief te bring.","other":"{count} treë om vir jou ’n brief te bring."}},"am":{"incomingWalking":"{name} በእግር ወደ እርስዎ እየመጡ ነው","incomingDoor":"{name} በርዎ ላይ ናቸው","openDoor":"በሩን ክፈት","writeBack":"መልስ ጻፍ","brokenTitle":"ይህ አገናኝ ሊነበብ አይችልም","brokenBody":"ምናልባት የተወሰነ ክፍል ጎድሎ ይሆናል። አገናኙን እንደገና ይጠይቁ።","reportAbuse":"አላግባብ መጠቀምን ሪፖርት አድርግ","dearName":"ሰላም {name}፣","walkBack":"ለ{name} መልስ በእግር ውሰድ","incomingLeft":{"one":"ሲጋራ {count} እርምጃ ቀርቶ ነበር","other":"ሲጋራ {count} እርምጃዎች ቀርተው ነበር"},"doorWalked":{"one":"ደብዳቤ ለማምጣት {count} እርምጃ።","other":"ደብዳቤ ለማምጣት {count} እርምጃዎች።"}},"ar":{"incomingWalking":"{name} في الطريق إليك مشيًا","incomingDoor":"{name} عند بابك","openDoor":"افتح الباب","writeBack":"اكتب ردًا","brokenTitle":"لا يمكن قراءة هذا الرابط","brokenBody":"ربما نقص جزء منه. اطلب إرسال الرابط مرة أخرى.","reportAbuse":"الإبلاغ عن إساءة","dearName":"مرحبًا {name}،","walkBack":"امشِ بردّك إلى {name}","incomingLeft":{"zero":"عند المشاركة بقيت {count} خطوة","one":"عند المشاركة بقيت خطوة واحدة","two":"عند المشاركة بقيت خطوتان","few":"عند المشاركة بقيت {count} خطوات","many":"عند المشاركة بقيت {count} خطوة","other":"عند المشاركة بقيت {count} خطوة"},"doorWalked":{"zero":"{count} خطوة لإيصال رسالة إليك.","one":"خطوة واحدة لإيصال رسالة إليك.","two":"خطوتان لإيصال رسالة إليك.","few":"{count} خطوات لإيصال رسالة إليك.","many":"{count} خطوة لإيصال رسالة إليك.","other":"{count} خطوة لإيصال رسالة إليك."}},"az":{"incomingWalking":"{name} sənə doğru yürüyür","incomingDoor":"{name} qapındadır","openDoor":"Qapını aç","writeBack":"Cavab yaz","brokenTitle":"Bu link oxunmur","brokenBody":"Bir hissəsi çatışmaya bilər. Linki yenidən istə.","reportAbuse":"Sui-istifadəni bildir","dearName":"Salam {name},","walkBack":"Cavabını yeriyərək apar: {name}","incomingLeft":{"other":"Paylaşılanda {count} addım qalmışdı"},"doorWalked":{"other":"Sənə məktub gətirmək üçün {count} addım."}},"be":{"incomingWalking":"{name} ідзе да цябе","incomingDoor":"{name} каля тваіх дзвярэй","openDoor":"Адчыніць дзверы","writeBack":"Адказаць","brokenTitle":"Гэту спасылку не прачытаць","brokenBody":"Магчыма, не хапае часткі. Папрасі спасылку яшчэ раз.","reportAbuse":"Паведаміць пра парушэнне","dearName":"Прывітанне, {name}!","walkBack":"Аднесці адказ: {name}","incomingLeft":{"one":"Калі гэтым падзяліліся, заставаўся {count} крок","few":"Калі гэтым падзяліліся, заставалася {count} крокі","many":"Калі гэтым падзяліліся, заставалася {count} крокаў","other":"Калі гэтым падзяліліся, заставалася {count} крокі"},"doorWalked":{"one":"{count} крок, каб прынесці табе ліст.","few":"{count} крокі, каб прынесці табе ліст.","many":"{count} крокаў, каб прынесці табе ліст.","other":"{count} крокі, каб прынесці табе ліст."}},"bg":{"incomingWalking":"{name} върви към теб","incomingDoor":"{name} е пред вратата ти","openDoor":"Отвори вратата","writeBack":"Отговори","brokenTitle":"Тази връзка не може да се прочете","brokenBody":"Може да липсва част. Помоли за връзката отново.","reportAbuse":"Съобщи за злоупотреба","dearName":"Здравей, {name},","walkBack":"Отнеси отговор: {name}","incomingLeft":{"one":"При споделянето оставаше {count} крачка","other":"При споделянето оставаха {count} крачки"},"doorWalked":{"one":"{count} крачка, за да ти донесе писмо.","other":"{count} крачки, за да ти донесе писмо."}},"bn":{"incomingWalking":"{name} হেঁটে আপনার কাছে আসছেন","incomingDoor":"{name} আপনার দরজায়","openDoor":"দরজা খুলুন","writeBack":"উত্তর লিখুন","brokenTitle":"এই লিংক পড়া যাচ্ছে না","brokenBody":"হয়তো এর কিছু অংশ বাদ পড়েছে। লিংকটি আবার চেয়ে নিন।","reportAbuse":"অপব্যবহারের অভিযোগ করুন","dearName":"প্রিয় {name},","walkBack":"{name}-এর কাছে উত্তর নিয়ে হাঁটুন","incomingLeft":{"one":"শেয়ার করার সময় {count} পদক্ষেপ বাকি ছিল","other":"শেয়ার করার সময় {count} পদক্ষেপ বাকি ছিল"},"doorWalked":{"one":"আপনাকে চিঠি পৌঁছে দিতে {count} পদক্ষেপ।","other":"আপনাকে চিঠি পৌঁছে দিতে {count} পদক্ষেপ।"}},"ca":{"incomingWalking":"{name} camina cap a tu","incomingDoor":"{name} és a la teva porta","openDoor":"Obre la porta","writeBack":"Respon","brokenTitle":"Aquest enllaç no es pot llegir","brokenBody":"Potser en falta una part. Torna a demanar l’enllaç.","reportAbuse":"Denuncia un abús","dearName":"Hola, {name},","walkBack":"Porta la resposta a {name}","incomingLeft":{"one":"Faltava {count} pas quan es va compartir","other":"Faltaven {count} passos quan es va compartir"},"doorWalked":{"one":"{count} pas per portar-te una carta.","other":"{count} passos per portar-te una carta."}},"cs":{"incomingWalking":"{name} jde k tobě","incomingDoor":"{name} stojí u tvých dveří","openDoor":"Otevřít dveře","writeBack":"Odepsat","brokenTitle":"Tento odkaz nelze přečíst","brokenBody":"Možná kousek chybí. Požádej o odkaz znovu.","reportAbuse":"Nahlásit zneužití","dearName":"Ahoj {name},","walkBack":"Donést odpověď: {name}","incomingLeft":{"one":"Při sdílení zbýval {count} krok","few":"Při sdílení zbývaly {count} kroky","other":"Při sdílení zbývalo {count} kroků"},"doorWalked":{"one":"{count} krok, aby ti přinesl dopis.","few":"{count} kroky, aby ti přinesl dopis.","other":"{count} kroků, aby ti přinesl dopis."}},"da":{"incomingWalking":"{name} går til dig","incomingDoor":"{name} står ved din dør","openDoor":"Åbn døren","writeBack":"Skriv tilbage","brokenTitle":"Linket kan ikke læses","brokenBody":"Måske mangler der en del. Bed om linket igen.","reportAbuse":"Anmeld misbrug","dearName":"Kære {name},","walkBack":"Gå med et svar til {name}","incomingLeft":{"one":"Der var {count} skridt tilbage, da dette blev delt","other":"Der var {count} skridt tilbage, da dette blev delt"},"doorWalked":{"one":"{count} skridt for at bringe dig et brev.","other":"{count} skridt for at bringe dig et brev."}},"de":{"incomingWalking":"{name} geht zu Fuß zu dir","incomingDoor":"{name} steht vor deiner Tür","openDoor":"Tür öffnen","writeBack":"Antworten","brokenTitle":"Dieser Link lässt sich nicht lesen","brokenBody":"Vielleicht fehlt ein Teil. Bitte um einen neuen Link.","reportAbuse":"Missbrauch melden","dearName":"Hallo {name},","walkBack":"Antwort zu {name} tragen","incomingLeft":{"one":"Beim Teilen fehlte noch {count} Schritt","other":"Beim Teilen fehlten noch {count} Schritte"},"doorWalked":{"one":"{count} Schritt, um dir einen Brief zu bringen.","other":"{count} Schritte, um dir einen Brief zu bringen."}},"el":{"incomingWalking":"Έρχεται προς εσένα: {name}","incomingDoor":"Στην πόρτα σου: {name}","openDoor":"Άνοιξε την πόρτα","writeBack":"Απάντησε","brokenTitle":"Αυτός ο σύνδεσμος δεν διαβάζεται","brokenBody":"Ίσως λείπει ένα κομμάτι. Ζήτησε ξανά τον σύνδεσμο.","reportAbuse":"Αναφορά κατάχρησης","dearName":"Γεια σου {name},","walkBack":"Πήγαινε απάντηση: {name}","incomingLeft":{"one":"Όταν κοινοποιήθηκε, έμενε {count} βήμα","other":"Όταν κοινοποιήθηκε, έμεναν {count} βήματα"},"doorWalked":{"one":"{count} βήμα για να σου φέρει ένα γράμμα.","other":"{count} βήματα για να σου φέρει ένα γράμμα."}},"en":{"incomingWalking":"{name} is walking to you","incomingDoor":"{name} is at your door","openDoor":"Open the door","writeBack":"Write back","brokenTitle":"This link cannot be read","brokenBody":"Part of it may be missing. Ask for the link again.","reportAbuse":"Report abuse","dearName":"Dear {name},","walkBack":"Walk a reply to {name}","incomingLeft":{"one":"{count} step was left when this was shared","other":"{count} steps were left when this was shared"},"doorWalked":{"one":"{count} step to bring you a letter.","other":"{count} steps to bring you a letter."}},"es":{"incomingWalking":"{name} camina hacia ti","incomingDoor":"{name} está en tu puerta","openDoor":"Abrir la puerta","writeBack":"Responder","brokenTitle":"Este enlace no se puede leer","brokenBody":"Puede que falte una parte. Pide el enlace otra vez.","reportAbuse":"Denunciar un abuso","dearName":"Hola, {name}:","walkBack":"Llevar la respuesta a {name}","incomingLeft":{"one":"Al compartirlo faltaba {count} paso","other":"Al compartirlo faltaban {count} pasos"},"doorWalked":{"one":"{count} paso para traerte una carta.","other":"{count} pasos para traerte una carta."}},"et":{"incomingWalking":"{name} kõnnib sinu juurde","incomingDoor":"{name} on su ukse taga","openDoor":"Ava uks","writeBack":"Vasta","brokenTitle":"Seda linki ei saa lugeda","brokenBody":"Osa sellest võib puududa. Küsi linki uuesti.","reportAbuse":"Teata väärkasutusest","dearName":"Tere, {name}!","walkBack":"Vii vastus kohale: {name}","incomingLeft":{"one":"Jagamise ajal oli jäänud {count} samm","other":"Jagamise ajal oli jäänud {count} sammu"},"doorWalked":{"one":"{count} samm, et tuua sulle kiri.","other":"{count} sammu, et tuua sulle kiri."}},"eu":{"incomingWalking":"{name} zugana dator oinez","incomingDoor":"{name} zure atean dago","openDoor":"Ireki atea","writeBack":"Erantzun","brokenTitle":"Ezin da esteka hau irakurri","brokenBody":"Agian zati bat falta da. Eskatu esteka berriro.","reportAbuse":"Salatu abusua","dearName":"Kaixo, {name}:","walkBack":"Eraman erantzuna: {name}","incomingLeft":{"one":"Partekatzean urrats {count} falta zen","other":"Partekatzean {count} urrats falta ziren"},"doorWalked":{"one":"urrats {count} zuri gutun bat ekartzeko.","other":"{count} urrats zuri gutun bat ekartzeko."}},"fa":{"incomingWalking":"{name} دارد پیاده به سوی تو می‌آید","incomingDoor":"{name} جلوی در خانه‌ات است","openDoor":"در را باز کن","writeBack":"پاسخ بنویس","brokenTitle":"این لینک خوانده نمی‌شود","brokenBody":"شاید بخشی از آن جا افتاده. بخواه لینک را دوباره بفرستند.","reportAbuse":"گزارش سوءاستفاده","dearName":"{name} عزیز،","walkBack":"پاسخ را پیاده به {name} برسان","incomingLeft":{"one":"هنگام هم‌رسانی {count} قدم مانده بود","other":"هنگام هم‌رسانی {count} قدم مانده بود"},"doorWalked":{"one":"{count} قدم برای رساندن نامه‌ای به تو.","other":"{count} قدم برای رساندن نامه‌ای به تو."}},"fi":{"incomingWalking":"{name} kävelee luoksesi","incomingDoor":"{name} on ovellasi","openDoor":"Avaa ovi","writeBack":"Vastaa","brokenTitle":"Linkkiä ei voi lukea","brokenBody":"Osa siitä voi puuttua. Pyydä linkkiä uudelleen.","reportAbuse":"Ilmoita väärinkäytöstä","dearName":"Hei {name},","walkBack":"Kävele vastaus perille: {name}","incomingLeft":{"one":"Jaettaessa oli jäljellä {count} askel","other":"Jaettaessa oli jäljellä {count} askelta"},"doorWalked":{"one":"{count} askel, jotta saisit kirjeen.","other":"{count} askelta, jotta saisit kirjeen."}},"fil":{"incomingWalking":"Naglalakad si {name} papunta sa iyo","incomingDoor":"Nasa pinto mo si {name}","openDoor":"Buksan ang pinto","writeBack":"Sumagot","brokenTitle":"Hindi mabasa ang link na ito","brokenBody":"Baka may kulang na bahagi. Hingin muli ang link.","reportAbuse":"Mag-ulat ng pang-aabuso","dearName":"Mahal na {name},","walkBack":"Ilakad ang sagot kay {name}","incomingLeft":{"one":"{count} hakbang na lang nang ibahagi ito","other":"{count} hakbang na lang nang ibahagi ito"},"doorWalked":{"one":"{count} hakbang para dalhan ka ng liham.","other":"{count} hakbang para dalhan ka ng liham."}},"fr":{"incomingWalking":"{name} marche vers toi","incomingDoor":"{name} est à ta porte","openDoor":"Ouvrir la porte","writeBack":"Répondre","brokenTitle":"Ce lien est illisible","brokenBody":"Il en manque peut-être une partie. Redemande le lien.","reportAbuse":"Signaler un abus","dearName":"Bonjour {name},","walkBack":"Porter une réponse à {name}","incomingLeft":{"one":"Il restait {count} pas au moment du partage","other":"Il restait {count} pas au moment du partage"},"doorWalked":{"one":"{count} pas pour t’apporter une lettre.","other":"{count} pas pour t’apporter une lettre."}},"gl":{"incomingWalking":"{name} camiña cara a ti","incomingDoor":"{name} está na túa porta","openDoor":"Abrir a porta","writeBack":"Responder","brokenTitle":"Esta ligazón non se pode ler","brokenBody":"Pode que falte unha parte. Pide a ligazón outra vez.","reportAbuse":"Denunciar un abuso","dearName":"Ola, {name}:","walkBack":"Levar a resposta a {name}","incomingLeft":{"one":"Ao compartilo faltaba {count} paso","other":"Ao compartilo faltaban {count} pasos"},"doorWalked":{"one":"{count} paso para traerche unha carta.","other":"{count} pasos para traerche unha carta."}},"gu":{"incomingWalking":"{name} ચાલીને તમારી પાસે આવે છે","incomingDoor":"{name} તમારા બારણે છે","openDoor":"બારણું ખોલો","writeBack":"જવાબ લખો","brokenTitle":"આ લિંક વાંચી શકાતી નથી","brokenBody":"કદાચ તેનો થોડો ભાગ રહી ગયો છે. લિંક ફરી મંગાવો.","reportAbuse":"દુરુપયોગની જાણ કરો","dearName":"પ્રિય {name},","walkBack":"{name} સુધી જવાબ ચાલીને પહોંચાડો","incomingLeft":{"one":"શેર કરતી વખતે {count} પગલું બાકી હતું","other":"શેર કરતી વખતે {count} પગલાં બાકી હતાં"},"doorWalked":{"one":"તમને પત્ર પહોંચાડવા {count} પગલું.","other":"તમને પત્ર પહોંચાડવા {count} પગલાં."}},"he":{"incomingWalking":"המכתב בדרך אליך ברגל, מאת {name}","incomingDoor":"דפיקה בדלת: {name}","openDoor":"לפתוח את הדלת","writeBack":"לכתוב תשובה","brokenTitle":"אי אפשר לקרוא את הקישור הזה","brokenBody":"ייתכן שחלק ממנו חסר. כדאי לבקש את הקישור שוב.","reportAbuse":"דיווח על שימוש לרעה","dearName":"שלום {name},","walkBack":"ללכת עם תשובה אל {name}","incomingLeft":{"one":"בזמן השיתוף נשאר צעד אחד","two":"בזמן השיתוף נשארו שני צעדים","other":"בזמן השיתוף נשארו {count} צעדים"},"doorWalked":{"one":"צעד אחד כדי להביא לך מכתב.","two":"שני צעדים כדי להביא לך מכתב.","other":"{count} צעדים כדי להביא לך מכתב."}},"hi":{"incomingWalking":"{name} पैदल आपकी ओर आ रहे हैं","incomingDoor":"{name} आपके दरवाज़े पर हैं","openDoor":"दरवाज़ा खोलें","writeBack":"जवाब लिखें","brokenTitle":"यह लिंक पढ़ा नहीं जा सकता","brokenBody":"शायद इसका कुछ हिस्सा छूट गया है। लिंक फिर से मँगवाएँ।","reportAbuse":"दुरुपयोग की शिकायत करें","dearName":"प्रिय {name},","walkBack":"{name} तक जवाब पैदल पहुँचाएँ","incomingLeft":{"one":"शेयर करते समय {count} कदम बाकी था","other":"शेयर करते समय {count} कदम बाकी थे"},"doorWalked":{"one":"आप तक चिट्ठी लाने के लिए {count} कदम।","other":"आप तक चिट्ठी लाने के लिए {count} कदम।"}},"hr":{"incomingWalking":"{name} hoda k tebi","incomingDoor":"{name} je pred tvojim vratima","openDoor":"Otvori vrata","writeBack":"Odgovori","brokenTitle":"Ova se poveznica ne može pročitati","brokenBody":"Možda nedostaje dio. Zatraži poveznicu ponovno.","reportAbuse":"Prijavi zlouporabu","dearName":"Bok, {name},","walkBack":"Odnesi odgovor: {name}","incomingLeft":{"one":"Pri dijeljenju je ostao još {count} korak","few":"Pri dijeljenju su ostala još {count} koraka","other":"Pri dijeljenju je ostalo još {count} koraka"},"doorWalked":{"one":"{count} korak da ti donese pismo.","few":"{count} koraka da ti donese pismo.","other":"{count} koraka da ti donese pismo."}},"hu":{"incomingWalking":"{name} hozzád sétál","incomingDoor":"{name} az ajtódnál van","openDoor":"Ajtó kinyitása","writeBack":"Válasz írása","brokenTitle":"Ez a link nem olvasható","brokenBody":"Lehet, hogy hiányzik belőle. Kérd el újra a linket.","reportAbuse":"Visszaélés jelentése","dearName":"Szia, {name}!","walkBack":"Vidd el a választ: {name}","incomingLeft":{"one":"Megosztáskor még {count} lépés volt hátra","other":"Megosztáskor még {count} lépés volt hátra"},"doorWalked":{"one":"{count} lépés, hogy levelet hozzon neked.","other":"{count} lépés, hogy levelet hozzon neked."}},"hy":{"incomingWalking":"{name} քայլում է դեպի քեզ","incomingDoor":"{name} քո դռան մոտ է","openDoor":"Բացել դուռը","writeBack":"Պատասխան գրել","brokenTitle":"Այս հղումը չի կարդացվում","brokenBody":"Հնարավոր է՝ մի մասը պակասում է։ Խնդրիր հղումը նորից։","reportAbuse":"Հաղորդել չարաշահման մասին","dearName":"Բարև, {name},","walkBack":"Տանել պատասխանը՝ {name}","incomingLeft":{"one":"Կիսվելիս մնացել էր {count} քայլ","other":"Կիսվելիս մնացել էր {count} քայլ"},"doorWalked":{"one":"{count} քայլ՝ քեզ նամակ բերելու համար։","other":"{count} քայլ՝ քեզ նամակ բերելու համար։"}},"id":{"incomingWalking":"{name} sedang berjalan ke rumahmu","incomingDoor":"{name} di depan pintumu","openDoor":"Buka pintu","writeBack":"Balas","brokenTitle":"Tautan ini tidak bisa dibaca","brokenBody":"Mungkin ada bagian yang hilang. Minta tautannya lagi.","reportAbuse":"Laporkan penyalahgunaan","dearName":"Halo {name},","walkBack":"Antar balasan ke {name}","incomingLeft":{"other":"Tersisa {count} langkah saat ini dibagikan"},"doorWalked":{"other":"{count} langkah untuk mengantar surat kepadamu."}},"is":{"incomingWalking":"{name} er á leiðinni til þín","incomingDoor":"{name} er við dyrnar hjá þér","openDoor":"Opna dyrnar","writeBack":"Svara","brokenTitle":"Ekki er hægt að lesa tengilinn","brokenBody":"Kannski vantar hluta. Biddu aftur um tengilinn.","reportAbuse":"Tilkynna misnotkun","dearName":"Halló {name},","walkBack":"Ganga með svar: {name}","incomingLeft":{"one":"{count} skref var eftir þegar þessu var deilt","other":"{count} skref voru eftir þegar þessu var deilt"},"doorWalked":{"one":"{count} skref til að færa þér bréf.","other":"{count} skref til að færa þér bréf."}},"it":{"incomingWalking":"{name} cammina verso di te","incomingDoor":"{name} è alla tua porta","openDoor":"Apri la porta","writeBack":"Rispondi","brokenTitle":"Questo link non si può leggere","brokenBody":"Forse ne manca un pezzo. Chiedi di nuovo il link.","reportAbuse":"Segnala un abuso","dearName":"Ciao {name},","walkBack":"Porta la risposta a {name}","incomingLeft":{"one":"Al momento della condivisione mancava {count} passo","other":"Al momento della condivisione mancavano {count} passi"},"doorWalked":{"one":"{count} passo per portarti una lettera.","other":"{count} passi per portarti una lettera."}},"ja":{"incomingWalking":"{name}さんがあなたのもとへ歩いています","incomingDoor":"{name}さんがドアの前にいます","openDoor":"ドアを開ける","writeBack":"返事を書く","brokenTitle":"このリンクは読めません","brokenBody":"一部が欠けているかもしれません。もう一度送ってもらってください。","reportAbuse":"不正利用を報告","dearName":"{name}さんへ","walkBack":"{name}さんへ返事を歩いて届ける","incomingLeft":{"other":"共有した時点であと{count}歩でした"},"doorWalked":{"other":"あなたに手紙を届けるために{count}歩。"}},"ka":{"incomingWalking":"{name} ფეხით მოდის შენკენ","incomingDoor":"{name} შენს კართან არის","openDoor":"კარის გაღება","writeBack":"პასუხის დაწერა","brokenTitle":"ეს ბმული არ იკითხება","brokenBody":"შეიძლება ნაწილი აკლია. ითხოვე ბმული ხელახლა.","reportAbuse":"დარღვევის შეტყობინება","dearName":"გამარჯობა, {name},","walkBack":"წაუღე პასუხი: {name}","incomingLeft":{"one":"გაზიარებისას დარჩენილი იყო {count} ნაბიჯი","other":"გაზიარებისას დარჩენილი იყო {count} ნაბიჯი"},"doorWalked":{"one":"{count} ნაბიჯი, რომ წერილი მოგიტანოს.","other":"{count} ნაბიჯი, რომ წერილი მოგიტანოს."}},"kk":{"incomingWalking":"{name} саған қарай жаяу келе жатыр","incomingDoor":"{name} есігіңнің алдында","openDoor":"Есікті ашу","writeBack":"Жауап жазу","brokenTitle":"Бұл сілтеме оқылмайды","brokenBody":"Бір бөлігі жетіспеуі мүмкін. Сілтемені қайта сұра.","reportAbuse":"Теріс пайдалану туралы хабарлау","dearName":"Сәлем, {name}!","walkBack":"Жауапты жаяу жеткізу: {name}","incomingLeft":{"one":"Бөліскен кезде {count} қадам қалған еді","other":"Бөліскен кезде {count} қадам қалған еді"},"doorWalked":{"one":"Саған хат жеткізу үшін {count} қадам.","other":"Саған хат жеткізу үшін {count} қадам."}},"km":{"incomingWalking":"{name} កំពុងដើរមករកអ្នក","incomingDoor":"{name} នៅមុខទ្វាររបស់អ្នក","openDoor":"បើកទ្វារ","writeBack":"សរសេរតប","brokenTitle":"មិនអាចអានតំណនេះបានទេ","brokenBody":"ប្រហែលជាបាត់ផ្នែកខ្លះ។ សូមសុំតំណម្តងទៀត។","reportAbuse":"រាយការណ៍ការប្រើប្រាស់ខុស","dearName":"ជូនចំពោះ {name}","walkBack":"ដើរយកចម្លើយទៅ {name}","incomingLeft":{"other":"ពេលចែករំលែក នៅសល់ {count} ជំហាន"},"doorWalked":{"other":"{count} ជំហាន ដើម្បីយកសំបុត្រមកឱ្យអ្នក។"}},"kn":{"incomingWalking":"{name} ನಡೆದು ನಿಮ್ಮ ಬಳಿಗೆ ಬರುತ್ತಿದ್ದಾರೆ","incomingDoor":"{name} ನಿಮ್ಮ ಬಾಗಿಲ ಬಳಿ ಇದ್ದಾರೆ","openDoor":"ಬಾಗಿಲು ತೆರೆಯಿರಿ","writeBack":"ಉತ್ತರ ಬರೆಯಿರಿ","brokenTitle":"ಈ ಲಿಂಕ್ ಓದಲಾಗುತ್ತಿಲ್ಲ","brokenBody":"ಸ್ವಲ್ಪ ಭಾಗ ಬಿಟ್ಟುಹೋಗಿರಬಹುದು. ಲಿಂಕ್ ಅನ್ನು ಮತ್ತೆ ಕೇಳಿ.","reportAbuse":"ದುರುಪಯೋಗ ವರದಿ ಮಾಡಿ","dearName":"ಪ್ರಿಯ {name},","walkBack":"ಉತ್ತರವನ್ನು ನಡೆದು ತಲುಪಿಸಿ: {name}","incomingLeft":{"one":"ಹಂಚಿಕೊಂಡಾಗ {count} ಹೆಜ್ಜೆ ಉಳಿದಿತ್ತು","other":"ಹಂಚಿಕೊಂಡಾಗ {count} ಹೆಜ್ಜೆಗಳು ಉಳಿದಿದ್ದವು"},"doorWalked":{"one":"ನಿಮಗೆ ಪತ್ರ ತರಲು {count} ಹೆಜ್ಜೆ.","other":"ನಿಮಗೆ ಪತ್ರ ತರಲು {count} ಹೆಜ್ಜೆಗಳು."}},"ko":{"incomingWalking":"{name} 님이 걸어오고 있어요","incomingDoor":"{name} 님이 문 앞에 있어요","openDoor":"문 열기","writeBack":"답장 쓰기","brokenTitle":"이 링크를 읽을 수 없어요","brokenBody":"일부가 빠졌을 수 있어요. 링크를 다시 보내 달라고 하세요.","reportAbuse":"악용 신고","dearName":"{name} 님께","walkBack":"{name} 님께 답장 걸어서 전하기","incomingLeft":{"other":"공유할 때 {count}걸음 남아 있었어요"},"doorWalked":{"other":"편지를 전하려고 {count}걸음."}},"ky":{"incomingWalking":"{name} сага карай жөө келатат","incomingDoor":"{name} эшигиңдин алдында","openDoor":"Эшикти ачуу","writeBack":"Жооп жазуу","brokenTitle":"Бул шилтеме окулбайт","brokenBody":"Бир бөлүгү жетишпей калышы мүмкүн. Шилтемени кайра сура.","reportAbuse":"Кыянаттык тууралуу билдирүү","dearName":"Салам, {name}!","walkBack":"Жоопту жөө жеткирүү: {name}","incomingLeft":{"one":"Бөлүшкөндө {count} кадам калган эле","other":"Бөлүшкөндө {count} кадам калган эле"},"doorWalked":{"one":"Сага кат жеткирүү үчүн {count} кадам.","other":"Сага кат жеткирүү үчүн {count} кадам."}},"lo":{"incomingWalking":"{name} ກຳລັງຍ່າງມາຫາທ່ານ","incomingDoor":"{name} ຢູ່ໜ້າປະຕູຂອງທ່ານ","openDoor":"ເປີດປະຕູ","writeBack":"ຂຽນຕອບ","brokenTitle":"ອ່ານລິ້ງນີ້ບໍ່ໄດ້","brokenBody":"ອາດມີບາງສ່ວນຂາດໄປ. ຂໍລິ້ງອີກຄັ້ງ.","reportAbuse":"ລາຍງານການໃຊ້ໃນທາງທີ່ຜິດ","dearName":"ສະບາຍດີ {name},","walkBack":"ຍ່າງເອົາຄຳຕອບໄປໃຫ້ {name}","incomingLeft":{"other":"ຕອນແບ່ງປັນເຫຼືອອີກ {count} ກ້າວ"},"doorWalked":{"other":"{count} ກ້າວ ເພື່ອນຳຈົດໝາຍມາໃຫ້ເຈົ້າ."}},"lt":{"incomingWalking":"{name} eina pas tave","incomingDoor":"{name} prie tavo durų","openDoor":"Atidaryti duris","writeBack":"Atsakyti","brokenTitle":"Šios nuorodos perskaityti nepavyksta","brokenBody":"Gali trūkti dalies. Paprašyk nuorodos dar kartą.","reportAbuse":"Pranešti apie piktnaudžiavimą","dearName":"Sveiki, {name},","walkBack":"Nunešk atsakymą: {name}","incomingLeft":{"one":"Dalijantis buvo likęs {count} žingsnis","few":"Dalijantis buvo likę {count} žingsniai","other":"Dalijantis buvo likę {count} žingsnių"},"doorWalked":{"one":"{count} žingsnis, kad atneštų tau laišką.","few":"{count} žingsniai, kad atneštų tau laišką.","other":"{count} žingsnių, kad atneštų tau laišką."}},"lv":{"incomingWalking":"{name} nāk pie tevis","incomingDoor":"{name} ir pie tavām durvīm","openDoor":"Atvērt durvis","writeBack":"Atbildēt","brokenTitle":"Šo saiti nevar nolasīt","brokenBody":"Iespējams, trūkst kādas daļas. Palūdz saiti vēlreiz.","reportAbuse":"Ziņot par ļaunprātību","dearName":"Sveiki, {name}!","walkBack":"Aiznes atbildi: {name}","incomingLeft":{"zero":"Kopīgošanas brīdī bija atlikuši {count} soļu","one":"Kopīgošanas brīdī bija atlicis {count} solis","other":"Kopīgošanas brīdī bija atlikuši {count} soļi"},"doorWalked":{"zero":"{count} soļu, lai atnestu tev vēstuli.","one":"{count} solis, lai atnestu tev vēstuli.","other":"{count} soļi, lai atnestu tev vēstuli."}},"mk":{"incomingWalking":"{name} оди кон тебе","incomingDoor":"{name} е пред твојата врата","openDoor":"Отвори ја вратата","writeBack":"Одговори","brokenTitle":"Овој линк не може да се прочита","brokenBody":"Можеби недостига дел. Побарај го линкот пак.","reportAbuse":"Пријави злоупотреба","dearName":"Здраво, {name},","walkBack":"Однеси одговор: {name}","incomingLeft":{"one":"При споделувањето остануваше {count} чекор","other":"При споделувањето остануваа {count} чекори"},"doorWalked":{"one":"{count} чекор за да ти донесе писмо.","other":"{count} чекори за да ти донесе писмо."}},"ml":{"incomingWalking":"{name} നിങ്ങളുടെ അരികിലേക്ക് നടന്നുവരുന്നു","incomingDoor":"{name} നിങ്ങളുടെ വാതിൽക്കലുണ്ട്","openDoor":"വാതിൽ തുറക്കുക","writeBack":"മറുപടി എഴുതുക","brokenTitle":"ഈ ലിങ്ക് വായിക്കാനാവുന്നില്ല","brokenBody":"ഒരു ഭാഗം വിട്ടുപോയിരിക്കാം. ലിങ്ക് വീണ്ടും ചോദിക്കൂ.","reportAbuse":"ദുരുപയോഗം റിപ്പോർട്ട് ചെയ്യുക","dearName":"പ്രിയ {name},","walkBack":"മറുപടി നടന്ന് എത്തിക്കുക: {name}","incomingLeft":{"one":"പങ്കിട്ടപ്പോൾ {count} ചുവട് ബാക്കിയുണ്ടായിരുന്നു","other":"പങ്കിട്ടപ്പോൾ {count} ചുവടുകൾ ബാക്കിയുണ്ടായിരുന്നു"},"doorWalked":{"one":"നിങ്ങൾക്ക് ഒരു കത്ത് എത്തിക്കാൻ {count} ചുവട്.","other":"നിങ്ങൾക്ക് ഒരു കത്ത് എത്തിക്കാൻ {count} ചുവടുകൾ."}},"mn":{"incomingWalking":"{name} тан руу алхаж байна","incomingDoor":"{name} таны хаалганы өмнө байна","openDoor":"Хаалгыг нээх","writeBack":"Хариу бичих","brokenTitle":"Энэ холбоосыг уншиж чадсангүй","brokenBody":"Зарим хэсэг нь дутуу байж магадгүй. Холбоосыг дахин гуйгаарай.","reportAbuse":"Зүй бус хэрэглээг мэдээлэх","dearName":"Сайн уу, {name},","walkBack":"Хариуг алхаж хүргэх: {name}","incomingLeft":{"one":"Хуваалцах үед {count} алхам үлдсэн байсан","other":"Хуваалцах үед {count} алхам үлдсэн байсан"},"doorWalked":{"one":"Танд захидал хүргэхийн тулд {count} алхам.","other":"Танд захидал хүргэхийн тулд {count} алхам."}},"mr":{"incomingWalking":"{name}: चालत तुमच्याकडे","incomingDoor":"{name} तुमच्या दारात","openDoor":"दार उघडा","writeBack":"उत्तर लिहा","brokenTitle":"ही लिंक वाचता येत नाही","brokenBody":"कदाचित तिचा काही भाग राहिला आहे. लिंक पुन्हा मागा.","reportAbuse":"गैरवापराची तक्रार करा","dearName":"प्रिय {name},","walkBack":"उत्तर चालत पोहोचवा: {name}","incomingLeft":{"one":"शेअर करताना {count} पाऊल बाकी होते","other":"शेअर करताना {count} पावले बाकी होती"},"doorWalked":{"one":"तुमच्यापर्यंत पत्र आणण्यासाठी {count} पाऊल.","other":"तुमच्यापर्यंत पत्र आणण्यासाठी {count} पावले."}},"ms":{"incomingWalking":"{name} sedang berjalan ke rumahmu","incomingDoor":"{name} di depan pintumu","openDoor":"Buka pintu","writeBack":"Balas","brokenTitle":"Pautan ini tidak dapat dibaca","brokenBody":"Mungkin ada bahagian yang hilang. Minta pautan sekali lagi.","reportAbuse":"Laporkan penyalahgunaan","dearName":"Hai {name},","walkBack":"Hantar balasan kepada {name}","incomingLeft":{"other":"Tinggal {count} langkah semasa ini dikongsi"},"doorWalked":{"other":"{count} langkah untuk membawa surat kepadamu."}},"my":{"incomingWalking":"{name} က သင့်ဆီ လမ်းလျှောက်လာနေသည်","incomingDoor":"{name} က သင့်တံခါးဝတွင် ရှိသည်","openDoor":"တံခါးဖွင့်ပါ","writeBack":"စာပြန်ရေးပါ","brokenTitle":"ဤလင့်ခ်ကို မဖတ်နိုင်ပါ","brokenBody":"တစ်စိတ်တစ်ပိုင်း ကျန်ခဲ့နိုင်သည်။ လင့်ခ်ကို ထပ်တောင်းပါ။","reportAbuse":"အလွဲသုံးမှုကို တိုင်ကြားပါ","dearName":"{name} ရေ၊","walkBack":"{name} ထံ အဖြေစာ လမ်းလျှောက်ပို့ပါ","incomingLeft":{"other":"မျှဝေချိန်တွင် ခြေလှမ်း {count} ကျန်ခဲ့သည်"},"doorWalked":{"other":"သင့်ထံ စာယူလာရန် ခြေလှမ်း {count}။"}},"nb":{"incomingWalking":"{name} går til deg","incomingDoor":"{name} står ved døren din","openDoor":"Åpne døren","writeBack":"Skriv tilbake","brokenTitle":"Lenken kan ikke leses","brokenBody":"Noe kan mangle. Be om lenken på nytt.","reportAbuse":"Rapporter misbruk","dearName":"Kjære {name},","walkBack":"Gå med et svar til {name}","incomingLeft":{"one":"Det var {count} skritt igjen da dette ble delt","other":"Det var {count} skritt igjen da dette ble delt"},"doorWalked":{"one":"{count} skritt for å bringe deg et brev.","other":"{count} skritt for å bringe deg et brev."}},"ne":{"incomingWalking":"{name} हिँड्दै तपाईंतिर आउँदै हुनुहुन्छ","incomingDoor":"{name} तपाईंको ढोकामा हुनुहुन्छ","openDoor":"ढोका खोल्नुहोस्","writeBack":"जवाफ लेख्नुहोस्","brokenTitle":"यो लिंक पढ्न सकिँदैन","brokenBody":"यसको केही भाग छुटेको हुन सक्छ। लिंक फेरि माग्नुहोस्।","reportAbuse":"दुरुपयोगको उजुरी गर्नुहोस्","dearName":"प्रिय {name},","walkBack":"{name} सम्म जवाफ हिँडेर पुर्‍याउनुहोस्","incomingLeft":{"one":"सेयर गर्दा {count} पाइला बाँकी थियो","other":"सेयर गर्दा {count} पाइला बाँकी थिए"},"doorWalked":{"one":"तपाईंलाई चिठी ल्याउन {count} पाइला।","other":"तपाईंलाई चिठी ल्याउन {count} पाइला।"}},"nl":{"incomingWalking":"{name} loopt naar je toe","incomingDoor":"{name} staat voor je deur","openDoor":"Deur openen","writeBack":"Terugschrijven","brokenTitle":"Deze link is niet te lezen","brokenBody":"Misschien ontbreekt er een stuk. Vraag opnieuw om de link.","reportAbuse":"Misbruik melden","dearName":"Lieve {name},","walkBack":"Loop met een antwoord naar {name}","incomingLeft":{"one":"Bij het delen was het nog {count} stap","other":"Bij het delen waren het nog {count} stappen"},"doorWalked":{"one":"{count} stap om je een brief te brengen.","other":"{count} stappen om je een brief te brengen."}},"pa":{"incomingWalking":"{name} ਪੈਦਲ ਤੁਹਾਡੇ ਵੱਲ ਆ ਰਹੇ ਹਨ","incomingDoor":"{name} ਤੁਹਾਡੇ ਦਰਵਾਜ਼ੇ 'ਤੇ ਹਨ","openDoor":"ਦਰਵਾਜ਼ਾ ਖੋਲ੍ਹੋ","writeBack":"ਜਵਾਬ ਲਿਖੋ","brokenTitle":"ਇਹ ਲਿੰਕ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ","brokenBody":"ਸ਼ਾਇਦ ਇਸਦਾ ਕੁਝ ਹਿੱਸਾ ਰਹਿ ਗਿਆ ਹੈ। ਲਿੰਕ ਦੁਬਾਰਾ ਮੰਗਵਾਓ।","reportAbuse":"ਦੁਰਵਰਤੋਂ ਦੀ ਸ਼ਿਕਾਇਤ ਕਰੋ","dearName":"ਪਿਆਰੇ {name},","walkBack":"{name} ਤੱਕ ਜਵਾਬ ਪੈਦਲ ਪਹੁੰਚਾਓ","incomingLeft":{"one":"ਸਾਂਝਾ ਕਰਨ ਵੇਲੇ {count} ਕਦਮ ਬਾਕੀ ਸੀ","other":"ਸਾਂਝਾ ਕਰਨ ਵੇਲੇ {count} ਕਦਮ ਬਾਕੀ ਸਨ"},"doorWalked":{"one":"ਤੁਹਾਡੇ ਤੱਕ ਚਿੱਠੀ ਲਿਆਉਣ ਲਈ {count} ਕਦਮ।","other":"ਤੁਹਾਡੇ ਤੱਕ ਚਿੱਠੀ ਲਿਆਉਣ ਲਈ {count} ਕਦਮ।"}},"pl":{"incomingWalking":"{name} idzie do ciebie","incomingDoor":"{name} stoi u twoich drzwi","openDoor":"Otwórz drzwi","writeBack":"Odpisz","brokenTitle":"Tego linku nie da się odczytać","brokenBody":"Może brakować jego części. Poproś o link jeszcze raz.","reportAbuse":"Zgłoś nadużycie","dearName":"Cześć, {name},","walkBack":"Zanieś odpowiedź: {name}","incomingLeft":{"one":"W chwili udostępnienia brakowało {count} kroku","few":"W chwili udostępnienia brakowało {count} kroków","many":"W chwili udostępnienia brakowało {count} kroków","other":"W chwili udostępnienia brakowało {count} kroków"},"doorWalked":{"one":"{count} krok, żeby przynieść ci list.","few":"{count} kroki, żeby przynieść ci list.","many":"{count} kroków, żeby przynieść ci list.","other":"{count} kroki, żeby przynieść ci list."}},"pt":{"incomingWalking":"{name} está andando até você","incomingDoor":"{name} está na sua porta","openDoor":"Abrir a porta","writeBack":"Responder","brokenTitle":"Não foi possível ler este link","brokenBody":"Pode estar faltando uma parte. Peça o link de novo.","reportAbuse":"Denunciar abuso","dearName":"Oi, {name},","walkBack":"Levar a resposta a {name}","incomingLeft":{"one":"Faltava {count} passo quando isto foi compartilhado","other":"Faltavam {count} passos quando isto foi compartilhado"},"doorWalked":{"one":"{count} passo para trazer uma carta para você.","other":"{count} passos para trazer uma carta para você."}},"pt_PT":{"incomingWalking":"{name} vem a caminhar para ti","incomingDoor":"{name} está à tua porta","openDoor":"Abrir a porta","writeBack":"Responder","brokenTitle":"Não é possível ler esta ligação","brokenBody":"Pode faltar uma parte. Pede a ligação outra vez.","reportAbuse":"Denunciar abuso","dearName":"Olá, {name},","walkBack":"Levar a resposta a {name}","incomingLeft":{"one":"Faltava {count} passo quando isto foi partilhado","other":"Faltavam {count} passos quando isto foi partilhado"},"doorWalked":{"one":"{count} passo para te trazer uma carta.","other":"{count} passos para te trazer uma carta."}},"ro":{"incomingWalking":"{name} merge spre tine","incomingDoor":"{name} e la ușa ta","openDoor":"Deschide ușa","writeBack":"Răspunde","brokenTitle":"Linkul nu poate fi citit","brokenBody":"Poate lipsește o parte. Cere linkul din nou.","reportAbuse":"Raportează un abuz","dearName":"Bună, {name},","walkBack":"Du răspunsul la {name}","incomingLeft":{"one":"Mai era {count} pas la momentul distribuirii","few":"Mai erau {count} pași la momentul distribuirii","other":"Mai erau {count} de pași la momentul distribuirii"},"doorWalked":{"one":"{count} pas ca să-ți aducă o scrisoare.","few":"{count} pași ca să-ți aducă o scrisoare.","other":"{count} de pași ca să-ți aducă o scrisoare."}},"ru":{"incomingWalking":"{name} идёт к тебе","incomingDoor":"{name} у твоей двери","openDoor":"Открыть дверь","writeBack":"Ответить","brokenTitle":"Эту ссылку не прочитать","brokenBody":"Возможно, часть потерялась. Попроси ссылку ещё раз.","reportAbuse":"Сообщить о нарушении","dearName":"Привет, {name}!","walkBack":"Отнести ответ: {name}","incomingLeft":{"one":"Когда этим поделились, оставался {count} шаг","few":"Когда этим поделились, оставалось {count} шага","many":"Когда этим поделились, оставалось {count} шагов","other":"Когда этим поделились, оставалось {count} шага"},"doorWalked":{"one":"{count} шаг, чтобы принести тебе письмо.","few":"{count} шага, чтобы принести тебе письмо.","many":"{count} шагов, чтобы принести тебе письмо.","other":"{count} шага, чтобы принести тебе письмо."}},"si":{"incomingWalking":"{name} පයින් ඔබ ළඟට එනවා","incomingDoor":"{name} ඔබේ දොර ළඟ","openDoor":"දොර විවෘත කරන්න","writeBack":"පිළිතුරක් ලියන්න","brokenTitle":"මේ සබැඳිය කියවිය නොහැක","brokenBody":"කොටසක් අඩු විය හැක. සබැඳිය නැවත ඉල්ලන්න.","reportAbuse":"අපයෙදීම වාර්තා කරන්න","dearName":"ආදරණීය {name},","walkBack":"පිළිතුර ඇවිද ගෙන යන්න: {name}","incomingLeft":{"one":"බෙදා ගන්නා විට පියවර {count}ක් ඉතිරිව තිබුණා","other":"බෙදා ගන්නා විට පියවර {count}ක් ඉතිරිව තිබුණා"},"doorWalked":{"one":"ඔබට ලිපියක් ගෙන ඒමට පියවර {count}.","other":"ඔබට ලිපියක් ගෙන ඒමට පියවර {count}."}},"sk":{"incomingWalking":"{name} ide k tebe","incomingDoor":"{name} stojí pri tvojich dverách","openDoor":"Otvoriť dvere","writeBack":"Odpísať","brokenTitle":"Tento odkaz sa nedá prečítať","brokenBody":"Možno časť chýba. Popros o odkaz znova.","reportAbuse":"Nahlásiť zneužitie","dearName":"Ahoj {name},","walkBack":"Doniesť odpoveď: {name}","incomingLeft":{"one":"Pri zdieľaní zostával {count} krok","few":"Pri zdieľaní zostávali {count} kroky","other":"Pri zdieľaní zostávalo {count} krokov"},"doorWalked":{"one":"{count} krok, aby ti priniesol list.","few":"{count} kroky, aby ti priniesol list.","other":"{count} krokov, aby ti priniesol list."}},"sl":{"incomingWalking":"{name} hodi k tebi","incomingDoor":"{name} je pred tvojimi vrati","openDoor":"Odpri vrata","writeBack":"Odpiši","brokenTitle":"Te povezave ni mogoče prebrati","brokenBody":"Morda manjka del. Prosi za povezavo še enkrat.","reportAbuse":"Prijavi zlorabo","dearName":"Živjo, {name},","walkBack":"Odnesi odgovor: {name}","incomingLeft":{"one":"Ob deljenju je manjkal še {count} korak","two":"Ob deljenju sta manjkala še {count} koraka","few":"Ob deljenju so manjkali še {count} koraki","other":"Ob deljenju je manjkalo še {count} korakov"},"doorWalked":{"one":"{count} korak, da ti prinese pismo.","two":"{count} koraka, da ti prinese pismo.","few":"{count} koraki, da ti prinese pismo.","other":"{count} korakov, da ti prinese pismo."}},"sq":{"incomingWalking":"{name} po ecën drejt teje","incomingDoor":"{name} është te dera jote","openDoor":"Hape derën","writeBack":"Përgjigju","brokenTitle":"Kjo lidhje nuk lexohet dot","brokenBody":"Ndoshta mungon një pjesë. Kërkoje lidhjen përsëri.","reportAbuse":"Raporto abuzim","dearName":"Përshëndetje {name},","walkBack":"Çoje përgjigjen te {name}","incomingLeft":{"one":"Kur u nda, mbetej {count} hap","other":"Kur u nda, mbeteshin {count} hapa"},"doorWalked":{"one":"{count} hap për të të sjellë një letër.","other":"{count} hapa për të të sjellë një letër."}},"sr":{"incomingWalking":"{name} хода ка теби","incomingDoor":"{name} је пред твојим вратима","openDoor":"Отвори врата","writeBack":"Одговори","brokenTitle":"Овај линк не може да се прочита","brokenBody":"Можда недостаје део. Затражи линк поново.","reportAbuse":"Пријави злоупотребу","dearName":"Здраво, {name},","walkBack":"Однеси одговор: {name}","incomingLeft":{"one":"При дељењу је остао још {count} корак","few":"При дељењу су остала још {count} корака","other":"При дељењу је остало још {count} корака"},"doorWalked":{"one":"{count} корак да ти донесе писмо.","few":"{count} корака да ти донесе писмо.","other":"{count} корака да ти донесе писмо."}},"sv":{"incomingWalking":"{name} går till dig","incomingDoor":"{name} är vid din dörr","openDoor":"Öppna dörren","writeBack":"Svara","brokenTitle":"Länken går inte att läsa","brokenBody":"En del kan saknas. Be om länken igen.","reportAbuse":"Anmäl missbruk","dearName":"Hej {name},","walkBack":"Gå med ett svar till {name}","incomingLeft":{"one":"{count} steg återstod när detta delades","other":"{count} steg återstod när detta delades"},"doorWalked":{"one":"{count} steg för att ge dig ett brev.","other":"{count} steg för att ge dig ett brev."}},"sw":{"incomingWalking":"{name} anatembea kuja kwako","incomingDoor":"{name} yuko mlangoni kwako","openDoor":"Fungua mlango","writeBack":"Jibu","brokenTitle":"Kiungo hiki hakisomeki","brokenBody":"Huenda sehemu yake haipo. Omba kiungo tena.","reportAbuse":"Ripoti matumizi mabaya","dearName":"Habari {name},","walkBack":"Tembea na jibu kwa {name}","incomingLeft":{"one":"Ilikuwa imebaki hatua {count} iliposhirikiwa","other":"Zilikuwa zimebaki hatua {count} iliposhirikiwa"},"doorWalked":{"one":"hatua {count} ili kukuletea barua.","other":"hatua {count} ili kukuletea barua."}},"ta":{"incomingWalking":"{name} உங்களை நோக்கி நடந்து வருகிறார்","incomingDoor":"{name} உங்கள் கதவருகே இருக்கிறார்","openDoor":"கதவைத் திற","writeBack":"பதில் எழுது","brokenTitle":"இந்த இணைப்பைப் படிக்க முடியவில்லை","brokenBody":"ஒரு பகுதி விடுபட்டிருக்கலாம். இணைப்பை மீண்டும் கேளுங்கள்.","reportAbuse":"தவறான பயன்பாட்டைப் புகாரளி","dearName":"அன்புள்ள {name},","walkBack":"பதிலை நடந்து கொண்டுசெல்: {name}","incomingLeft":{"one":"பகிர்ந்தபோது {count} அடி மீதம் இருந்தது","other":"பகிர்ந்தபோது {count} அடிகள் மீதம் இருந்தன"},"doorWalked":{"one":"உனக்குக் கடிதம் கொண்டுவர {count} அடி.","other":"உனக்குக் கடிதம் கொண்டுவர {count} அடிகள்."}},"te":{"incomingWalking":"{name} నడుస్తూ మీ దగ్గరికి వస్తున్నారు","incomingDoor":"{name} మీ తలుపు దగ్గర ఉన్నారు","openDoor":"తలుపు తెరవండి","writeBack":"జవాబు రాయండి","brokenTitle":"ఈ లింక్‌ను చదవలేకపోయాం","brokenBody":"కొంత భాగం తప్పిపోయి ఉండవచ్చు. లింక్‌ను మళ్లీ అడగండి.","reportAbuse":"దుర్వినియోగాన్ని నివేదించండి","dearName":"ప్రియమైన {name},","walkBack":"జవాబును నడిచి చేర్చండి: {name}","incomingLeft":{"one":"షేర్ చేసినప్పుడు {count} అడుగు మిగిలి ఉంది","other":"షేర్ చేసినప్పుడు {count} అడుగులు మిగిలి ఉన్నాయి"},"doorWalked":{"one":"మీకు ఉత్తరం తేవడానికి {count} అడుగు.","other":"మీకు ఉత్తరం తేవడానికి {count} అడుగులు."}},"th":{"incomingWalking":"{name} กำลังเดินมาหาคุณ","incomingDoor":"{name} อยู่หน้าประตูของคุณ","openDoor":"เปิดประตู","writeBack":"เขียนตอบ","brokenTitle":"อ่านลิงก์นี้ไม่ได้","brokenBody":"อาจมีบางส่วนขาดไป ลองขอลิงก์อีกครั้ง","reportAbuse":"รายงานการละเมิด","dearName":"ถึง {name}","walkBack":"เดินไปส่งคำตอบให้ {name}","incomingLeft":{"other":"ตอนแชร์เหลืออีก {count} ก้าว"},"doorWalked":{"other":"{count} ก้าว เพื่อนำจดหมายมาให้คุณ"}},"tr":{"incomingWalking":"{name} sana yürüyor","incomingDoor":"{name} kapında","openDoor":"Kapıyı aç","writeBack":"Cevap yaz","brokenTitle":"Bu link okunamıyor","brokenBody":"Bir parçası eksik olabilir. Linki yeniden iste.","reportAbuse":"Kötüye kullanım bildir","dearName":"Sevgili {name},","walkBack":"{name} cevap yürü","incomingLeft":{"other":"Paylaşıldığında {count} adım kalmıştı"},"doorWalked":{"other":"Sana bir mektup getirmek için {count} adım yürüdü."}},"uk":{"incomingWalking":"{name} іде до тебе","incomingDoor":"{name} біля твоїх дверей","openDoor":"Відчинити двері","writeBack":"Відповісти","brokenTitle":"Це посилання не вдається прочитати","brokenBody":"Можливо, бракує частини. Попроси посилання ще раз.","reportAbuse":"Повідомити про порушення","dearName":"Привіт, {name}!","walkBack":"Віднести відповідь: {name}","incomingLeft":{"one":"Коли цим поділилися, залишався {count} крок","few":"Коли цим поділилися, залишалося {count} кроки","many":"Коли цим поділилися, залишалося {count} кроків","other":"Коли цим поділилися, залишалося {count} кроки"},"doorWalked":{"one":"{count} крок, щоб принести тобі лист.","few":"{count} кроки, щоб принести тобі лист.","many":"{count} кроків, щоб принести тобі лист.","other":"{count} кроки, щоб принести тобі лист."}},"ur":{"incomingWalking":"{name} پیدل آپ کی طرف آ رہے ہیں","incomingDoor":"{name} آپ کے دروازے پر ہیں","openDoor":"دروازہ کھولیں","writeBack":"جواب لکھیں","brokenTitle":"یہ لنک پڑھا نہیں جا سکتا","brokenBody":"شاید اس کا کچھ حصہ غائب ہے۔ لنک دوبارہ منگوائیں۔","reportAbuse":"غلط استعمال کی اطلاع دیں","dearName":"پیارے {name}،","walkBack":"{name} تک جواب پیدل پہنچائیں","incomingLeft":{"one":"شیئر کرتے وقت {count} قدم باقی تھا","other":"شیئر کرتے وقت {count} قدم باقی تھے"},"doorWalked":{"one":"آپ تک خط پہنچانے کے لیے {count} قدم۔","other":"آپ تک خط پہنچانے کے لیے {count} قدم۔"}},"vi":{"incomingWalking":"{name} đang đi bộ đến bên bạn","incomingDoor":"{name} đang ở trước cửa nhà bạn","openDoor":"Mở cửa","writeBack":"Viết thư trả lời","brokenTitle":"Không đọc được liên kết này","brokenBody":"Có thể bị thiếu một phần. Hãy xin lại liên kết.","reportAbuse":"Báo cáo lạm dụng","dearName":"{name} thân mến,","walkBack":"Đi bộ mang thư trả lời đến {name}","incomingLeft":{"other":"Khi chia sẻ còn {count} bước"},"doorWalked":{"other":"{count} bước để mang thư đến cho bạn."}},"zh":{"incomingWalking":"{name}正走向你","incomingDoor":"{name}在你门口","openDoor":"开门","writeBack":"回信","brokenTitle":"无法读取这个链接","brokenBody":"可能缺了一部分。请对方再发一次。","reportAbuse":"举报滥用","dearName":"亲爱的{name}：","walkBack":"走去给{name}送回信","incomingLeft":{"other":"分享时还剩 {count} 步"},"doorWalked":{"other":"为了把信送给你，走了{count} 步。"}},"zh_Hans":{"incomingWalking":"{name}正走向你","incomingDoor":"{name}在你门口","openDoor":"开门","writeBack":"回信","brokenTitle":"无法读取这个链接","brokenBody":"可能缺了一部分。请对方再发一次。","reportAbuse":"举报滥用","dearName":"亲爱的{name}：","walkBack":"走去给{name}送回信","incomingLeft":{"other":"分享时还剩 {count} 步"},"doorWalked":{"other":"为了把信送给你，走了{count} 步。"}},"zh_Hant_HK":{"incomingWalking":"{name}正走向你","incomingDoor":"{name}在你門口","openDoor":"開門","writeBack":"回信","brokenTitle":"無法讀取這個連結","brokenBody":"可能少了一部分。請對方再發一次。","reportAbuse":"舉報濫用","dearName":"親愛的{name}：","walkBack":"走去給{name}送回信","incomingLeft":{"other":"分享時還剩 {count} 步"},"doorWalked":{"other":"為了把信送給你，走了{count} 步。"}},"zh_Hant_TW":{"incomingWalking":"{name}正走向你","incomingDoor":"{name}在你門口","openDoor":"開門","writeBack":"回信","brokenTitle":"無法讀取這個連結","brokenBody":"可能少了一部分。請對方再傳一次。","reportAbuse":"檢舉濫用","dearName":"親愛的{name}：","walkBack":"走去給{name}送回信","incomingLeft":{"other":"分享時還剩 {count} 步"},"doorWalked":{"other":"為了把信送給你，走了{count} 步。"}}};
+var TEXTS = {"af":{"incomingWalking":"{name} stap na jou toe","incomingDoor":"{name} is by jou deur","openDoor":"Maak die deur oop","writeBack":"Skryf terug","brokenTitle":"Hierdie skakel kan nie gelees word nie","brokenBody":"’n Deel ontbreek dalk. Vra weer vir die skakel.","reportAbuse":"Rapporteer misbruik","dearName":"Liewe {name},","walkBack":"Stap ’n antwoord na {name}","letterFrom":"’n Brief van {name}","openEnvelope":"Maak die koevert oop","takeOutLetter":"Haal die brief uit","putBack":"Sit terug in die koevert","incomingLeft":{"one":"{count} tree was oor toe dit gedeel is","other":"{count} treë was oor toe dit gedeel is"},"doorWalked":{"one":"{count} tree om vir jou ’n brief te bring.","other":"{count} treë om vir jou ’n brief te bring."},"stepsCount":{"one":"{count} tree","other":"{count} treë"}},"am":{"incomingWalking":"{name} በእግር ወደ እርስዎ እየመጡ ነው","incomingDoor":"{name} በርዎ ላይ ናቸው","openDoor":"በሩን ክፈት","writeBack":"መልስ ጻፍ","brokenTitle":"ይህ አገናኝ ሊነበብ አይችልም","brokenBody":"ምናልባት የተወሰነ ክፍል ጎድሎ ይሆናል። አገናኙን እንደገና ይጠይቁ።","reportAbuse":"አላግባብ መጠቀምን ሪፖርት አድርግ","dearName":"ሰላም {name}፣","walkBack":"ለ{name} መልስ በእግር ውሰድ","letterFrom":"ደብዳቤ ከ{name}","openEnvelope":"ፖስታውን ክፈት","takeOutLetter":"ደብዳቤውን አውጣ","putBack":"ወደ ፖስታው መልስ","incomingLeft":{"one":"ሲጋራ {count} እርምጃ ቀርቶ ነበር","other":"ሲጋራ {count} እርምጃዎች ቀርተው ነበር"},"doorWalked":{"one":"ደብዳቤ ለማምጣት {count} እርምጃ።","other":"ደብዳቤ ለማምጣት {count} እርምጃዎች።"},"stepsCount":{"one":"{count} እርምጃ","other":"{count} እርምጃዎች"}},"ar":{"incomingWalking":"{name} في الطريق إليك مشيًا","incomingDoor":"{name} عند بابك","openDoor":"افتح الباب","writeBack":"اكتب ردًا","brokenTitle":"لا يمكن قراءة هذا الرابط","brokenBody":"ربما نقص جزء منه. اطلب إرسال الرابط مرة أخرى.","reportAbuse":"الإبلاغ عن إساءة","dearName":"مرحبًا {name}،","walkBack":"امشِ بردّك إلى {name}","letterFrom":"رسالة من {name}","openEnvelope":"افتح الظرف","takeOutLetter":"أخرج الرسالة","putBack":"أعدها إلى الظرف","incomingLeft":{"zero":"عند المشاركة بقيت {count} خطوة","one":"عند المشاركة بقيت خطوة واحدة","two":"عند المشاركة بقيت خطوتان","few":"عند المشاركة بقيت {count} خطوات","many":"عند المشاركة بقيت {count} خطوة","other":"عند المشاركة بقيت {count} خطوة"},"doorWalked":{"zero":"{count} خطوة لإيصال رسالة إليك.","one":"خطوة واحدة لإيصال رسالة إليك.","two":"خطوتان لإيصال رسالة إليك.","few":"{count} خطوات لإيصال رسالة إليك.","many":"{count} خطوة لإيصال رسالة إليك.","other":"{count} خطوة لإيصال رسالة إليك."},"stepsCount":{"zero":"{count} خطوة","one":"خطوة واحدة","two":"خطوتان","few":"{count} خطوات","many":"{count} خطوة","other":"{count} خطوة"}},"az":{"incomingWalking":"{name} sənə doğru yürüyür","incomingDoor":"{name} qapındadır","openDoor":"Qapını aç","writeBack":"Cavab yaz","brokenTitle":"Bu link oxunmur","brokenBody":"Bir hissəsi çatışmaya bilər. Linki yenidən istə.","reportAbuse":"Sui-istifadəni bildir","dearName":"Salam {name},","walkBack":"Cavabını yeriyərək apar: {name}","letterFrom":"Məktub gətirən: {name}","openEnvelope":"Zərfi aç","takeOutLetter":"Məktubu çıxar","putBack":"Zərfə geri qoy","incomingLeft":{"other":"Paylaşılanda {count} addım qalmışdı"},"doorWalked":{"other":"Sənə məktub gətirmək üçün {count} addım."},"stepsCount":{"other":"{count} addım"}},"be":{"incomingWalking":"{name} ідзе да цябе","incomingDoor":"{name} каля тваіх дзвярэй","openDoor":"Адчыніць дзверы","writeBack":"Адказаць","brokenTitle":"Гэту спасылку не прачытаць","brokenBody":"Магчыма, не хапае часткі. Папрасі спасылку яшчэ раз.","reportAbuse":"Паведаміць пра парушэнне","dearName":"Прывітанне, {name}!","walkBack":"Аднесці адказ: {name}","letterFrom":"Ліст. Ад каго: {name}","openEnvelope":"Адкрыць канверт","takeOutLetter":"Дастаць ліст","putBack":"Пакласці назад у канверт","incomingLeft":{"one":"Калі гэтым падзяліліся, заставаўся {count} крок","few":"Калі гэтым падзяліліся, заставалася {count} крокі","many":"Калі гэтым падзяліліся, заставалася {count} крокаў","other":"Калі гэтым падзяліліся, заставалася {count} крокі"},"doorWalked":{"one":"{count} крок, каб прынесці табе ліст.","few":"{count} крокі, каб прынесці табе ліст.","many":"{count} крокаў, каб прынесці табе ліст.","other":"{count} крокі, каб прынесці табе ліст."},"stepsCount":{"one":"{count} крок","few":"{count} крокі","many":"{count} крокаў","other":"{count} крокі"}},"bg":{"incomingWalking":"{name} върви към теб","incomingDoor":"{name} е пред вратата ти","openDoor":"Отвори вратата","writeBack":"Отговори","brokenTitle":"Тази връзка не може да се прочете","brokenBody":"Може да липсва част. Помоли за връзката отново.","reportAbuse":"Съобщи за злоупотреба","dearName":"Здравей, {name},","walkBack":"Отнеси отговор: {name}","letterFrom":"Писмо от {name}","openEnvelope":"Отвори плика","takeOutLetter":"Извади писмото","putBack":"Върни го в плика","incomingLeft":{"one":"При споделянето оставаше {count} крачка","other":"При споделянето оставаха {count} крачки"},"doorWalked":{"one":"{count} крачка, за да ти донесе писмо.","other":"{count} крачки, за да ти донесе писмо."},"stepsCount":{"one":"{count} крачка","other":"{count} крачки"}},"bn":{"incomingWalking":"{name} হেঁটে আপনার কাছে আসছেন","incomingDoor":"{name} আপনার দরজায়","openDoor":"দরজা খুলুন","writeBack":"উত্তর লিখুন","brokenTitle":"এই লিংক পড়া যাচ্ছে না","brokenBody":"হয়তো এর কিছু অংশ বাদ পড়েছে। লিংকটি আবার চেয়ে নিন।","reportAbuse":"অপব্যবহারের অভিযোগ করুন","dearName":"প্রিয় {name},","walkBack":"{name}-এর কাছে উত্তর নিয়ে হাঁটুন","letterFrom":"{name}-এর চিঠি","openEnvelope":"খামটি খুলুন","takeOutLetter":"চিঠি বের করুন","putBack":"খামে ফিরিয়ে রাখুন","incomingLeft":{"one":"শেয়ার করার সময় {count} পদক্ষেপ বাকি ছিল","other":"শেয়ার করার সময় {count} পদক্ষেপ বাকি ছিল"},"doorWalked":{"one":"আপনাকে চিঠি পৌঁছে দিতে {count} পদক্ষেপ।","other":"আপনাকে চিঠি পৌঁছে দিতে {count} পদক্ষেপ।"},"stepsCount":{"one":"{count} পদক্ষেপ","other":"{count} পদক্ষেপ"}},"ca":{"incomingWalking":"{name} camina cap a tu","incomingDoor":"{name} és a la teva porta","openDoor":"Obre la porta","writeBack":"Respon","brokenTitle":"Aquest enllaç no es pot llegir","brokenBody":"Potser en falta una part. Torna a demanar l’enllaç.","reportAbuse":"Denuncia un abús","dearName":"Hola, {name},","walkBack":"Porta la resposta a {name}","letterFrom":"Una carta de {name}","openEnvelope":"Obre el sobre","takeOutLetter":"Treu la carta","putBack":"Torna-la al sobre","incomingLeft":{"one":"Faltava {count} pas quan es va compartir","other":"Faltaven {count} passos quan es va compartir"},"doorWalked":{"one":"{count} pas per portar-te una carta.","other":"{count} passos per portar-te una carta."},"stepsCount":{"one":"{count} pas","other":"{count} passos"}},"cs":{"incomingWalking":"{name} jde k tobě","incomingDoor":"{name} stojí u tvých dveří","openDoor":"Otevřít dveře","writeBack":"Odepsat","brokenTitle":"Tento odkaz nelze přečíst","brokenBody":"Možná kousek chybí. Požádej o odkaz znovu.","reportAbuse":"Nahlásit zneužití","dearName":"Ahoj {name},","walkBack":"Donést odpověď: {name}","letterFrom":"Dopis od: {name}","openEnvelope":"Otevřít obálku","takeOutLetter":"Vytáhnout dopis","putBack":"Vrátit do obálky","incomingLeft":{"one":"Při sdílení zbýval {count} krok","few":"Při sdílení zbývaly {count} kroky","other":"Při sdílení zbývalo {count} kroků"},"doorWalked":{"one":"{count} krok, aby ti přinesl dopis.","few":"{count} kroky, aby ti přinesl dopis.","other":"{count} kroků, aby ti přinesl dopis."},"stepsCount":{"one":"{count} krok","few":"{count} kroky","other":"{count} kroků"}},"da":{"incomingWalking":"{name} går til dig","incomingDoor":"{name} står ved din dør","openDoor":"Åbn døren","writeBack":"Skriv tilbage","brokenTitle":"Linket kan ikke læses","brokenBody":"Måske mangler der en del. Bed om linket igen.","reportAbuse":"Anmeld misbrug","dearName":"Kære {name},","walkBack":"Gå med et svar til {name}","letterFrom":"Et brev fra {name}","openEnvelope":"Åbn kuverten","takeOutLetter":"Tag brevet ud","putBack":"Læg det tilbage i kuverten","incomingLeft":{"one":"Der var {count} skridt tilbage, da dette blev delt","other":"Der var {count} skridt tilbage, da dette blev delt"},"doorWalked":{"one":"{count} skridt for at bringe dig et brev.","other":"{count} skridt for at bringe dig et brev."},"stepsCount":{"one":"{count} skridt","other":"{count} skridt"}},"de":{"incomingWalking":"{name} geht zu Fuß zu dir","incomingDoor":"{name} steht vor deiner Tür","openDoor":"Tür öffnen","writeBack":"Antworten","brokenTitle":"Dieser Link lässt sich nicht lesen","brokenBody":"Vielleicht fehlt ein Teil. Bitte um einen neuen Link.","reportAbuse":"Missbrauch melden","dearName":"Hallo {name},","walkBack":"Antwort zu {name} tragen","letterFrom":"Ein Brief von {name}","openEnvelope":"Umschlag öffnen","takeOutLetter":"Brief herausnehmen","putBack":"Zurück in den Umschlag","incomingLeft":{"one":"Beim Teilen fehlte noch {count} Schritt","other":"Beim Teilen fehlten noch {count} Schritte"},"doorWalked":{"one":"{count} Schritt, um dir einen Brief zu bringen.","other":"{count} Schritte, um dir einen Brief zu bringen."},"stepsCount":{"one":"{count} Schritt","other":"{count} Schritte"}},"el":{"incomingWalking":"Έρχεται προς εσένα: {name}","incomingDoor":"Στην πόρτα σου: {name}","openDoor":"Άνοιξε την πόρτα","writeBack":"Απάντησε","brokenTitle":"Αυτός ο σύνδεσμος δεν διαβάζεται","brokenBody":"Ίσως λείπει ένα κομμάτι. Ζήτησε ξανά τον σύνδεσμο.","reportAbuse":"Αναφορά κατάχρησης","dearName":"Γεια σου {name},","walkBack":"Πήγαινε απάντηση: {name}","letterFrom":"Γράμμα. Από: {name}","openEnvelope":"Άνοιξε τον φάκελο","takeOutLetter":"Βγάλε το γράμμα","putBack":"Βάλ’ το πίσω στον φάκελο","incomingLeft":{"one":"Όταν κοινοποιήθηκε, έμενε {count} βήμα","other":"Όταν κοινοποιήθηκε, έμεναν {count} βήματα"},"doorWalked":{"one":"{count} βήμα για να σου φέρει ένα γράμμα.","other":"{count} βήματα για να σου φέρει ένα γράμμα."},"stepsCount":{"one":"{count} βήμα","other":"{count} βήματα"}},"en":{"incomingWalking":"{name} is walking to you","incomingDoor":"{name} is at your door","openDoor":"Open the door","writeBack":"Write back","brokenTitle":"This link cannot be read","brokenBody":"Part of it may be missing. Ask for the link again.","reportAbuse":"Report abuse","dearName":"Dear {name},","walkBack":"Walk a reply to {name}","letterFrom":"A letter from {name}","openEnvelope":"Open the envelope","takeOutLetter":"Take out the letter","putBack":"Put it back in the envelope","incomingLeft":{"one":"{count} step was left when this was shared","other":"{count} steps were left when this was shared"},"doorWalked":{"one":"{count} step to bring you a letter.","other":"{count} steps to bring you a letter."},"stepsCount":{"one":"{count} step","other":"{count} steps"}},"es":{"incomingWalking":"{name} camina hacia ti","incomingDoor":"{name} está en tu puerta","openDoor":"Abrir la puerta","writeBack":"Responder","brokenTitle":"Este enlace no se puede leer","brokenBody":"Puede que falte una parte. Pide el enlace otra vez.","reportAbuse":"Denunciar un abuso","dearName":"Hola, {name}:","walkBack":"Llevar la respuesta a {name}","letterFrom":"Una carta de {name}","openEnvelope":"Abrir el sobre","takeOutLetter":"Sacar la carta","putBack":"Volver a meterla en el sobre","incomingLeft":{"one":"Al compartirlo faltaba {count} paso","other":"Al compartirlo faltaban {count} pasos"},"doorWalked":{"one":"{count} paso para traerte una carta.","other":"{count} pasos para traerte una carta."},"stepsCount":{"one":"{count} paso","other":"{count} pasos"}},"et":{"incomingWalking":"{name} kõnnib sinu juurde","incomingDoor":"{name} on su ukse taga","openDoor":"Ava uks","writeBack":"Vasta","brokenTitle":"Seda linki ei saa lugeda","brokenBody":"Osa sellest võib puududa. Küsi linki uuesti.","reportAbuse":"Teata väärkasutusest","dearName":"Tere, {name}!","walkBack":"Vii vastus kohale: {name}","letterFrom":"Kiri. Saatja: {name}","openEnvelope":"Ava ümbrik","takeOutLetter":"Võta kiri välja","putBack":"Pane tagasi ümbrikku","incomingLeft":{"one":"Jagamise ajal oli jäänud {count} samm","other":"Jagamise ajal oli jäänud {count} sammu"},"doorWalked":{"one":"{count} samm, et tuua sulle kiri.","other":"{count} sammu, et tuua sulle kiri."},"stepsCount":{"one":"{count} samm","other":"{count} sammu"}},"eu":{"incomingWalking":"{name} zugana dator oinez","incomingDoor":"{name} zure atean dago","openDoor":"Ireki atea","writeBack":"Erantzun","brokenTitle":"Ezin da esteka hau irakurri","brokenBody":"Agian zati bat falta da. Eskatu esteka berriro.","reportAbuse":"Salatu abusua","dearName":"Kaixo, {name}:","walkBack":"Eraman erantzuna: {name}","letterFrom":"Gutuna. Bidaltzailea: {name}","openEnvelope":"Ireki gutun-azala","takeOutLetter":"Atera gutuna","putBack":"Itzuli gutun-azalera","incomingLeft":{"one":"Partekatzean urrats {count} falta zen","other":"Partekatzean {count} urrats falta ziren"},"doorWalked":{"one":"urrats {count} zuri gutun bat ekartzeko.","other":"{count} urrats zuri gutun bat ekartzeko."},"stepsCount":{"one":"urrats {count}","other":"{count} urrats"}},"fa":{"incomingWalking":"{name} دارد پیاده به سوی تو می‌آید","incomingDoor":"{name} جلوی در خانه‌ات است","openDoor":"در را باز کن","writeBack":"پاسخ بنویس","brokenTitle":"این لینک خوانده نمی‌شود","brokenBody":"شاید بخشی از آن جا افتاده. بخواه لینک را دوباره بفرستند.","reportAbuse":"گزارش سوءاستفاده","dearName":"{name} عزیز،","walkBack":"پاسخ را پیاده به {name} برسان","letterFrom":"نامه‌ای از {name}","openEnvelope":"پاکت را باز کن","takeOutLetter":"نامه را بیرون بیاور","putBack":"برگردان به پاکت","incomingLeft":{"one":"هنگام هم‌رسانی {count} قدم مانده بود","other":"هنگام هم‌رسانی {count} قدم مانده بود"},"doorWalked":{"one":"{count} قدم برای رساندن نامه‌ای به تو.","other":"{count} قدم برای رساندن نامه‌ای به تو."},"stepsCount":{"one":"{count} قدم","other":"{count} قدم"}},"fi":{"incomingWalking":"{name} kävelee luoksesi","incomingDoor":"{name} on ovellasi","openDoor":"Avaa ovi","writeBack":"Vastaa","brokenTitle":"Linkkiä ei voi lukea","brokenBody":"Osa siitä voi puuttua. Pyydä linkkiä uudelleen.","reportAbuse":"Ilmoita väärinkäytöstä","dearName":"Hei {name},","walkBack":"Kävele vastaus perille: {name}","letterFrom":"Kirje. Lähettäjä: {name}","openEnvelope":"Avaa kuori","takeOutLetter":"Ota kirje esiin","putBack":"Laita takaisin kuoreen","incomingLeft":{"one":"Jaettaessa oli jäljellä {count} askel","other":"Jaettaessa oli jäljellä {count} askelta"},"doorWalked":{"one":"{count} askel, jotta saisit kirjeen.","other":"{count} askelta, jotta saisit kirjeen."},"stepsCount":{"one":"{count} askel","other":"{count} askelta"}},"fil":{"incomingWalking":"Naglalakad si {name} papunta sa iyo","incomingDoor":"Nasa pinto mo si {name}","openDoor":"Buksan ang pinto","writeBack":"Sumagot","brokenTitle":"Hindi mabasa ang link na ito","brokenBody":"Baka may kulang na bahagi. Hingin muli ang link.","reportAbuse":"Mag-ulat ng pang-aabuso","dearName":"Mahal na {name},","walkBack":"Ilakad ang sagot kay {name}","letterFrom":"Liham mula kay {name}","openEnvelope":"Buksan ang sobre","takeOutLetter":"Ilabas ang liham","putBack":"Ibalik sa sobre","incomingLeft":{"one":"{count} hakbang na lang nang ibahagi ito","other":"{count} hakbang na lang nang ibahagi ito"},"doorWalked":{"one":"{count} hakbang para dalhan ka ng liham.","other":"{count} hakbang para dalhan ka ng liham."},"stepsCount":{"one":"{count} hakbang","other":"{count} hakbang"}},"fr":{"incomingWalking":"{name} marche vers toi","incomingDoor":"{name} est à ta porte","openDoor":"Ouvrir la porte","writeBack":"Répondre","brokenTitle":"Ce lien est illisible","brokenBody":"Il en manque peut-être une partie. Redemande le lien.","reportAbuse":"Signaler un abus","dearName":"Bonjour {name},","walkBack":"Porter une réponse à {name}","letterFrom":"Une lettre de {name}","openEnvelope":"Ouvrir l’enveloppe","takeOutLetter":"Sortir la lettre","putBack":"Remettre dans l’enveloppe","incomingLeft":{"one":"Il restait {count} pas au moment du partage","other":"Il restait {count} pas au moment du partage"},"doorWalked":{"one":"{count} pas pour t’apporter une lettre.","other":"{count} pas pour t’apporter une lettre."},"stepsCount":{"one":"{count} pas","other":"{count} pas"}},"gl":{"incomingWalking":"{name} camiña cara a ti","incomingDoor":"{name} está na túa porta","openDoor":"Abrir a porta","writeBack":"Responder","brokenTitle":"Esta ligazón non se pode ler","brokenBody":"Pode que falte unha parte. Pide a ligazón outra vez.","reportAbuse":"Denunciar un abuso","dearName":"Ola, {name}:","walkBack":"Levar a resposta a {name}","letterFrom":"Unha carta de {name}","openEnvelope":"Abrir o sobre","takeOutLetter":"Sacar a carta","putBack":"Volver metela no sobre","incomingLeft":{"one":"Ao compartilo faltaba {count} paso","other":"Ao compartilo faltaban {count} pasos"},"doorWalked":{"one":"{count} paso para traerche unha carta.","other":"{count} pasos para traerche unha carta."},"stepsCount":{"one":"{count} paso","other":"{count} pasos"}},"gu":{"incomingWalking":"{name} ચાલીને તમારી પાસે આવે છે","incomingDoor":"{name} તમારા બારણે છે","openDoor":"બારણું ખોલો","writeBack":"જવાબ લખો","brokenTitle":"આ લિંક વાંચી શકાતી નથી","brokenBody":"કદાચ તેનો થોડો ભાગ રહી ગયો છે. લિંક ફરી મંગાવો.","reportAbuse":"દુરુપયોગની જાણ કરો","dearName":"પ્રિય {name},","walkBack":"{name} સુધી જવાબ ચાલીને પહોંચાડો","letterFrom":"{name} તરફથી પત્ર","openEnvelope":"પરબીડિયું ખોલો","takeOutLetter":"પત્ર બહાર કાઢો","putBack":"પરબીડિયામાં પાછો મૂકો","incomingLeft":{"one":"શેર કરતી વખતે {count} પગલું બાકી હતું","other":"શેર કરતી વખતે {count} પગલાં બાકી હતાં"},"doorWalked":{"one":"તમને પત્ર પહોંચાડવા {count} પગલું.","other":"તમને પત્ર પહોંચાડવા {count} પગલાં."},"stepsCount":{"one":"{count} પગલું","other":"{count} પગલાં"}},"he":{"incomingWalking":"המכתב בדרך אליך ברגל, מאת {name}","incomingDoor":"דפיקה בדלת: {name}","openDoor":"לפתוח את הדלת","writeBack":"לכתוב תשובה","brokenTitle":"אי אפשר לקרוא את הקישור הזה","brokenBody":"ייתכן שחלק ממנו חסר. כדאי לבקש את הקישור שוב.","reportAbuse":"דיווח על שימוש לרעה","dearName":"שלום {name},","walkBack":"ללכת עם תשובה אל {name}","letterFrom":"מכתב מאת {name}","openEnvelope":"לפתוח את המעטפה","takeOutLetter":"להוציא את המכתב","putBack":"להחזיר למעטפה","incomingLeft":{"one":"בזמן השיתוף נשאר צעד אחד","two":"בזמן השיתוף נשארו שני צעדים","other":"בזמן השיתוף נשארו {count} צעדים"},"doorWalked":{"one":"צעד אחד כדי להביא לך מכתב.","two":"שני צעדים כדי להביא לך מכתב.","other":"{count} צעדים כדי להביא לך מכתב."},"stepsCount":{"one":"צעד אחד","two":"שני צעדים","other":"{count} צעדים"}},"hi":{"incomingWalking":"{name} पैदल आपकी ओर आ रहे हैं","incomingDoor":"{name} आपके दरवाज़े पर हैं","openDoor":"दरवाज़ा खोलें","writeBack":"जवाब लिखें","brokenTitle":"यह लिंक पढ़ा नहीं जा सकता","brokenBody":"शायद इसका कुछ हिस्सा छूट गया है। लिंक फिर से मँगवाएँ।","reportAbuse":"दुरुपयोग की शिकायत करें","dearName":"प्रिय {name},","walkBack":"{name} तक जवाब पैदल पहुँचाएँ","letterFrom":"{name} की चिट्ठी","openEnvelope":"लिफ़ाफ़ा खोलें","takeOutLetter":"चिट्ठी निकालें","putBack":"लिफ़ाफ़े में वापस रखें","incomingLeft":{"one":"शेयर करते समय {count} कदम बाकी था","other":"शेयर करते समय {count} कदम बाकी थे"},"doorWalked":{"one":"आप तक चिट्ठी लाने के लिए {count} कदम।","other":"आप तक चिट्ठी लाने के लिए {count} कदम।"},"stepsCount":{"one":"{count} कदम","other":"{count} कदम"}},"hr":{"incomingWalking":"{name} hoda k tebi","incomingDoor":"{name} je pred tvojim vratima","openDoor":"Otvori vrata","writeBack":"Odgovori","brokenTitle":"Ova se poveznica ne može pročitati","brokenBody":"Možda nedostaje dio. Zatraži poveznicu ponovno.","reportAbuse":"Prijavi zlouporabu","dearName":"Bok, {name},","walkBack":"Odnesi odgovor: {name}","letterFrom":"Pismo. Šalje: {name}","openEnvelope":"Otvori omotnicu","takeOutLetter":"Izvadi pismo","putBack":"Vrati u omotnicu","incomingLeft":{"one":"Pri dijeljenju je ostao još {count} korak","few":"Pri dijeljenju su ostala još {count} koraka","other":"Pri dijeljenju je ostalo još {count} koraka"},"doorWalked":{"one":"{count} korak da ti donese pismo.","few":"{count} koraka da ti donese pismo.","other":"{count} koraka da ti donese pismo."},"stepsCount":{"one":"{count} korak","few":"{count} koraka","other":"{count} koraka"}},"hu":{"incomingWalking":"{name} hozzád sétál","incomingDoor":"{name} az ajtódnál van","openDoor":"Ajtó kinyitása","writeBack":"Válasz írása","brokenTitle":"Ez a link nem olvasható","brokenBody":"Lehet, hogy hiányzik belőle. Kérd el újra a linket.","reportAbuse":"Visszaélés jelentése","dearName":"Szia, {name}!","walkBack":"Vidd el a választ: {name}","letterFrom":"Levél. Feladó: {name}","openEnvelope":"Boríték felbontása","takeOutLetter":"Levél kivétele","putBack":"Vissza a borítékba","incomingLeft":{"one":"Megosztáskor még {count} lépés volt hátra","other":"Megosztáskor még {count} lépés volt hátra"},"doorWalked":{"one":"{count} lépés, hogy levelet hozzon neked.","other":"{count} lépés, hogy levelet hozzon neked."},"stepsCount":{"one":"{count} lépés","other":"{count} lépés"}},"hy":{"incomingWalking":"{name} քայլում է դեպի քեզ","incomingDoor":"{name} քո դռան մոտ է","openDoor":"Բացել դուռը","writeBack":"Պատասխան գրել","brokenTitle":"Այս հղումը չի կարդացվում","brokenBody":"Հնարավոր է՝ մի մասը պակասում է։ Խնդրիր հղումը նորից։","reportAbuse":"Հաղորդել չարաշահման մասին","dearName":"Բարև, {name},","walkBack":"Տանել պատասխանը՝ {name}","letterFrom":"Նամակ. Ուղարկող՝ {name}","openEnvelope":"Բացել ծրարը","takeOutLetter":"Հանել նամակը","putBack":"Հետ դնել ծրարի մեջ","incomingLeft":{"one":"Կիսվելիս մնացել էր {count} քայլ","other":"Կիսվելիս մնացել էր {count} քայլ"},"doorWalked":{"one":"{count} քայլ՝ քեզ նամակ բերելու համար։","other":"{count} քայլ՝ քեզ նամակ բերելու համար։"},"stepsCount":{"one":"{count} քայլ","other":"{count} քայլ"}},"id":{"incomingWalking":"{name} sedang berjalan ke rumahmu","incomingDoor":"{name} di depan pintumu","openDoor":"Buka pintu","writeBack":"Balas","brokenTitle":"Tautan ini tidak bisa dibaca","brokenBody":"Mungkin ada bagian yang hilang. Minta tautannya lagi.","reportAbuse":"Laporkan penyalahgunaan","dearName":"Halo {name},","walkBack":"Antar balasan ke {name}","letterFrom":"Surat dari {name}","openEnvelope":"Buka amplop","takeOutLetter":"Keluarkan surat","putBack":"Masukkan lagi ke amplop","incomingLeft":{"other":"Tersisa {count} langkah saat ini dibagikan"},"doorWalked":{"other":"{count} langkah untuk mengantar surat kepadamu."},"stepsCount":{"other":"{count} langkah"}},"is":{"incomingWalking":"{name} er á leiðinni til þín","incomingDoor":"{name} er við dyrnar hjá þér","openDoor":"Opna dyrnar","writeBack":"Svara","brokenTitle":"Ekki er hægt að lesa tengilinn","brokenBody":"Kannski vantar hluta. Biddu aftur um tengilinn.","reportAbuse":"Tilkynna misnotkun","dearName":"Halló {name},","walkBack":"Ganga með svar: {name}","letterFrom":"Bréf frá: {name}","openEnvelope":"Opna umslagið","takeOutLetter":"Taka bréfið út","putBack":"Setja aftur í umslagið","incomingLeft":{"one":"{count} skref var eftir þegar þessu var deilt","other":"{count} skref voru eftir þegar þessu var deilt"},"doorWalked":{"one":"{count} skref til að færa þér bréf.","other":"{count} skref til að færa þér bréf."},"stepsCount":{"one":"{count} skref","other":"{count} skref"}},"it":{"incomingWalking":"{name} cammina verso di te","incomingDoor":"{name} è alla tua porta","openDoor":"Apri la porta","writeBack":"Rispondi","brokenTitle":"Questo link non si può leggere","brokenBody":"Forse ne manca un pezzo. Chiedi di nuovo il link.","reportAbuse":"Segnala un abuso","dearName":"Ciao {name},","walkBack":"Porta la risposta a {name}","letterFrom":"Una lettera da {name}","openEnvelope":"Apri la busta","takeOutLetter":"Estrai la lettera","putBack":"Rimettila nella busta","incomingLeft":{"one":"Al momento della condivisione mancava {count} passo","other":"Al momento della condivisione mancavano {count} passi"},"doorWalked":{"one":"{count} passo per portarti una lettera.","other":"{count} passi per portarti una lettera."},"stepsCount":{"one":"{count} passo","other":"{count} passi"}},"ja":{"incomingWalking":"{name}さんがあなたのもとへ歩いています","incomingDoor":"{name}さんがドアの前にいます","openDoor":"ドアを開ける","writeBack":"返事を書く","brokenTitle":"このリンクは読めません","brokenBody":"一部が欠けているかもしれません。もう一度送ってもらってください。","reportAbuse":"不正利用を報告","dearName":"{name}さんへ","walkBack":"{name}さんへ返事を歩いて届ける","letterFrom":"{name}さんからの手紙","openEnvelope":"封筒を開ける","takeOutLetter":"手紙を取り出す","putBack":"封筒に戻す","incomingLeft":{"other":"共有した時点であと{count}歩でした"},"doorWalked":{"other":"あなたに手紙を届けるために{count}歩。"},"stepsCount":{"other":"{count}歩"}},"ka":{"incomingWalking":"{name} ფეხით მოდის შენკენ","incomingDoor":"{name} შენს კართან არის","openDoor":"კარის გაღება","writeBack":"პასუხის დაწერა","brokenTitle":"ეს ბმული არ იკითხება","brokenBody":"შეიძლება ნაწილი აკლია. ითხოვე ბმული ხელახლა.","reportAbuse":"დარღვევის შეტყობინება","dearName":"გამარჯობა, {name},","walkBack":"წაუღე პასუხი: {name}","letterFrom":"წერილი. გამომგზავნი: {name}","openEnvelope":"კონვერტის გახსნა","takeOutLetter":"წერილის ამოღება","putBack":"კონვერტში დაბრუნება","incomingLeft":{"one":"გაზიარებისას დარჩენილი იყო {count} ნაბიჯი","other":"გაზიარებისას დარჩენილი იყო {count} ნაბიჯი"},"doorWalked":{"one":"{count} ნაბიჯი, რომ წერილი მოგიტანოს.","other":"{count} ნაბიჯი, რომ წერილი მოგიტანოს."},"stepsCount":{"one":"{count} ნაბიჯი","other":"{count} ნაბიჯი"}},"kk":{"incomingWalking":"{name} саған қарай жаяу келе жатыр","incomingDoor":"{name} есігіңнің алдында","openDoor":"Есікті ашу","writeBack":"Жауап жазу","brokenTitle":"Бұл сілтеме оқылмайды","brokenBody":"Бір бөлігі жетіспеуі мүмкін. Сілтемені қайта сұра.","reportAbuse":"Теріс пайдалану туралы хабарлау","dearName":"Сәлем, {name}!","walkBack":"Жауапты жаяу жеткізу: {name}","letterFrom":"Хат. Жіберуші: {name}","openEnvelope":"Конвертті ашу","takeOutLetter":"Хатты шығару","putBack":"Конвертке қайта салу","incomingLeft":{"one":"Бөліскен кезде {count} қадам қалған еді","other":"Бөліскен кезде {count} қадам қалған еді"},"doorWalked":{"one":"Саған хат жеткізу үшін {count} қадам.","other":"Саған хат жеткізу үшін {count} қадам."},"stepsCount":{"one":"{count} қадам","other":"{count} қадам"}},"km":{"incomingWalking":"{name} កំពុងដើរមករកអ្នក","incomingDoor":"{name} នៅមុខទ្វាររបស់អ្នក","openDoor":"បើកទ្វារ","writeBack":"សរសេរតប","brokenTitle":"មិនអាចអានតំណនេះបានទេ","brokenBody":"ប្រហែលជាបាត់ផ្នែកខ្លះ។ សូមសុំតំណម្តងទៀត។","reportAbuse":"រាយការណ៍ការប្រើប្រាស់ខុស","dearName":"ជូនចំពោះ {name}","walkBack":"ដើរយកចម្លើយទៅ {name}","letterFrom":"សំបុត្រពី {name}","openEnvelope":"បើកស្រោមសំបុត្រ","takeOutLetter":"យកសំបុត្រចេញ","putBack":"ដាក់ចូលស្រោមវិញ","incomingLeft":{"other":"ពេលចែករំលែក នៅសល់ {count} ជំហាន"},"doorWalked":{"other":"{count} ជំហាន ដើម្បីយកសំបុត្រមកឱ្យអ្នក។"},"stepsCount":{"other":"{count} ជំហាន"}},"kn":{"incomingWalking":"{name} ನಡೆದು ನಿಮ್ಮ ಬಳಿಗೆ ಬರುತ್ತಿದ್ದಾರೆ","incomingDoor":"{name} ನಿಮ್ಮ ಬಾಗಿಲ ಬಳಿ ಇದ್ದಾರೆ","openDoor":"ಬಾಗಿಲು ತೆರೆಯಿರಿ","writeBack":"ಉತ್ತರ ಬರೆಯಿರಿ","brokenTitle":"ಈ ಲಿಂಕ್ ಓದಲಾಗುತ್ತಿಲ್ಲ","brokenBody":"ಸ್ವಲ್ಪ ಭಾಗ ಬಿಟ್ಟುಹೋಗಿರಬಹುದು. ಲಿಂಕ್ ಅನ್ನು ಮತ್ತೆ ಕೇಳಿ.","reportAbuse":"ದುರುಪಯೋಗ ವರದಿ ಮಾಡಿ","dearName":"ಪ್ರಿಯ {name},","walkBack":"ಉತ್ತರವನ್ನು ನಡೆದು ತಲುಪಿಸಿ: {name}","letterFrom":"{name} ಅವರಿಂದ ಪತ್ರ","openEnvelope":"ಲಕೋಟೆ ತೆರೆಯಿರಿ","takeOutLetter":"ಪತ್ರ ಹೊರತೆಗೆಯಿರಿ","putBack":"ಮತ್ತೆ ಲಕೋಟೆಯಲ್ಲಿ ಇಡಿ","incomingLeft":{"one":"ಹಂಚಿಕೊಂಡಾಗ {count} ಹೆಜ್ಜೆ ಉಳಿದಿತ್ತು","other":"ಹಂಚಿಕೊಂಡಾಗ {count} ಹೆಜ್ಜೆಗಳು ಉಳಿದಿದ್ದವು"},"doorWalked":{"one":"ನಿಮಗೆ ಪತ್ರ ತರಲು {count} ಹೆಜ್ಜೆ.","other":"ನಿಮಗೆ ಪತ್ರ ತರಲು {count} ಹೆಜ್ಜೆಗಳು."},"stepsCount":{"one":"{count} ಹೆಜ್ಜೆ","other":"{count} ಹೆಜ್ಜೆಗಳು"}},"ko":{"incomingWalking":"{name} 님이 걸어오고 있어요","incomingDoor":"{name} 님이 문 앞에 있어요","openDoor":"문 열기","writeBack":"답장 쓰기","brokenTitle":"이 링크를 읽을 수 없어요","brokenBody":"일부가 빠졌을 수 있어요. 링크를 다시 보내 달라고 하세요.","reportAbuse":"악용 신고","dearName":"{name} 님께","walkBack":"{name} 님께 답장 걸어서 전하기","letterFrom":"{name} 님이 보낸 편지","openEnvelope":"봉투 열기","takeOutLetter":"편지 꺼내기","putBack":"봉투에 다시 넣기","incomingLeft":{"other":"공유할 때 {count}걸음 남아 있었어요"},"doorWalked":{"other":"편지를 전하려고 {count}걸음."},"stepsCount":{"other":"{count}걸음"}},"ky":{"incomingWalking":"{name} сага карай жөө келатат","incomingDoor":"{name} эшигиңдин алдында","openDoor":"Эшикти ачуу","writeBack":"Жооп жазуу","brokenTitle":"Бул шилтеме окулбайт","brokenBody":"Бир бөлүгү жетишпей калышы мүмкүн. Шилтемени кайра сура.","reportAbuse":"Кыянаттык тууралуу билдирүү","dearName":"Салам, {name}!","walkBack":"Жоопту жөө жеткирүү: {name}","letterFrom":"Кат. Жөнөтүүчү: {name}","openEnvelope":"Конвертти ачуу","takeOutLetter":"Катты чыгаруу","putBack":"Конвертке кайра салуу","incomingLeft":{"one":"Бөлүшкөндө {count} кадам калган эле","other":"Бөлүшкөндө {count} кадам калган эле"},"doorWalked":{"one":"Сага кат жеткирүү үчүн {count} кадам.","other":"Сага кат жеткирүү үчүн {count} кадам."},"stepsCount":{"one":"{count} кадам","other":"{count} кадам"}},"lo":{"incomingWalking":"{name} ກຳລັງຍ່າງມາຫາທ່ານ","incomingDoor":"{name} ຢູ່ໜ້າປະຕູຂອງທ່ານ","openDoor":"ເປີດປະຕູ","writeBack":"ຂຽນຕອບ","brokenTitle":"ອ່ານລິ້ງນີ້ບໍ່ໄດ້","brokenBody":"ອາດມີບາງສ່ວນຂາດໄປ. ຂໍລິ້ງອີກຄັ້ງ.","reportAbuse":"ລາຍງານການໃຊ້ໃນທາງທີ່ຜິດ","dearName":"ສະບາຍດີ {name},","walkBack":"ຍ່າງເອົາຄຳຕອບໄປໃຫ້ {name}","letterFrom":"ຈົດໝາຍຈາກ {name}","openEnvelope":"ເປີດຊອງ","takeOutLetter":"ເອົາຈົດໝາຍອອກ","putBack":"ໃສ່ຄືນໃນຊອງ","incomingLeft":{"other":"ຕອນແບ່ງປັນເຫຼືອອີກ {count} ກ້າວ"},"doorWalked":{"other":"{count} ກ້າວ ເພື່ອນຳຈົດໝາຍມາໃຫ້ເຈົ້າ."},"stepsCount":{"other":"{count} ກ້າວ"}},"lt":{"incomingWalking":"{name} eina pas tave","incomingDoor":"{name} prie tavo durų","openDoor":"Atidaryti duris","writeBack":"Atsakyti","brokenTitle":"Šios nuorodos perskaityti nepavyksta","brokenBody":"Gali trūkti dalies. Paprašyk nuorodos dar kartą.","reportAbuse":"Pranešti apie piktnaudžiavimą","dearName":"Sveiki, {name},","walkBack":"Nunešk atsakymą: {name}","letterFrom":"Laiškas. Siunčia: {name}","openEnvelope":"Atplėšti voką","takeOutLetter":"Išimti laišką","putBack":"Įdėti atgal į voką","incomingLeft":{"one":"Dalijantis buvo likęs {count} žingsnis","few":"Dalijantis buvo likę {count} žingsniai","other":"Dalijantis buvo likę {count} žingsnių"},"doorWalked":{"one":"{count} žingsnis, kad atneštų tau laišką.","few":"{count} žingsniai, kad atneštų tau laišką.","other":"{count} žingsnių, kad atneštų tau laišką."},"stepsCount":{"one":"{count} žingsnis","few":"{count} žingsniai","other":"{count} žingsnių"}},"lv":{"incomingWalking":"{name} nāk pie tevis","incomingDoor":"{name} ir pie tavām durvīm","openDoor":"Atvērt durvis","writeBack":"Atbildēt","brokenTitle":"Šo saiti nevar nolasīt","brokenBody":"Iespējams, trūkst kādas daļas. Palūdz saiti vēlreiz.","reportAbuse":"Ziņot par ļaunprātību","dearName":"Sveiki, {name}!","walkBack":"Aiznes atbildi: {name}","letterFrom":"Vēstule. Sūta: {name}","openEnvelope":"Atvērt aploksni","takeOutLetter":"Izņemt vēstuli","putBack":"Ielikt atpakaļ aploksnē","incomingLeft":{"zero":"Kopīgošanas brīdī bija atlikuši {count} soļu","one":"Kopīgošanas brīdī bija atlicis {count} solis","other":"Kopīgošanas brīdī bija atlikuši {count} soļi"},"doorWalked":{"zero":"{count} soļu, lai atnestu tev vēstuli.","one":"{count} solis, lai atnestu tev vēstuli.","other":"{count} soļi, lai atnestu tev vēstuli."},"stepsCount":{"zero":"{count} soļu","one":"{count} solis","other":"{count} soļi"}},"mk":{"incomingWalking":"{name} оди кон тебе","incomingDoor":"{name} е пред твојата врата","openDoor":"Отвори ја вратата","writeBack":"Одговори","brokenTitle":"Овој линк не може да се прочита","brokenBody":"Можеби недостига дел. Побарај го линкот пак.","reportAbuse":"Пријави злоупотреба","dearName":"Здраво, {name},","walkBack":"Однеси одговор: {name}","letterFrom":"Писмо од {name}","openEnvelope":"Отвори го пликот","takeOutLetter":"Извади го писмото","putBack":"Врати го во пликот","incomingLeft":{"one":"При споделувањето остануваше {count} чекор","other":"При споделувањето остануваа {count} чекори"},"doorWalked":{"one":"{count} чекор за да ти донесе писмо.","other":"{count} чекори за да ти донесе писмо."},"stepsCount":{"one":"{count} чекор","other":"{count} чекори"}},"ml":{"incomingWalking":"{name} നിങ്ങളുടെ അരികിലേക്ക് നടന്നുവരുന്നു","incomingDoor":"{name} നിങ്ങളുടെ വാതിൽക്കലുണ്ട്","openDoor":"വാതിൽ തുറക്കുക","writeBack":"മറുപടി എഴുതുക","brokenTitle":"ഈ ലിങ്ക് വായിക്കാനാവുന്നില്ല","brokenBody":"ഒരു ഭാഗം വിട്ടുപോയിരിക്കാം. ലിങ്ക് വീണ്ടും ചോദിക്കൂ.","reportAbuse":"ദുരുപയോഗം റിപ്പോർട്ട് ചെയ്യുക","dearName":"പ്രിയ {name},","walkBack":"മറുപടി നടന്ന് എത്തിക്കുക: {name}","letterFrom":"{name} അയച്ച കത്ത്","openEnvelope":"കവർ തുറക്കുക","takeOutLetter":"കത്ത് പുറത്തെടുക്കുക","putBack":"കവറിൽ തിരികെ വയ്ക്കുക","incomingLeft":{"one":"പങ്കിട്ടപ്പോൾ {count} ചുവട് ബാക്കിയുണ്ടായിരുന്നു","other":"പങ്കിട്ടപ്പോൾ {count} ചുവടുകൾ ബാക്കിയുണ്ടായിരുന്നു"},"doorWalked":{"one":"നിങ്ങൾക്ക് ഒരു കത്ത് എത്തിക്കാൻ {count} ചുവട്.","other":"നിങ്ങൾക്ക് ഒരു കത്ത് എത്തിക്കാൻ {count} ചുവടുകൾ."},"stepsCount":{"one":"{count} ചുവട്","other":"{count} ചുവടുകൾ"}},"mn":{"incomingWalking":"{name} тан руу алхаж байна","incomingDoor":"{name} таны хаалганы өмнө байна","openDoor":"Хаалгыг нээх","writeBack":"Хариу бичих","brokenTitle":"Энэ холбоосыг уншиж чадсангүй","brokenBody":"Зарим хэсэг нь дутуу байж магадгүй. Холбоосыг дахин гуйгаарай.","reportAbuse":"Зүй бус хэрэглээг мэдээлэх","dearName":"Сайн уу, {name},","walkBack":"Хариуг алхаж хүргэх: {name}","letterFrom":"{name} илгээсэн захидал","openEnvelope":"Дугтуйг нээх","takeOutLetter":"Захидлыг гаргах","putBack":"Дугтуйд буцааж хийх","incomingLeft":{"one":"Хуваалцах үед {count} алхам үлдсэн байсан","other":"Хуваалцах үед {count} алхам үлдсэн байсан"},"doorWalked":{"one":"Танд захидал хүргэхийн тулд {count} алхам.","other":"Танд захидал хүргэхийн тулд {count} алхам."},"stepsCount":{"one":"{count} алхам","other":"{count} алхам"}},"mr":{"incomingWalking":"{name}: चालत तुमच्याकडे","incomingDoor":"{name} तुमच्या दारात","openDoor":"दार उघडा","writeBack":"उत्तर लिहा","brokenTitle":"ही लिंक वाचता येत नाही","brokenBody":"कदाचित तिचा काही भाग राहिला आहे. लिंक पुन्हा मागा.","reportAbuse":"गैरवापराची तक्रार करा","dearName":"प्रिय {name},","walkBack":"उत्तर चालत पोहोचवा: {name}","letterFrom":"{name} यांचे पत्र","openEnvelope":"पाकीट उघडा","takeOutLetter":"पत्र बाहेर काढा","putBack":"पाकिटात परत ठेवा","incomingLeft":{"one":"शेअर करताना {count} पाऊल बाकी होते","other":"शेअर करताना {count} पावले बाकी होती"},"doorWalked":{"one":"तुमच्यापर्यंत पत्र आणण्यासाठी {count} पाऊल.","other":"तुमच्यापर्यंत पत्र आणण्यासाठी {count} पावले."},"stepsCount":{"one":"{count} पाऊल","other":"{count} पावले"}},"ms":{"incomingWalking":"{name} sedang berjalan ke rumahmu","incomingDoor":"{name} di depan pintumu","openDoor":"Buka pintu","writeBack":"Balas","brokenTitle":"Pautan ini tidak dapat dibaca","brokenBody":"Mungkin ada bahagian yang hilang. Minta pautan sekali lagi.","reportAbuse":"Laporkan penyalahgunaan","dearName":"Hai {name},","walkBack":"Hantar balasan kepada {name}","letterFrom":"Surat daripada {name}","openEnvelope":"Buka sampul","takeOutLetter":"Keluarkan surat","putBack":"Masukkan semula ke sampul","incomingLeft":{"other":"Tinggal {count} langkah semasa ini dikongsi"},"doorWalked":{"other":"{count} langkah untuk membawa surat kepadamu."},"stepsCount":{"other":"{count} langkah"}},"my":{"incomingWalking":"{name} က သင့်ဆီ လမ်းလျှောက်လာနေသည်","incomingDoor":"{name} က သင့်တံခါးဝတွင် ရှိသည်","openDoor":"တံခါးဖွင့်ပါ","writeBack":"စာပြန်ရေးပါ","brokenTitle":"ဤလင့်ခ်ကို မဖတ်နိုင်ပါ","brokenBody":"တစ်စိတ်တစ်ပိုင်း ကျန်ခဲ့နိုင်သည်။ လင့်ခ်ကို ထပ်တောင်းပါ။","reportAbuse":"အလွဲသုံးမှုကို တိုင်ကြားပါ","dearName":"{name} ရေ၊","walkBack":"{name} ထံ အဖြေစာ လမ်းလျှောက်ပို့ပါ","letterFrom":"{name} ထံမှ စာ","openEnvelope":"စာအိတ်ကို ဖွင့်ပါ","takeOutLetter":"စာကို ထုတ်ပါ","putBack":"စာအိတ်ထဲ ပြန်ထည့်ပါ","incomingLeft":{"other":"မျှဝေချိန်တွင် ခြေလှမ်း {count} ကျန်ခဲ့သည်"},"doorWalked":{"other":"သင့်ထံ စာယူလာရန် ခြေလှမ်း {count}။"},"stepsCount":{"other":"ခြေလှမ်း {count}"}},"nb":{"incomingWalking":"{name} går til deg","incomingDoor":"{name} står ved døren din","openDoor":"Åpne døren","writeBack":"Skriv tilbake","brokenTitle":"Lenken kan ikke leses","brokenBody":"Noe kan mangle. Be om lenken på nytt.","reportAbuse":"Rapporter misbruk","dearName":"Kjære {name},","walkBack":"Gå med et svar til {name}","letterFrom":"Et brev fra {name}","openEnvelope":"Åpne konvolutten","takeOutLetter":"Ta ut brevet","putBack":"Legg det tilbake i konvolutten","incomingLeft":{"one":"Det var {count} skritt igjen da dette ble delt","other":"Det var {count} skritt igjen da dette ble delt"},"doorWalked":{"one":"{count} skritt for å bringe deg et brev.","other":"{count} skritt for å bringe deg et brev."},"stepsCount":{"one":"{count} skritt","other":"{count} skritt"}},"ne":{"incomingWalking":"{name} हिँड्दै तपाईंतिर आउँदै हुनुहुन्छ","incomingDoor":"{name} तपाईंको ढोकामा हुनुहुन्छ","openDoor":"ढोका खोल्नुहोस्","writeBack":"जवाफ लेख्नुहोस्","brokenTitle":"यो लिंक पढ्न सकिँदैन","brokenBody":"यसको केही भाग छुटेको हुन सक्छ। लिंक फेरि माग्नुहोस्।","reportAbuse":"दुरुपयोगको उजुरी गर्नुहोस्","dearName":"प्रिय {name},","walkBack":"{name} सम्म जवाफ हिँडेर पुर्‍याउनुहोस्","letterFrom":"{name} को पत्र","openEnvelope":"खाम खोल्नुहोस्","takeOutLetter":"पत्र निकाल्नुहोस्","putBack":"खाममा फेरि राख्नुहोस्","incomingLeft":{"one":"सेयर गर्दा {count} पाइला बाँकी थियो","other":"सेयर गर्दा {count} पाइला बाँकी थिए"},"doorWalked":{"one":"तपाईंलाई चिठी ल्याउन {count} पाइला।","other":"तपाईंलाई चिठी ल्याउन {count} पाइला।"},"stepsCount":{"one":"{count} पाइला","other":"{count} पाइला"}},"nl":{"incomingWalking":"{name} loopt naar je toe","incomingDoor":"{name} staat voor je deur","openDoor":"Deur openen","writeBack":"Terugschrijven","brokenTitle":"Deze link is niet te lezen","brokenBody":"Misschien ontbreekt er een stuk. Vraag opnieuw om de link.","reportAbuse":"Misbruik melden","dearName":"Lieve {name},","walkBack":"Loop met een antwoord naar {name}","letterFrom":"Een brief van {name}","openEnvelope":"Open de envelop","takeOutLetter":"Haal de brief eruit","putBack":"Terug in de envelop","incomingLeft":{"one":"Bij het delen was het nog {count} stap","other":"Bij het delen waren het nog {count} stappen"},"doorWalked":{"one":"{count} stap om je een brief te brengen.","other":"{count} stappen om je een brief te brengen."},"stepsCount":{"one":"{count} stap","other":"{count} stappen"}},"pa":{"incomingWalking":"{name} ਪੈਦਲ ਤੁਹਾਡੇ ਵੱਲ ਆ ਰਹੇ ਹਨ","incomingDoor":"{name} ਤੁਹਾਡੇ ਦਰਵਾਜ਼ੇ 'ਤੇ ਹਨ","openDoor":"ਦਰਵਾਜ਼ਾ ਖੋਲ੍ਹੋ","writeBack":"ਜਵਾਬ ਲਿਖੋ","brokenTitle":"ਇਹ ਲਿੰਕ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ","brokenBody":"ਸ਼ਾਇਦ ਇਸਦਾ ਕੁਝ ਹਿੱਸਾ ਰਹਿ ਗਿਆ ਹੈ। ਲਿੰਕ ਦੁਬਾਰਾ ਮੰਗਵਾਓ।","reportAbuse":"ਦੁਰਵਰਤੋਂ ਦੀ ਸ਼ਿਕਾਇਤ ਕਰੋ","dearName":"ਪਿਆਰੇ {name},","walkBack":"{name} ਤੱਕ ਜਵਾਬ ਪੈਦਲ ਪਹੁੰਚਾਓ","letterFrom":"{name} ਵੱਲੋਂ ਚਿੱਠੀ","openEnvelope":"ਲਿਫ਼ਾਫ਼ਾ ਖੋਲ੍ਹੋ","takeOutLetter":"ਚਿੱਠੀ ਕੱਢੋ","putBack":"ਲਿਫ਼ਾਫ਼ੇ ਵਿੱਚ ਵਾਪਸ ਰੱਖੋ","incomingLeft":{"one":"ਸਾਂਝਾ ਕਰਨ ਵੇਲੇ {count} ਕਦਮ ਬਾਕੀ ਸੀ","other":"ਸਾਂਝਾ ਕਰਨ ਵੇਲੇ {count} ਕਦਮ ਬਾਕੀ ਸਨ"},"doorWalked":{"one":"ਤੁਹਾਡੇ ਤੱਕ ਚਿੱਠੀ ਲਿਆਉਣ ਲਈ {count} ਕਦਮ।","other":"ਤੁਹਾਡੇ ਤੱਕ ਚਿੱਠੀ ਲਿਆਉਣ ਲਈ {count} ਕਦਮ।"},"stepsCount":{"one":"{count} ਕਦਮ","other":"{count} ਕਦਮ"}},"pl":{"incomingWalking":"{name} idzie do ciebie","incomingDoor":"{name} stoi u twoich drzwi","openDoor":"Otwórz drzwi","writeBack":"Odpisz","brokenTitle":"Tego linku nie da się odczytać","brokenBody":"Może brakować jego części. Poproś o link jeszcze raz.","reportAbuse":"Zgłoś nadużycie","dearName":"Cześć, {name},","walkBack":"Zanieś odpowiedź: {name}","letterFrom":"List. Od: {name}","openEnvelope":"Otwórz kopertę","takeOutLetter":"Wyjmij list","putBack":"Włóż z powrotem do koperty","incomingLeft":{"one":"W chwili udostępnienia brakowało {count} kroku","few":"W chwili udostępnienia brakowało {count} kroków","many":"W chwili udostępnienia brakowało {count} kroków","other":"W chwili udostępnienia brakowało {count} kroków"},"doorWalked":{"one":"{count} krok, żeby przynieść ci list.","few":"{count} kroki, żeby przynieść ci list.","many":"{count} kroków, żeby przynieść ci list.","other":"{count} kroki, żeby przynieść ci list."},"stepsCount":{"one":"{count} krok","few":"{count} kroki","many":"{count} kroków","other":"{count} kroki"}},"pt":{"incomingWalking":"{name} está andando até você","incomingDoor":"{name} está na sua porta","openDoor":"Abrir a porta","writeBack":"Responder","brokenTitle":"Não foi possível ler este link","brokenBody":"Pode estar faltando uma parte. Peça o link de novo.","reportAbuse":"Denunciar abuso","dearName":"Oi, {name},","walkBack":"Levar a resposta a {name}","letterFrom":"Uma carta de {name}","openEnvelope":"Abrir o envelope","takeOutLetter":"Tirar a carta","putBack":"Colocar de volta no envelope","incomingLeft":{"one":"Faltava {count} passo quando isto foi compartilhado","other":"Faltavam {count} passos quando isto foi compartilhado"},"doorWalked":{"one":"{count} passo para trazer uma carta para você.","other":"{count} passos para trazer uma carta para você."},"stepsCount":{"one":"{count} passo","other":"{count} passos"}},"pt_PT":{"incomingWalking":"{name} vem a caminhar para ti","incomingDoor":"{name} está à tua porta","openDoor":"Abrir a porta","writeBack":"Responder","brokenTitle":"Não é possível ler esta ligação","brokenBody":"Pode faltar uma parte. Pede a ligação outra vez.","reportAbuse":"Denunciar abuso","dearName":"Olá, {name},","walkBack":"Levar a resposta a {name}","letterFrom":"Uma carta de {name}","openEnvelope":"Abrir o envelope","takeOutLetter":"Tirar a carta","putBack":"Voltar a pôr no envelope","incomingLeft":{"one":"Faltava {count} passo quando isto foi partilhado","other":"Faltavam {count} passos quando isto foi partilhado"},"doorWalked":{"one":"{count} passo para te trazer uma carta.","other":"{count} passos para te trazer uma carta."},"stepsCount":{"one":"{count} passo","other":"{count} passos"}},"ro":{"incomingWalking":"{name} merge spre tine","incomingDoor":"{name} e la ușa ta","openDoor":"Deschide ușa","writeBack":"Răspunde","brokenTitle":"Linkul nu poate fi citit","brokenBody":"Poate lipsește o parte. Cere linkul din nou.","reportAbuse":"Raportează un abuz","dearName":"Bună, {name},","walkBack":"Du răspunsul la {name}","letterFrom":"O scrisoare de la {name}","openEnvelope":"Deschide plicul","takeOutLetter":"Scoate scrisoarea","putBack":"Pune-o înapoi în plic","incomingLeft":{"one":"Mai era {count} pas la momentul distribuirii","few":"Mai erau {count} pași la momentul distribuirii","other":"Mai erau {count} de pași la momentul distribuirii"},"doorWalked":{"one":"{count} pas ca să-ți aducă o scrisoare.","few":"{count} pași ca să-ți aducă o scrisoare.","other":"{count} de pași ca să-ți aducă o scrisoare."},"stepsCount":{"one":"{count} pas","few":"{count} pași","other":"{count} de pași"}},"ru":{"incomingWalking":"{name} идёт к тебе","incomingDoor":"{name} у твоей двери","openDoor":"Открыть дверь","writeBack":"Ответить","brokenTitle":"Эту ссылку не прочитать","brokenBody":"Возможно, часть потерялась. Попроси ссылку ещё раз.","reportAbuse":"Сообщить о нарушении","dearName":"Привет, {name}!","walkBack":"Отнести ответ: {name}","letterFrom":"Письмо. От кого: {name}","openEnvelope":"Открыть конверт","takeOutLetter":"Достать письмо","putBack":"Убрать обратно в конверт","incomingLeft":{"one":"Когда этим поделились, оставался {count} шаг","few":"Когда этим поделились, оставалось {count} шага","many":"Когда этим поделились, оставалось {count} шагов","other":"Когда этим поделились, оставалось {count} шага"},"doorWalked":{"one":"{count} шаг, чтобы принести тебе письмо.","few":"{count} шага, чтобы принести тебе письмо.","many":"{count} шагов, чтобы принести тебе письмо.","other":"{count} шага, чтобы принести тебе письмо."},"stepsCount":{"one":"{count} шаг","few":"{count} шага","many":"{count} шагов","other":"{count} шага"}},"si":{"incomingWalking":"{name} පයින් ඔබ ළඟට එනවා","incomingDoor":"{name} ඔබේ දොර ළඟ","openDoor":"දොර විවෘත කරන්න","writeBack":"පිළිතුරක් ලියන්න","brokenTitle":"මේ සබැඳිය කියවිය නොහැක","brokenBody":"කොටසක් අඩු විය හැක. සබැඳිය නැවත ඉල්ලන්න.","reportAbuse":"අපයෙදීම වාර්තා කරන්න","dearName":"ආදරණීය {name},","walkBack":"පිළිතුර ඇවිද ගෙන යන්න: {name}","letterFrom":"{name} ගෙන් ලිපියක්","openEnvelope":"ලියුම් කවරය අරින්න","takeOutLetter":"ලිපිය එළියට ගන්න","putBack":"ආයෙත් කවරයට දමන්න","incomingLeft":{"one":"බෙදා ගන්නා විට පියවර {count}ක් ඉතිරිව තිබුණා","other":"බෙදා ගන්නා විට පියවර {count}ක් ඉතිරිව තිබුණා"},"doorWalked":{"one":"ඔබට ලිපියක් ගෙන ඒමට පියවර {count}.","other":"ඔබට ලිපියක් ගෙන ඒමට පියවර {count}."},"stepsCount":{"one":"පියවර {count}","other":"පියවර {count}"}},"sk":{"incomingWalking":"{name} ide k tebe","incomingDoor":"{name} stojí pri tvojich dverách","openDoor":"Otvoriť dvere","writeBack":"Odpísať","brokenTitle":"Tento odkaz sa nedá prečítať","brokenBody":"Možno časť chýba. Popros o odkaz znova.","reportAbuse":"Nahlásiť zneužitie","dearName":"Ahoj {name},","walkBack":"Doniesť odpoveď: {name}","letterFrom":"List od: {name}","openEnvelope":"Otvoriť obálku","takeOutLetter":"Vytiahnuť list","putBack":"Vrátiť do obálky","incomingLeft":{"one":"Pri zdieľaní zostával {count} krok","few":"Pri zdieľaní zostávali {count} kroky","other":"Pri zdieľaní zostávalo {count} krokov"},"doorWalked":{"one":"{count} krok, aby ti priniesol list.","few":"{count} kroky, aby ti priniesol list.","other":"{count} krokov, aby ti priniesol list."},"stepsCount":{"one":"{count} krok","few":"{count} kroky","other":"{count} krokov"}},"sl":{"incomingWalking":"{name} hodi k tebi","incomingDoor":"{name} je pred tvojimi vrati","openDoor":"Odpri vrata","writeBack":"Odpiši","brokenTitle":"Te povezave ni mogoče prebrati","brokenBody":"Morda manjka del. Prosi za povezavo še enkrat.","reportAbuse":"Prijavi zlorabo","dearName":"Živjo, {name},","walkBack":"Odnesi odgovor: {name}","letterFrom":"Pismo. Pošilja: {name}","openEnvelope":"Odpri ovojnico","takeOutLetter":"Vzemi pismo ven","putBack":"Vrni v ovojnico","incomingLeft":{"one":"Ob deljenju je manjkal še {count} korak","two":"Ob deljenju sta manjkala še {count} koraka","few":"Ob deljenju so manjkali še {count} koraki","other":"Ob deljenju je manjkalo še {count} korakov"},"doorWalked":{"one":"{count} korak, da ti prinese pismo.","two":"{count} koraka, da ti prinese pismo.","few":"{count} koraki, da ti prinese pismo.","other":"{count} korakov, da ti prinese pismo."},"stepsCount":{"one":"{count} korak","two":"{count} koraka","few":"{count} koraki","other":"{count} korakov"}},"sq":{"incomingWalking":"{name} po ecën drejt teje","incomingDoor":"{name} është te dera jote","openDoor":"Hape derën","writeBack":"Përgjigju","brokenTitle":"Kjo lidhje nuk lexohet dot","brokenBody":"Ndoshta mungon një pjesë. Kërkoje lidhjen përsëri.","reportAbuse":"Raporto abuzim","dearName":"Përshëndetje {name},","walkBack":"Çoje përgjigjen te {name}","letterFrom":"Një letër nga {name}","openEnvelope":"Hap zarfin","takeOutLetter":"Nxirr letrën","putBack":"Ktheje në zarf","incomingLeft":{"one":"Kur u nda, mbetej {count} hap","other":"Kur u nda, mbeteshin {count} hapa"},"doorWalked":{"one":"{count} hap për të të sjellë një letër.","other":"{count} hapa për të të sjellë një letër."},"stepsCount":{"one":"{count} hap","other":"{count} hapa"}},"sr":{"incomingWalking":"{name} хода ка теби","incomingDoor":"{name} је пред твојим вратима","openDoor":"Отвори врата","writeBack":"Одговори","brokenTitle":"Овај линк не може да се прочита","brokenBody":"Можда недостаје део. Затражи линк поново.","reportAbuse":"Пријави злоупотребу","dearName":"Здраво, {name},","walkBack":"Однеси одговор: {name}","letterFrom":"Писмо. Шаље: {name}","openEnvelope":"Отвори коверат","takeOutLetter":"Извади писмо","putBack":"Врати у коверат","incomingLeft":{"one":"При дељењу је остао још {count} корак","few":"При дељењу су остала још {count} корака","other":"При дељењу је остало још {count} корака"},"doorWalked":{"one":"{count} корак да ти донесе писмо.","few":"{count} корака да ти донесе писмо.","other":"{count} корака да ти донесе писмо."},"stepsCount":{"one":"{count} корак","few":"{count} корака","other":"{count} корака"}},"sv":{"incomingWalking":"{name} går till dig","incomingDoor":"{name} är vid din dörr","openDoor":"Öppna dörren","writeBack":"Svara","brokenTitle":"Länken går inte att läsa","brokenBody":"En del kan saknas. Be om länken igen.","reportAbuse":"Anmäl missbruk","dearName":"Hej {name},","walkBack":"Gå med ett svar till {name}","letterFrom":"Ett brev från {name}","openEnvelope":"Öppna kuvertet","takeOutLetter":"Ta ut brevet","putBack":"Lägg tillbaka i kuvertet","incomingLeft":{"one":"{count} steg återstod när detta delades","other":"{count} steg återstod när detta delades"},"doorWalked":{"one":"{count} steg för att ge dig ett brev.","other":"{count} steg för att ge dig ett brev."},"stepsCount":{"one":"{count} steg","other":"{count} steg"}},"sw":{"incomingWalking":"{name} anatembea kuja kwako","incomingDoor":"{name} yuko mlangoni kwako","openDoor":"Fungua mlango","writeBack":"Jibu","brokenTitle":"Kiungo hiki hakisomeki","brokenBody":"Huenda sehemu yake haipo. Omba kiungo tena.","reportAbuse":"Ripoti matumizi mabaya","dearName":"Habari {name},","walkBack":"Tembea na jibu kwa {name}","letterFrom":"Barua kutoka kwa {name}","openEnvelope":"Fungua bahasha","takeOutLetter":"Toa barua","putBack":"Rudisha kwenye bahasha","incomingLeft":{"one":"Ilikuwa imebaki hatua {count} iliposhirikiwa","other":"Zilikuwa zimebaki hatua {count} iliposhirikiwa"},"doorWalked":{"one":"hatua {count} ili kukuletea barua.","other":"hatua {count} ili kukuletea barua."},"stepsCount":{"one":"hatua {count}","other":"hatua {count}"}},"ta":{"incomingWalking":"{name} உங்களை நோக்கி நடந்து வருகிறார்","incomingDoor":"{name} உங்கள் கதவருகே இருக்கிறார்","openDoor":"கதவைத் திற","writeBack":"பதில் எழுது","brokenTitle":"இந்த இணைப்பைப் படிக்க முடியவில்லை","brokenBody":"ஒரு பகுதி விடுபட்டிருக்கலாம். இணைப்பை மீண்டும் கேளுங்கள்.","reportAbuse":"தவறான பயன்பாட்டைப் புகாரளி","dearName":"அன்புள்ள {name},","walkBack":"பதிலை நடந்து கொண்டுசெல்: {name}","letterFrom":"{name} அனுப்பிய கடிதம்","openEnvelope":"உறையைத் திற","takeOutLetter":"கடிதத்தை எடு","putBack":"மீண்டும் உறையில் வை","incomingLeft":{"one":"பகிர்ந்தபோது {count} அடி மீதம் இருந்தது","other":"பகிர்ந்தபோது {count} அடிகள் மீதம் இருந்தன"},"doorWalked":{"one":"உனக்குக் கடிதம் கொண்டுவர {count} அடி.","other":"உனக்குக் கடிதம் கொண்டுவர {count} அடிகள்."},"stepsCount":{"one":"{count} அடி","other":"{count} அடிகள்"}},"te":{"incomingWalking":"{name} నడుస్తూ మీ దగ్గరికి వస్తున్నారు","incomingDoor":"{name} మీ తలుపు దగ్గర ఉన్నారు","openDoor":"తలుపు తెరవండి","writeBack":"జవాబు రాయండి","brokenTitle":"ఈ లింక్‌ను చదవలేకపోయాం","brokenBody":"కొంత భాగం తప్పిపోయి ఉండవచ్చు. లింక్‌ను మళ్లీ అడగండి.","reportAbuse":"దుర్వినియోగాన్ని నివేదించండి","dearName":"ప్రియమైన {name},","walkBack":"జవాబును నడిచి చేర్చండి: {name}","letterFrom":"{name} నుండి ఉత్తరం","openEnvelope":"కవరు తెరవండి","takeOutLetter":"ఉత్తరం బయటకు తీయండి","putBack":"కవరులో తిరిగి పెట్టండి","incomingLeft":{"one":"షేర్ చేసినప్పుడు {count} అడుగు మిగిలి ఉంది","other":"షేర్ చేసినప్పుడు {count} అడుగులు మిగిలి ఉన్నాయి"},"doorWalked":{"one":"మీకు ఉత్తరం తేవడానికి {count} అడుగు.","other":"మీకు ఉత్తరం తేవడానికి {count} అడుగులు."},"stepsCount":{"one":"{count} అడుగు","other":"{count} అడుగులు"}},"th":{"incomingWalking":"{name} กำลังเดินมาหาคุณ","incomingDoor":"{name} อยู่หน้าประตูของคุณ","openDoor":"เปิดประตู","writeBack":"เขียนตอบ","brokenTitle":"อ่านลิงก์นี้ไม่ได้","brokenBody":"อาจมีบางส่วนขาดไป ลองขอลิงก์อีกครั้ง","reportAbuse":"รายงานการละเมิด","dearName":"ถึง {name}","walkBack":"เดินไปส่งคำตอบให้ {name}","letterFrom":"จดหมายจาก {name}","openEnvelope":"เปิดซอง","takeOutLetter":"หยิบจดหมายออกมา","putBack":"ใส่กลับในซอง","incomingLeft":{"other":"ตอนแชร์เหลืออีก {count} ก้าว"},"doorWalked":{"other":"{count} ก้าว เพื่อนำจดหมายมาให้คุณ"},"stepsCount":{"other":"{count} ก้าว"}},"tr":{"incomingWalking":"{name} sana yürüyor","incomingDoor":"{name} kapında","openDoor":"Kapıyı aç","writeBack":"Cevap yaz","brokenTitle":"Bu link okunamıyor","brokenBody":"Bir parçası eksik olabilir. Linki yeniden iste.","reportAbuse":"Kötüye kullanım bildir","dearName":"Sevgili {name},","walkBack":"{name} cevap yürü","letterFrom":"{name} bir mektup","openEnvelope":"Zarfı aç","takeOutLetter":"Mektubu çıkar","putBack":"Zarfa geri koy","incomingLeft":{"other":"Paylaşıldığında {count} adım kalmıştı"},"doorWalked":{"other":"Sana bir mektup getirmek için {count} adım yürüdü."},"stepsCount":{"other":"{count} adım"}},"uk":{"incomingWalking":"{name} іде до тебе","incomingDoor":"{name} біля твоїх дверей","openDoor":"Відчинити двері","writeBack":"Відповісти","brokenTitle":"Це посилання не вдається прочитати","brokenBody":"Можливо, бракує частини. Попроси посилання ще раз.","reportAbuse":"Повідомити про порушення","dearName":"Привіт, {name}!","walkBack":"Віднести відповідь: {name}","letterFrom":"Лист. Від кого: {name}","openEnvelope":"Відкрити конверт","takeOutLetter":"Дістати лист","putBack":"Покласти назад у конверт","incomingLeft":{"one":"Коли цим поділилися, залишався {count} крок","few":"Коли цим поділилися, залишалося {count} кроки","many":"Коли цим поділилися, залишалося {count} кроків","other":"Коли цим поділилися, залишалося {count} кроки"},"doorWalked":{"one":"{count} крок, щоб принести тобі лист.","few":"{count} кроки, щоб принести тобі лист.","many":"{count} кроків, щоб принести тобі лист.","other":"{count} кроки, щоб принести тобі лист."},"stepsCount":{"one":"{count} крок","few":"{count} кроки","many":"{count} кроків","other":"{count} кроки"}},"ur":{"incomingWalking":"{name} پیدل آپ کی طرف آ رہے ہیں","incomingDoor":"{name} آپ کے دروازے پر ہیں","openDoor":"دروازہ کھولیں","writeBack":"جواب لکھیں","brokenTitle":"یہ لنک پڑھا نہیں جا سکتا","brokenBody":"شاید اس کا کچھ حصہ غائب ہے۔ لنک دوبارہ منگوائیں۔","reportAbuse":"غلط استعمال کی اطلاع دیں","dearName":"پیارے {name}،","walkBack":"{name} تک جواب پیدل پہنچائیں","letterFrom":"{name} کا خط","openEnvelope":"لفافہ کھولیں","takeOutLetter":"خط باہر نکالیں","putBack":"لفافے میں واپس رکھیں","incomingLeft":{"one":"شیئر کرتے وقت {count} قدم باقی تھا","other":"شیئر کرتے وقت {count} قدم باقی تھے"},"doorWalked":{"one":"آپ تک خط پہنچانے کے لیے {count} قدم۔","other":"آپ تک خط پہنچانے کے لیے {count} قدم۔"},"stepsCount":{"one":"{count} قدم","other":"{count} قدم"}},"vi":{"incomingWalking":"{name} đang đi bộ đến bên bạn","incomingDoor":"{name} đang ở trước cửa nhà bạn","openDoor":"Mở cửa","writeBack":"Viết thư trả lời","brokenTitle":"Không đọc được liên kết này","brokenBody":"Có thể bị thiếu một phần. Hãy xin lại liên kết.","reportAbuse":"Báo cáo lạm dụng","dearName":"{name} thân mến,","walkBack":"Đi bộ mang thư trả lời đến {name}","letterFrom":"Thư của {name}","openEnvelope":"Mở phong bì","takeOutLetter":"Lấy thư ra","putBack":"Cất lại vào phong bì","incomingLeft":{"other":"Khi chia sẻ còn {count} bước"},"doorWalked":{"other":"{count} bước để mang thư đến cho bạn."},"stepsCount":{"other":"{count} bước"}},"zh":{"incomingWalking":"{name}正走向你","incomingDoor":"{name}在你门口","openDoor":"开门","writeBack":"回信","brokenTitle":"无法读取这个链接","brokenBody":"可能缺了一部分。请对方再发一次。","reportAbuse":"举报滥用","dearName":"亲爱的{name}：","walkBack":"走去给{name}送回信","letterFrom":"{name} 的来信","openEnvelope":"打开信封","takeOutLetter":"取出信","putBack":"放回信封","incomingLeft":{"other":"分享时还剩 {count} 步"},"doorWalked":{"other":"为了把信送给你，走了{count} 步。"},"stepsCount":{"other":"{count} 步"}},"zh_Hans":{"incomingWalking":"{name}正走向你","incomingDoor":"{name}在你门口","openDoor":"开门","writeBack":"回信","brokenTitle":"无法读取这个链接","brokenBody":"可能缺了一部分。请对方再发一次。","reportAbuse":"举报滥用","dearName":"亲爱的{name}：","walkBack":"走去给{name}送回信","letterFrom":"{name} 的来信","openEnvelope":"打开信封","takeOutLetter":"取出信","putBack":"放回信封","incomingLeft":{"other":"分享时还剩 {count} 步"},"doorWalked":{"other":"为了把信送给你，走了{count} 步。"},"stepsCount":{"other":"{count} 步"}},"zh_Hant_HK":{"incomingWalking":"{name}正走向你","incomingDoor":"{name}在你門口","openDoor":"開門","writeBack":"回信","brokenTitle":"無法讀取這個連結","brokenBody":"可能少了一部分。請對方再發一次。","reportAbuse":"舉報濫用","dearName":"親愛的{name}：","walkBack":"走去給{name}送回信","letterFrom":"{name} 的來信","openEnvelope":"打開信封","takeOutLetter":"取出信","putBack":"放回信封","incomingLeft":{"other":"分享時還剩 {count} 步"},"doorWalked":{"other":"為了把信送給你，走了{count} 步。"},"stepsCount":{"other":"{count} 步"}},"zh_Hant_TW":{"incomingWalking":"{name}正走向你","incomingDoor":"{name}在你門口","openDoor":"開門","writeBack":"回信","brokenTitle":"無法讀取這個連結","brokenBody":"可能少了一部分。請對方再傳一次。","reportAbuse":"檢舉濫用","dearName":"親愛的{name}：","walkBack":"走去給{name}送回信","letterFrom":"{name} 的來信","openEnvelope":"打開信封","takeOutLetter":"取出信","putBack":"放回信封","incomingLeft":{"other":"分享時還剩 {count} 步"},"doorWalked":{"other":"為了把信送給你，走了{count} 步。"},"stepsCount":{"other":"{count} 步"}}};
 var PACKAGE = 'com.boaapps.sanayuruyorum';
 // Filled in once the App Store gives the app an id. Until then the app page opens.
 var APP_STORE = '';
@@ -131,15 +173,18 @@ function handwritten(text) {
   }
 }
 // "Ali’ye", "Umut’a": same rule as TurkishName.to in the app.
-function toName(name) {
+function toName(name) { return turkish(name, function (last, open) { return (open ? 'y' : '') + ('aıouâû'.indexOf(last) >= 0 ? 'a' : 'e'); }); }
+// "Ali’den", "Umut’tan": same rule as TurkishName.from in the app.
+function fromName(name) {
+  return turkish(name, function (last) { return (/[fstkçşhpFSTKÇŞHP]$/.test(name.trim()) ? 't' : 'd') + ('aıouâû'.indexOf(last) >= 0 ? 'an' : 'en'); });
+}
+function turkish(name, ending) {
   if (tag !== 'tr') return name;
   var lower = name.trim().replace(/I/g, 'ı').replace(/İ/g, 'i').toLowerCase();
   for (var i = lower.length - 1; i >= 0; i--) {
-    if ('aeıioöuüâîû'.indexOf(lower[i]) >= 0) {
-      return name + '’' + (i === lower.length - 1 ? 'y' : '') + ('aıouâû'.indexOf(lower[i]) >= 0 ? 'a' : 'e');
-    }
+    if ('aeıioöuüâîû'.indexOf(lower[i]) >= 0) return name + '’' + ending(lower[i], i === lower.length - 1);
   }
-  return name + '’e';
+  return name + '’' + ending('e', false);
 }
 
 function fill(text, values) {
@@ -184,24 +229,31 @@ function read(hash) {
   }
 }
 
-// ---- The road. A small version of RoadPainter in the app.
+// ---- The picture behind the page
 var canvas = $('scene');
+var page = document.body;
 var g = canvas.getContext('2d');
 var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-var LENGTH = 620;
-var scene = { target: 0, shown: 0, carrier: 0, empty: true, frame: 0 };
+var scene = { target: 0, shown: 0, carrier: 0, frame: 0 };
 var W, H, U;
 var ink = null;
 var link = null;
+function has(name) { return page.classList.contains(name); }
 function resize() {
   var ratio = window.devicePixelRatio || 1;
-  if (link && link.stage === 'door') return resizeDoor(ratio);
-  canvas.style.height = '';
-  canvas.width = Math.round(canvas.clientWidth * ratio);
-  canvas.height = Math.round(canvas.clientHeight * ratio);
-  U = Math.max(1, Math.min(Math.floor(canvas.width / 150), Math.floor(canvas.height / 72)));
-  W = Math.ceil(canvas.width / U);
-  H = Math.ceil(canvas.height / U);
+  if (link && link.stage !== 'door') resizeRoad(ratio);
+  else resizeDoor(ratio);
+}
+// Phone browsers show some more of the page behind their toolbar.
+function resizeCanvas(ratio) {
+  canvas.style.height = '100svh';
+  var tall = canvas.offsetHeight;
+  canvas.style.height = '100lvh';
+  tall = canvas.offsetHeight > tall ? canvas.offsetHeight + 60 : 0;
+  tall = Math.max(page.offsetHeight, window.innerHeight, tall);
+  canvas.style.height = tall + 'px';
+  canvas.width = Math.round(page.clientWidth * ratio);
+  canvas.height = Math.round(tall * ratio);
 }
 function r(color, x, y, w, h) {
   g.fillStyle = ink || color;
@@ -216,7 +268,6 @@ function mix(a, b, f) {
   }
   return out;
 }
-var SKY = [['#ffd9a8', '#ffebcf', '#e8a98a'], ['#8fd6ea', '#c3ecf4', '#6fb3bd'], ['#ff9f6e', '#ffc79a', '#b8695f'], ['#123a55', '#1b4d68', '#0e2c40']];
 function envelope(x, y) {
   r('#c9d6d8', x, y, 8, 6); r('#ffffff', x, y, 8, 5);
   for (var i = 0; i < 3; i++) { r('#c9d6d8', x + i, y + i); r('#c9d6d8', x + 7 - i, y + i); }
@@ -261,100 +312,157 @@ function carrier(kind, x, y, s, letter) {
   }
   if (letter) envelope(x + hx, y + hy);
 }
-function disc(c, x, y, n) { r(c, x + 2, y, n - 4, n); r(c, x + 1, y + 1, n - 2, n - 2); r(c, x, y + 2, n, n - 4); }
-function draw() {
-  var p = scene.shown, i, x, h;
-  if (link && link.stage === 'door') return drawDoor();
-  g.setTransform(rtl ? -1 : 1, 0, 0, 1, rtl ? canvas.width : 0, 0);
-  var q = Math.min(p / 0.9, 1) * 3, k = Math.min(Math.floor(q), 2);
-  var sky = SKY[k].map(function (c, n) { return mix(c, SKY[k + 1][n], q - k); });
-  var night = Math.min(Math.max((p - 0.6) / 0.3, 0), 1);
-  var ground = H - Math.max(14, Math.round(H * 0.2));
-  var walker = 36 + p * (LENGTH - 44);
-  var cam = Math.min(Math.max(walker - W * 0.36, 0), Math.max(0, LENGTH + 44 - W));
-  var v = function (c, wx, up, w, hh) { r(c, wx - cam, ground - up, w, hh); };
-  for (i = 0; i < 6; i++) { x = Math.floor(ground * i / 6); r(mix(sky[0], sky[1], i / 5), 0, x, W, H - x); }
-  if (night > 0.2) for (i = 0; i < 40; i++) if ((Math.floor(scene.frame / 6) + i) % 9) r(mix(sky[0], '#ffffff', night), noise(i) * W, noise(i + 60) * ground * 0.6);
-  if (night < 0.7) { h = 2 * p / 0.8 - 1; h = 8 + ground * 0.55 * h * h; disc('#fff2c4', W - 42, h, 14); disc('#ffd95a', W - 40, h + 2, 10); }
-  else { disc('#fff2c4', W - 36, 10, 12); r('#e3d3a0', W - 32, 13, 3, 2); r('#e3d3a0', W - 29, 17, 2, 2); }
-  for (i = 0; i < W; i++) { h = Math.round(14 + 7 * Math.sin((i + cam * 0.35) / 17) + 4 * Math.sin((i + cam * 0.35) / 7 + 1)); r(sky[2], i, ground - h, 1, h); }
-  for (i = 0; i < 6; i++) {
-    x = 52 + i * 19; h = 24 + Math.round(noise(i + 9) * 22);
-    v(mix(i % 2 ? '#c98d6b' : '#7f9fa8', '#27485a', night), x, h, 16, h);
-    for (var a = 0; a < h - 8; a += 7) for (var b = 0; b < 2; b++) v(p > 0.55 && noise(i * 9 + a + b) > 0.4 ? '#ffd95a' : mix('#b5c6ca', '#46606c', night), x + 3 + b * 6, h - 4 - a, 3, 3);
+function outlined(kind, x, y, s, letter, color) {
+  ink = color;
+  [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) { carrier(kind, x + d[0], y + d[1], s, letter); });
+  ink = null;
+  carrier(kind, x, y, s, letter);
+}
+function disc(c, x, y, n) {
+  for (var i = -n; i <= n; i++) {
+    var half = Math.min(n, Math.floor(Math.sqrt(Math.max(0, n * n + n * 0.6 - i * i))));
+    r(c, x - half, y + i, half * 2 + 1);
   }
-  var tree = function (tx) {
-    v('#5a3a24', tx + 4, 10, 3, 10);
-    v(mix('#3f7d58', '#1d4a40', night * 0.8), tx, 22, 11, 13); v(mix('#5c9c6c', '#286050', night * 0.7), tx + 2, 25, 7, 8);
+}
+
+// ---- The road to the house. Same picture as HillRoadPainter in the app.
+var MORNING = ['#7fc4d6', '#97d0dc', '#b1dce0', '#cce7df', '#e6f0da', '#fff3d6', '#8fb3b0'];
+var NOON = ['#f6d3a4', '#f9dbb0', '#fbe3bd', '#fdeacb', '#fef0d8', '#fff5e4', '#cda58c'];
+var SUNSET = ['#f0936e', '#f5a67c', '#f9b88c', '#fcc99c', '#ffd9ae', '#ffe5c0', '#c98c80'];
+var LATE = ['#e88a68', '#ee9a72', '#f3a97e', '#f7b88c', '#fbc79b', '#ffd5aa', '#b8746c'];
+var DUSK = ['#17505f', '#23606c', '#3f7377', '#6f877f', '#a89a86', '#ddae8c', '#7c6a70'];
+var MIDNIGHT = ['#0c2a3c', '#0f3247', '#133b52', '#17455d', '#1d5068', '#23606c', '#123a44'];
+var FIELDS = [['#8fa878', '#a5bb86'], ['#6f9c6a', '#86b07a'], ['#4f8a60', '#66a071'], ['#3b7755', '#50906a'], ['#2c6349', '#3b7755']];
+var TREES = [['#8dbb78', '#6f9c62', '#6b4a35'], ['#6fb077', '#4a8a5c', '#5b3d2c'], ['#57a06e', '#2f7350', '#4a3023']];
+var SPOTS = [[58, 112, 0], [112, 116, 0], [12, 120, 0], [100, 123, 0], [20, 138, 1], [64, 146, 0], [116, 146, 1], [104, 150, 1], [8, 152, 1], [10, 190, 2], [105, 200, 2], [24, 206, 2], [118, 206, 2]];
+var road = { top: 0 };
+function skyAt(p) {
+  var evening = p >= 0.5;
+  var way = p < 0.2 ? [MORNING, NOON, p / 0.2] : p < 0.4 ? [NOON, SUNSET, (p - 0.2) / 0.2] : p < 0.5 ? [SUNSET, LATE, (p - 0.4) / 0.1] : [DUSK, MIDNIGHT, Math.min((p - 0.5) / 0.4, 1)];
+  return { colors: way[0].map(function (c, i) { return mix(c, way[1][i], way[2]); }), night: evening ? 0.4 + 0.6 * way[2] : 0 };
+}
+function resizeRoad(ratio) {
+  var wide = page.clientWidth, body = $('body');
+  // The road ends a little above the button, on the ground.
+  var room = window.innerHeight - (body.offsetTop + body.offsetHeight + $('reply').offsetHeight + $('report').offsetHeight + 60);
+  var unit = Math.max(2, Math.min(wide / 130, room / 130, 4.5));
+  U = Math.max(1, Math.floor(unit * ratio));
+  unit = U / ratio;
+  $('gap').style.minHeight = Math.ceil(100 * unit + 40) + 'px';
+  road.top = Math.round((body.offsetTop + body.offsetHeight) * ratio);
+  W = Math.ceil(wide * ratio / U);
+  H = Math.round((($('reply').offsetTop - 34) * ratio - road.top) / U);
+  resizeCanvas(ratio);
+}
+function drawRoad() {
+  var p = scene.shown, i, x, y, w, h;
+  var above = Math.ceil(road.top / U) + 1, below = Math.ceil((canvas.height - road.top) / U) - H + 1;
+  g.setTransform(rtl ? -1 : 1, 0, 0, 1, rtl ? canvas.width : 0, road.top);
+  var sky = skyAt(p), night = sky.night;
+  var tint = function (c, most) { return mix(c, '#0c2a3c', night * most); };
+  var dim = function (c) { return tint(c, 0.55); };
+  var base = Math.max(30, Math.round(H * 0.25));
+  var ay = function (d) { return base + (d - 97) * (H - 1 - base) / 131; };
+  var ax = function (d) { return d * W / 130; };
+  var at = function (t) { var far = 1 - t * 0.62; return [ax(65 + 44 * far * Math.sin(t * 9.2 + 0.7)), ay(228 - t * 132), 6.2 * far]; };
+  var roadAt = function (v) { return v <= 0.6 ? v : 0.6 + (v - 0.6) * 0.65; };
+  for (i = 0; i < 6; i++) {
+    y = i === 0 ? -above : Math.trunc((base + 3) * (i - 3) / 3);
+    r(sky.colors[i], 0, y, W, (i === 5 ? H : Math.trunc((base + 3) * (i - 2) / 3)) - y);
+  }
+  if (!night) disc('#fff1c4', Math.round(ax(28)), Math.round(9 + (base - 22) * p / 0.4), 9);
+  else {
+    var moon = W - 24;
+    for (i = 0; i < 18; i++) { x = noise(i) * W; if (Math.abs(x - moon) > 10) r(i % 3 ? '#ffffff' : '#9fd3de', x, noise(i + 60) * (base - 10)); }
+    disc('#f6ebc2', moon, 10, 6); r('#ddcf9e', moon - 3, 7, 2, 2); r('#ddcf9e', moon + 2, 12);
+  }
+  var hill = function (c, edge, d, wave, f, phase) {
+    for (var x = 0; x < W; x++) { var y = Math.round(ay(d) + wave * Math.sin(x * f + phase)); r(c, x, y, 1, H - y); if (edge) r(edge, x, y, 1, 2); }
   };
-  for (i = 0; i < 9; i++) tree(182 + i * 19 + noise(i) * 7);
-  v('#e9eff0', 505, 46, 10, 46); v('#d63a22', 505, 38, 10, 7); v('#d63a22', 505, 20, 10, 7); v('#ffd95a', 506, 52, 8, 6); v('#22303a', 504, 55, 12, 3);
-  for (i = 0; i < 3; i++) tree(545 + i * 22);
-  var house = function (hx, wall, roof, lit) {
-    v(wall, hx, 26, 30, 26); v(mix(wall, '#000000', 0.14), hx + 24, 26, 6, 26);
-    for (var n = 0; n < 8; n++) v(roof, hx - 4 + n * 2, 28 + n * 2, 38 - n * 4, 2);
-    v('#7a3b26', hx + 22, 44, 4, 9); v('#ffffff', hx + 3, 21, 9, 9); v(lit ? '#ffd95a' : '#5f8f99', hx + 4, 20, 7, 7);
-    v('#ffffff', hx + 7, 20, 1, 7); v('#ffffff', hx + 4, 17, 7, 1); v('#5a3423', hx + 16, 17, 9, 17);
-    v('#ffd95a', hx + 22, 9);
+  var field = function (n, d, wave, f, phase) { hill(dim(FIELDS[n][0]), dim(FIELDS[n][1]), d, wave, f, phase); };
+  hill(sky.colors[6], null, 90, 5, 0.09, 1);
+  field(0, 99, 4, 0.05, 2.2); field(1, 122, 5, 0.045, 0.4); field(2, 156, 5, 0.05, 2.6);
+  for (x = 0; x < W; x++) {
+    y = Math.round(ay(166) + 4 * Math.sin(x * 0.05 + 0.8));
+    r(dim('#3e9dbe'), x, y, 1, 10); r(dim('#7cc3d8'), x, y); r(dim('#2f7f9f'), x, y + 9);
+    if (x % 13 >= 3 && x % 13 <= 5) r(dim('#a9dce8'), x, y + 4);
+  }
+  field(3, 186, 4, 0.05, 0.3); field(4, 216, 4, 0.05, 2);
+  var stripe = function (c, to, more) {
+    for (var i = 0; i <= to * 600; i++) {
+      var q = at(i / 600), half = q[2] + more, flat = Math.max(1, half * 0.42), top = Math.round(q[1] - flat);
+      r(c, q[0] - half, top, Math.round(2 * half), Math.min(Math.max(1, Math.round(2 * flat)), H - top));
+    }
   };
-  house(4, '#e6c79c', '#2f6f7d', false);
-  house(LENGTH, '#f3e6d8', '#d63a22', p >= 1);
-  r(mix('#4c8f63', '#24483f', night * 0.8), 0, ground, W, 3); r(mix('#d8c3a2', '#51636b', night), 0, ground + 3, W, H);
-  for (i = -(Math.round(cam) % 14); i < W; i += 14) r(mix('#f3e6cf', '#6d8089', night), i, ground + 9, 7, 2);
-  v(mix('#3f9fc0', '#164a66', night), 366, 0, 90, H);
-  h = Math.max(8, H - ground - 8);
-  for (i = 0; i < 9; i++) v(mix('#a0d0e0', '#4a7288', night), 370 + i * 9, -(8 + (i * 5 + scene.frame) % h), 5, 1);
-  v('#8a4a2e', 360, 0, 102, 5); v('#8a4a2e', 360, 10, 102, 2);
-  for (i = 0; i < 10; i++) v('#8a4a2e', 362 + i * 11, 9, 2, 9);
-  if (scene.empty) return;
-  carrier(scene.carrier, walker - cam - 6, ground - 13, scene.shown < scene.target ? Math.floor(scene.frame / 2) % 2 : 0, true);
+  var walked = roadAt(p), q;
+  stripe(tint('#8a6a4b', 0.35), 1, 1.4); stripe(tint('#efd3a4', 0.35), 1, 0);
+  if (walked > 0) stripe(tint('#ffb48a', 0.35), walked, 0);
+  for (i = 1; i * 17 + 1 < walked * 900 - 14; i++) { q = at((i * 17 + 1) / 900); r(tint('#b5532f', 0.35), q[0] + (i % 2 ? 1 : -1) * q[2] * 0.35, q[1] - i % 2, 2); }
+  var line = [];
+  for (i = 0; i <= 150; i++) line.push(at(i / 150));
+  var gap = function (x, y) { return line.reduce(function (least, q) { return Math.min(least, Math.abs(x - q[0]) + Math.abs(y - q[1]) * 0.8); }, 999); };
+  for (i = 0; i < 46; i++) {
+    x = noise(i + 200) * W; h = 128 + noise(i + 300) * 98; y = ay(h);
+    if ((h < 160 || h > 182) && gap(x, y) > 9) r(dim(['#ffd95a', '#ffffff', '#ffb48a'][i % 3]), x, y);
+  }
+  SPOTS.forEach(function (d) {
+    var x = Math.round(ax(d[0])), y = Math.round(ay(d[1])), s = d[2], c = TREES[s], w = 4 + 2 * s, h = 5 + 2 * s, left = x - (w >> 1);
+    if (gap(x, y) < 9 + s) return;
+    r(dim(c[2]), x - (s >> 1), y - 3 - s, Math.max(1, s), 3 + s); r(dim(c[1]), left, y - 3 - s - h, w, h);
+    r(dim(c[0]), left, y - 3 - s - h, w - 2, h - 3); r(dim(c[0]), left + 1, y - 4 - s - h, w - 2);
+  });
+  x = Math.round(at(1)[0]) - 4;
+  r('#f6e7d8', x, base - 10, 17, 10); r('#d9c2ae', x + 15, base - 10, 2, 10); r('#7a3a24', x + 12, base - 16, 2, 5);
+  for (i = 0; i < 5; i++) { w = Math.floor((4 - i) * 5.44 / 5); r(i < 3 ? '#d63a22' : '#a82a17', x - 2 + w, base - 15 + i, 21 - 2 * w); }
+  r('#ffd95a', x + 3, base - 7, 4, 4); r('#c98a2b', x + 5, base - 7, 1, 4); r('#5b2e1c', x + 10, base - 7, 4, 7);
+  q = at(walked);
+  outlined(scene.carrier, Math.round(q[0]) - 4, Math.round(q[1]) - 14, scene.shown < scene.target ? Math.floor(scene.frame / 2) % 2 : 0, true, night ? '#0c2a3c' : '#10323d');
+  r('#173f49', 0, H, W, below);
+  for (x = 0; x < W; x++) { y = H - 3 + Math.round(1.5 * Math.sin(x * 0.07 + 1)); r('#173f49', x, y, 1, H - y + 1); r(dim('#3b7755'), x, y); }
+}
+function draw() {
+  if (link && link.stage !== 'door') drawRoad();
+  else drawDoor();
 }
 function tick() {
-  if (document.hidden || still.matches || (link && link.stage === 'door')) return;
+  if (document.hidden || still.matches || !link || link.stage === 'door' || scene.shown === scene.target) return;
   scene.frame++;
   var left = scene.target - scene.shown;
   scene.shown = left < 0.002 ? scene.target : scene.shown + Math.min(Math.max(left * 0.08, 0.004), 0.03);
+  colors();
   draw();
+}
+// Text on the sky is dark by day and light by night.
+function colors() {
+  var sky = link && link.stage !== 'door' ? skyAt(scene.shown) : null;
+  page.style.setProperty('--far', sky ? sky.colors[0] : '#1c5a69');
+  page.style.setProperty('--text', sky && !sky.night ? '#10323d' : '#ffffff');
 }
 
 // ---- The door, seen from inside. One art pixel is a 65th of the page.
-var KNOCKS = 900, TURN = 1300, LIGHT = 1650, LAID = 2150;
-var door = { time: -1, left: 0, floor: 0 };
+var KNOCKS = 900, TURN = 1320, LIGHT = 1650, HANDED = 2200;
+var door = { time: -1, left: 0, floor: 0, wide: 0, pan: 0, empty: false };
 function resizeDoor(ratio) {
-  var page = document.body, wide = page.clientWidth;
-  var open = page.classList.contains('opened');
-  // The door shrinks before the text and the button leave a low screen.
-  var room = window.innerHeight - (open ? 0 : $('body').offsetTop + $('body').offsetHeight + $('open').offsetHeight + 44);
-  var unit = Math.min(wide / 65, 480 / 65);
-  if (!open) unit = Math.max(3, Math.min(unit, room / 85));
-  else unit = Math.max(3, Math.min(unit, window.innerHeight * 0.45 / 61));
-  U = Math.max(1, Math.floor(unit * ratio));
+  var wide = page.clientWidth, body = $('body'), open = has('opened'), kept = door.wide === wide && (open || has('mail'));
+  // While the letter is out the door keeps its size, so nothing jumps.
+  if (!kept) {
+    var foot = has('nobody') ? $('report').offsetHeight + 40 : $('open').offsetHeight + 44;
+    var unit = Math.min(wide / 65, 480 / 65, (window.innerHeight - (open || has('mail') ? 180 : body.offsetTop + body.offsetHeight) - foot) / 85);
+    U = Math.max(1, Math.floor(Math.max(3, unit) * ratio));
+    door.wide = wide;
+  }
   unit = U / ratio;
   if (open) {
-    $('letter').style.marginTop = Math.round(61 * unit) + 'px';
+    $('letter').style.marginTop = Math.round(64 * unit) + 'px';
     door.floor = Math.round(57 * U);
-  } else {
+  } else if (!kept) {
     $('letter').style.marginTop = '';
-    $('gap').style.minHeight = Math.ceil(85 * unit) + 'px';
+    $('gap').style.minHeight = has('mail') ? '' : Math.ceil(85 * unit) + 'px';
     // The mat lies above the button.
-    door.floor = Math.round(($('open').offsetTop - 12 * unit) * ratio);
+    door.floor = Math.round(((has('mail') ? window.innerHeight - 100 : has('nobody') ? $('gap').offsetTop + $('gap').offsetHeight - 8 : $('open').offsetTop) - 12 * unit) * ratio);
   }
-  // Phone browsers show some more of the page behind their toolbar.
-  canvas.style.height = '100svh';
-  var tall = canvas.offsetHeight;
-  canvas.style.height = '100lvh';
-  tall = canvas.offsetHeight > tall ? canvas.offsetHeight + 60 : 0;
-  tall = Math.max(page.offsetHeight, window.innerHeight, tall);
-  canvas.style.height = tall + 'px';
-  canvas.width = Math.round(wide * ratio);
-  canvas.height = Math.round(tall * ratio);
+  resizeCanvas(ratio);
   door.left = Math.round((canvas.width - 65 * U) / 2);
-}
-function outlined(kind, x, y, s) {
-  ink = '#0c2a3c';
-  [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) { carrier(kind, x + d[0], y + d[1], s, true); });
-  ink = null;
-  carrier(kind, x, y, s, true);
 }
 function clip(x, y, w, h, paint) {
   g.save(); g.beginPath(); g.rect(x * U, y * U, w * U, h * U); g.clip(); paint(); g.restore();
@@ -363,9 +471,8 @@ function drawDoor() {
   var time = door.time, i, side = Math.ceil(door.left / U) + 1;
   var turn = Math.min(Math.max((time - KNOCKS) / (TURN - KNOCKS), 0), 1);
   var light = Math.min(Math.max((time - TURN) / (LIGHT - TURN), 0), 1);
-  var pan = Math.min(Math.max((time - LIGHT) / (LAID - LIGHT), 0), 1);
-  var floor = door.floor;
-  if (!document.body.classList.contains('opened')) floor -= Math.round((door.floor - 57 * U) * pan * (2 - pan) / U) * U;
+  var floor = door.floor + Math.round(door.pan / U) * U;
+  var home = !!link;
   // Row 0 is where the wall meets the floor, column 0 the left edge of the art.
   g.setTransform(rtl ? -1 : 1, 0, 0, 1, rtl ? canvas.width - door.left : door.left, floor);
   var up = Math.ceil(floor / U) + 1, down = Math.ceil((canvas.height - floor) / U) + 1, all = 65 + 2 * side;
@@ -382,7 +489,7 @@ function drawDoor() {
       for (i = -4; i <= 4; i++) { var n = Math.min(4, Math.floor(Math.sqrt(18.4 - i * i))); r('#f6ebc2', x + 28 - n, y + 9 + i, 2 * n + 1); }
       for (i = 0; i < w; i++) r('#123a44', x + i, y + Math.round(44 + 3 * Math.sin(i * 0.2 + 1)), 1, 12);
       r('#24594f', x, y + 51, w, 3); r('#d9c59c', x, y + 54, w, 12);
-      outlined(link.carrier, x + 9, y + 46, 0);
+      outlined(link.carrier, x + 9, y + 46, 0, !door.empty, '#0c2a3c');
     });
   }
   if (turn < 1) {
@@ -398,13 +505,13 @@ function drawDoor() {
       r('#f1e2d4', x + 8, y + 4, 21, 16); r('#0f3247', x + 9, y + 5, 19, 14);
       [[11, 7], [25, 6], [24, 13], [12, 14]].forEach(function (s) { r('#ffffff', x + s[0], y + s[1]); });
       // Animals are lower than people, so their faces are lifted into the window.
-      clip(x + 9, y + 5, 19, 14, function () { carrier(link.carrier, x + (link.carrier > 1 && link.carrier < 5 ? 12 : 15), y + (link.carrier > 1 && link.carrier < 5 ? 7 : 9), 0, false); });
+      if (home) clip(x + 9, y + 5, 19, 14, function () { carrier(link.carrier, x + (link.carrier > 1 && link.carrier < 5 ? 12 : 15), y + (link.carrier > 1 && link.carrier < 5 ? 7 : 9), 0, false); });
       r('#f1e2d4', x + 18, y + 5, 1, 3);
       r('#ffd95a', x + 31, y + 42, 3, 3); r('#c98a2b', x + 31, y + 44, 3, 1);
-      r('#ffd95a', x, y + h - 1, w, 1);
+      r(home ? '#ffd95a' : '#a82a17', x, y + h - 1, w, 1);
     });
     x = 14;
-    r('#e0a95a', x - 1, 1, w + 2, 1);
+    if (home) r('#e0a95a', x - 1, 1, w + 2, 1);
   }
   if (turn > 0) {
     var swung = Math.max(1, Math.round(8 * turn));
@@ -414,83 +521,332 @@ function drawDoor() {
   }
   if (light < 1) { r('#e8b43a', 18, 5, 29, 5); r('#c98a2b', 18, 9, 29, 1); }
 }
+
+// ---- The envelope. It comes out of the hands, turns, and is opened by touch.
+var K = 0, turnId = 0, stage = 'closed', drag = { from: null, up: 0 }, fold = null, spot = null;
+var BUTTON = { closed: 'openDoor', back: 'openEnvelope', flap: 'takeOutLetter' };
+function later(ms, run) {
+  var id = turnId;
+  // Another link may come in while something moves.
+  setTimeout(function () { if (id === turnId) run(); }, still.matches ? 0 : ms);
+}
+function set(id, style, move) {
+  var e = typeof id === 'string' ? $(id) : id;
+  e.style.transition = move && !still.matches ? move : 'none';
+  Object.keys(style).forEach(function (key) { e.style[key] = style[key]; });
+}
+function fit(id, size, least) {
+  var e = $(id);
+  for (var s = size; s >= least; s--) { e.style.fontSize = s + 'px'; if (e.scrollWidth <= e.clientWidth) return true; }
+  return false;
+}
+function first(text) {
+  if (window.Intl && Intl.Segmenter) return new Intl.Segmenter().segment(text.trim())[Symbol.iterator]().next().value.segment;
+  return Array.from(text.trim())[0];
+}
+function address() {
+  $('sender').textContent = link.from;
+  $('address').textContent = toName(link.to);
+  $('initial').textContent = first(link.from).toLocaleUpperCase(bcp);
+  $('count').textContent = new Intl.NumberFormat(bcp).format(link.distance);
+  $('unit').textContent = plural(t.stepsCount, link.distance).replace($('count').textContent, '').trim();
+  $('stamp').className = 'stamp-' + link.carrier;
+  $('face').className = 'env' + (handwritten(link.from + link.to) ? '' : ' plain');
+  fit('sender', 24, 10);
+  fit('address', 50, 9);
+  fit('count', 15, 9);
+  $('unit').hidden = !fit('unit', 12, 8);
+}
+// Where the envelope lies: under the title, with room for the open flap.
+function place() {
+  var ratio = window.devicePixelRatio || 1, wide = page.clientWidth;
+  var top = $('title').offsetTop + $('title').offsetHeight + 4, bottom = $('open').getBoundingClientRect().top - 14;
+  var k = Math.min(1.34, (wide - 60) / 330, (bottom - top) / 342);
+  K = Math.max(1, Math.floor(3 * k * ratio + 0.01)) / 3 / ratio;
+  spot = { x: Math.round((wide - 330 * K) / 2), y: Math.round(top + 126 * K + Math.max(0, bottom - top - 342 * K) * 0.22) };
+}
+function env(id, dx, dy, turn, sx, sy, move) {
+  set(id, { transformOrigin: '165px 108px', transform: 'translate(' + (spot.x + dx * K - 165 * (1 - K)) + 'px,' + (spot.y + dy * K - 108 * (1 - K)) + 'px) rotate(' + turn + 'deg) scale(' + sx * K + ',' + sy * K + ')' }, move);
+}
+// The folded letter, given by the lower edge it has in the drawing.
+function packet(low, move) {
+  if (!fold) return;
+  var s = 306 * K / fold.wide;
+  set('packet', { transform: 'translate(' + (spot.x + 12 * K) + 'px,' + (spot.y + low * K - fold.high * s) + 'px) scale(' + s + ')' }, move);
+}
+function makePacket() {
+  var letter = $('letter');
+  $('dear').textContent = fill(t.dearName, { name: link.to });
+  $('text').textContent = link.text;
+  $('from').textContent = link.from;
+  letter.className = handwritten(letter.textContent) ? '' : 'plain';
+  // Measured at the width it will have on the page.
+  letter.hidden = false;
+  set(letter, { position: 'absolute', visibility: 'hidden', width: Math.min(page.clientWidth, 480) - 40 + 'px' });
+  var wide = letter.offsetWidth, tall = letter.offsetHeight;
+  letter.hidden = true;
+  set(letter, { position: '', visibility: '', width: '' });
+  var most = 186 * wide / 306, parts = tall / 2 <= most ? 2 : 3;
+  // A very long letter shows its end only when it lies on the table.
+  fold = { wide: wide, tall: tall, parts: parts, high: Math.min(tall / parts, most) };
+  var box = $('packet');
+  set(box, { width: wide + 'px', height: fold.high + 'px' });
+  (parts === 3 ? [1, 2, 0] : [1, 0]).forEach(function (n) {
+    var part = document.createElement('div'), inner = document.createElement('div'), paper = document.createElement('div');
+    part.className = 'fold'; part.dataset.n = n;
+    paper.className = 'paper' + (letter.className ? ' plain' : '');
+    paper.style.top = -n * fold.high + 'px';
+    paper.style.height = tall + 'px';
+    ['h2', 'p', 'p'].forEach(function (name, i) {
+      var line = document.createElement(name);
+      line.textContent = $(['dear', 'text', 'from'][i]).textContent;
+      paper.appendChild(line);
+    });
+    inner.appendChild(paper);
+    part.appendChild(inner);
+    part.style.top = (n - 1) * fold.high + 'px';
+    if (n !== 1) {
+      var back = document.createElement('div');
+      back.className = 'outer';
+      part.appendChild(back);
+      set(part, { transformOrigin: n ? '50% 0' : '50% 100%', transform: 'perspective(1100px) rotateX(' + (n ? 180 : -180) + 'deg)' });
+    }
+    box.appendChild(part);
+  });
+}
+function dropPacket() {
+  $('packet').textContent = '';
+  fold = null;
+  ['dear', 'text', 'from'].forEach(function (id) { $(id).textContent = ''; });
+}
+function ready(next) {
+  stage = next;
+  page.classList.toggle('flap', next === 'flap');
+  $('open').textContent = t[BUTTON[next]];
+  show('open', true);
+  if (next !== 'closed') $('open').focus({ preventScroll: true });
+}
 function openDoor() {
-  var id = link.data, begun = performance.now();
+  var id = turnId, begun = performance.now();
+  stage = 'moving';
+  if (still.matches) { door.time = HANDED; door.empty = true; showBack(false); return; }
+  page.classList.add('opening');
   show('open', false);
-  if (still.matches) { layLetter(); return; }
-  document.body.classList.add('opening');
   requestAnimationFrame(function step(now) {
-    // Another link came in while the door was turning.
-    if (!link || link.data !== id || !document.body.classList.contains('opening')) return;
+    if (id !== turnId) return;
     door.time = Math.max(0, now - begun);
-    if (door.time >= LAID) { layLetter(); return; }
+    if (door.time >= HANDED) { door.empty = true; drawDoor(); showFace(); return; }
     drawDoor();
     requestAnimationFrame(step);
   });
 }
+function mailState() {
+  page.classList.remove('opening');
+  page.classList.add('mail');
+  window.scrollTo(0, 0);
+  $('title').className = '';
+  $('title').textContent = fill(t.letterFrom, { name: fromName(link.from) });
+  document.title = $('title').textContent;
+  canvas.setAttribute('aria-label', '');
+  $('open').textContent = t.openEnvelope;
+  show('open', true);
+  show('mail', true);
+  place();
+  address();
+}
+function closedEnvelope() {
+  set('lid', { transform: 'none' });
+  set('flap', { transform: 'scaleY(0)' });
+  set('seal', { opacity: 1 });
+  set('initial', { opacity: 1 });
+  [].forEach.call($('seal').querySelectorAll('i'), function (half) { set(half, { transform: 'none' }); });
+}
+// It flies from the hands of the carrier to the front.
+function showFace() {
+  mailState();
+  show('open', false);
+  closedEnvelope();
+  env('inside', 0, 0, 0, 0, 1);
+  env('pocket', 0, 0, 0, 0, 1);
+  var ratio = window.devicePixelRatio || 1, handX = door.left / ratio + (rtl ? 65 - 35.5 : 35.5) * U / ratio, handY = door.floor / ratio - 12 * U / ratio;
+  var small = 8 * U / ratio / (330 * K);
+  env('face', (handX - spot.x) / K - 165, (handY - spot.y) / K - 108, 0, small, small);
+  set('dim', { opacity: 0 });
+  $('face').offsetWidth;
+  set('dim', { opacity: 0.66 }, 'opacity .6s');
+  env('face', 0, 0, 0, 1, 1, 'transform .7s cubic-bezier(.2,.9,.3,1.05)');
+  later(1900, function () { showBack(true); });
+}
+function showBack(moving) {
+  if (!has('mail')) mailState();
+  dropPacket();
+  closedEnvelope();
+  set('dim', { opacity: 0.66 });
+  if (moving) env('face', 0, 0, 0, 0, 1, 'transform .22s ease-in'); else env('face', 0, 0, 0, 0, 1);
+  ['inside', 'pocket'].forEach(function (id) {
+    if (moving) { env(id, 0, 0, 0, 0, 1); $(id).offsetWidth; }
+    env(id, 0, 0, 0, 1, 1, moving && 'transform .24s .22s ease-out');
+  });
+  ready('back');
+}
+function openEnvelope() {
+  stage = 'moving';
+  makePacket();
+  packet(207);
+  $('packet').offsetWidth;
+  var halves = $('seal').querySelectorAll('i');
+  set(halves[0], { transform: 'translate(-15px,46px) rotate(-24deg)' }, 'transform .5s cubic-bezier(.5,-.3,.9,.6)');
+  set(halves[1], { transform: 'translate(16px,52px) rotate(20deg)' }, 'transform .5s cubic-bezier(.5,-.3,.9,.6)');
+  set('initial', { opacity: 0 });
+  set('seal', { opacity: 0 }, 'opacity .18s .34s');
+  set('lid', { transform: 'scaleY(0)' }, 'transform .22s .4s ease-in');
+  set('flap', { transform: 'scaleY(1)' }, 'transform .26s .62s ease-out');
+  packet(141, 'transform .5s .85s cubic-bezier(.2,.8,.3,1)');
+  ready('flap');
+}
+function pullOut() {
+  stage = 'moving';
+  drag.from = null;
+  $('open').textContent = '';
+  show('open', false);
+  if (still.matches) { layLetter(); return; }
+  page.classList.add('pulled');
+  packet(-10, 'transform .56s cubic-bezier(.4,0,.2,1)');
+  later(620, layLetter);
+}
 function layLetter() {
-  // The letter is only put on the page now.
-  $('dear').textContent = fill(t.dearName, { name: link.to });
-  $('text').textContent = link.text;
-  $('from').textContent = link.from;
-  $('letter').className = handwritten($('letter').textContent) ? '' : 'plain';
+  var letter = $('letter'), from = door.floor, id = turnId, begun = performance.now(), ratio = window.devicePixelRatio || 1;
+  page.classList.remove('mail', 'pulled');
+  page.classList.add('opened', 'laying');
   $('reply').textContent = fill(t.walkBack, { name: toName(link.from) });
-  document.body.classList.remove('opening');
-  document.body.classList.add('opened');
-  show('letter', true);
-  show('reply', true);
-  show('report', true);
-  door.time = LAID;
+  ['letter', 'reply', 'report', 'back'].forEach(function (e) { show(e, true); });
+  [].forEach.call(letter.querySelectorAll('.crease'), function (line, n) {
+    line.hidden = n + 1 >= fold.parts;
+    line.style.top = (n + 1) * fold.high - 5 + 'px';
+  });
+  resize();
+  window.scrollTo(0, 0);
+  lieBehind(true);
+  set('dim', { opacity: 0 }, 'opacity .6s');
+  env('inside', 0, 0, 0, 0, 1, 'transform .26s ease-in');
+  env('pocket', 0, 0, 0, 0, 1, 'transform .26s ease-in');
+  if (still.matches) { unfolded(); return; }
+  door.pan = from - door.floor;
+  drawDoor();
+  requestAnimationFrame(function step(now) {
+    if (id !== turnId || !has('laying')) return;
+    var v = Math.min((now - begun) / 800, 1), e = v < 0.5 ? 4 * v * v * v : 1 - Math.pow(2 - 2 * v, 3) / 2;
+    door.pan = (from - door.floor) * (1 - Math.max(0, e));
+    drawDoor();
+    if (v < 1) requestAnimationFrame(step);
+  });
+  set('packet', { transform: 'translate(' + letter.getBoundingClientRect().left + 'px,' + (letter.offsetTop + fold.high) + 'px) scale(1)' }, 'transform .6s cubic-bezier(.4,0,.2,1)');
+  [].forEach.call($('packet').children, function (part) {
+    var n = Number(part.dataset.n);
+    if (n !== 1) set(part, { transform: 'perspective(1100px) rotateX(0deg)' }, 'transform .62s ' + (n ? '.5s' : '.34s') + ' cubic-bezier(.35,0,.25,1)');
+  });
+  later(fold.parts === 3 ? 1180 : 1020, unfolded);
+}
+// The empty envelope lies at the feet of the carrier, half under the letter.
+function lieBehind(moving) {
+  var letter = $('letter');
+  spot.y = letter.offsetTop - 84 * K;
+  if (moving) { env('face', 0, 0, -3, 0, 1); $('face').offsetWidth; }
+  env('face', 0, 0, -3, 1, 1, moving && 'transform .3s .3s ease-out');
+}
+function unfolded() {
+  var letter = $('letter'), shown = fold ? fold.parts * fold.high : 0;
+  if (letter.animate && !still.matches && fold && shown < fold.tall - 1) {
+    letter.animate([{ clipPath: 'inset(0 0 ' + (fold.tall - shown) + 'px 0)' }, { clipPath: 'inset(0 0 -6px 0)' }], { duration: 450, easing: 'ease-out' });
+  }
+  $('packet').textContent = '';
+  page.classList.remove('laying');
+  door.pan = 0;
+  stage = 'reading';
   resize();
   drawDoor();
-  canvas.setAttribute('aria-label', '');
-  $('letter').focus({ preventScroll: true });
+  letter.focus({ preventScroll: true });
 }
+function putBack() {
+  turnId++;
+  page.classList.remove('opened');
+  ['letter', 'reply', 'report', 'back'].forEach(function (e) { show(e, false); });
+  door.wide = 0;
+  showBack(false);
+  resize();
+  place();
+  showBack(false);
+  drawDoor();
+}
+function next() {
+  if (stage === 'closed') openDoor();
+  else if (stage === 'back') openEnvelope();
+  else if (stage === 'flap') pullOut();
+}
+$('open').addEventListener('click', next);
+$('back').addEventListener('click', putBack);
+$('mail').addEventListener('click', function () { if (stage === 'back') next(); });
+$('mail').addEventListener('pointerdown', function (e) {
+  if (stage !== 'flap') return;
+  drag = { from: e.clientY, up: 0 };
+  if (e.pointerType !== 'mouse' || e.button === 0) $('mail').setPointerCapture(e.pointerId);
+});
+$('mail').addEventListener('pointermove', function (e) {
+  if (drag.from === null || stage !== 'flap') return;
+  drag.up = Math.max(0, Math.min(150, (drag.from - e.clientY) / K));
+  packet(141 - drag.up);
+});
+['pointerup', 'pointercancel'].forEach(function (name) {
+  $('mail').addEventListener(name, function () {
+    if (drag.from === null || stage !== 'flap') return;
+    drag.from = null;
+    if (name === 'pointerup' && (drag.up > 70 || drag.up < 2)) pullOut();
+    else packet(141, 'transform .2s');
+  });
+});
 
 // ---- The page
 function show(id, on) { $(id).hidden = !on; }
 function render() {
   link = read(location.hash);
-  $('text').textContent = '';
-  $('from').textContent = '';
-  $('dear').textContent = '';
-  show('letter', false);
-  show('open', false);
-  show('reply', false);
+  turnId++;
+  drag.from = null;
+  dropPacket();
+  ['letter', 'open', 'reply', 'back', 'mail'].forEach(function (id) { show(id, false); });
   door.time = -1;
-  document.body.className = link && link.stage === 'door' ? 'door' : '';
+  door.wide = door.pan = 0;
+  door.empty = false;
+  var arrived = !!link && link.stage === 'door';
+  page.className = arrived ? 'door' : link ? 'road' : 'nobody';
   $('title').className = '';
+  $('gap').style.minHeight = '';
   $('reply').textContent = t.writeBack;
   scene.shown = 0;
   if (!link) {
-    scene.empty = true;
-    scene.target = 0;
     $('title').textContent = t.brokenTitle;
     $('body').textContent = t.brokenBody;
   } else {
-    var arrived = link.stage === 'door';
-    scene.empty = false;
     scene.carrier = link.carrier;
     scene.target = arrived ? 1 : link.walked / link.distance;
     $('title').textContent = fill(arrived ? t.incomingDoor : t.incomingWalking, { name: link.from });
     $('body').textContent = arrived ? plural(t.doorWalked, link.distance) : plural(t.incomingLeft, link.distance - link.walked);
-    show('open', arrived);
     show('reply', !arrived);
   }
-  show('report', !link || link.stage !== 'door');
-  // Ready before the door opens, so the letter does not change its font.
-  if (link && link.stage === 'door' && document.fonts) document.fonts.load('500 29px Caveat', link.text).catch(function () {});
-  if (link && link.stage === 'door' && $('title').offsetHeight > 120) $('title').className = 'long';
+  if (arrived) ready('closed');
+  show('report', !arrived);
+  // Ready before the envelope comes, so the letter does not change its font.
+  if (arrived && document.fonts) ['500 29px Caveat', '600 29px Caveat'].forEach(function (f) { document.fonts.load(f, link.text + link.from + link.to).catch(function () {}); });
+  if ($('title').offsetHeight > 120) $('title').className = 'long';
   window.scrollTo(0, 0);
+  if (still.matches) scene.shown = scene.target;
+  colors();
   resize();
   document.title = $('title').textContent;
   canvas.setAttribute('aria-label', $('title').textContent);
-  if (still.matches) scene.shown = scene.target;
   draw();
 }
-$('open').textContent = t.openDoor;
+$('back').textContent = t.putBack;
 $('report').textContent = t.reportAbuse;
-$('open').addEventListener('click', openDoor);
 $('reply').addEventListener('click', function () {
   var data = 'cevap?d=1.' + link.data;
   var agent = navigator.userAgent;
@@ -504,14 +860,34 @@ $('reply').addEventListener('click', function () {
   }
 });
 window.addEventListener('hashchange', render);
-window.addEventListener('resize', function () { resize(); draw(); });
+window.addEventListener('resize', function () {
+  resize();
+  if (stage === 'back' || stage === 'flap') {
+    place();
+    env('face', 0, 0, 0, 0, 1);
+    env('inside', 0, 0, 0, 1, 1);
+    env('pocket', 0, 0, 0, 1, 1);
+    if (stage === 'flap') { $('packet').textContent = ''; makePacket(); packet(141); }
+  } else if (stage === 'reading' && spot) {
+    var y = window.scrollY;
+    spot.x = Math.round((page.clientWidth - 330 * K) / 2);
+    lieBehind(false);
+    window.scrollTo(0, y);
+  }
+  draw();
+});
 render();
 // The text may take other lines once the fonts are there.
 if (window.ResizeObserver) {
   var seen = '';
   var watch = new ResizeObserver(function () {
-    var now = document.body.className + $('body').offsetTop + '/' + $('body').offsetHeight + '/' + $('letter').offsetHeight + '/' + $('reply').offsetHeight;
-    if (now !== seen) { seen = now; resize(); draw(); }
+    if (stage === 'moving') return;
+    var now = page.className + $('body').offsetTop + '/' + $('body').offsetHeight + '/' + $('letter').offsetHeight + '/' + $('reply').offsetHeight;
+    if (now === seen) return;
+    seen = now;
+    resize();
+    if (stage === 'reading') lieBehind(false);
+    draw();
   });
   ['title', 'body', 'letter', 'reply'].forEach(function (id) { watch.observe($(id)); });
 }
