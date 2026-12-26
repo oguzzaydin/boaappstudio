@@ -2,6 +2,7 @@ import type { AppData } from "./apps";
 import type { LegalLocale } from "./rollbye-legal";
 import { FIC_APP_ID, fakeIncomingCallTr } from "./fakeincomingcall-legal";
 import { CENGEL_APP_ID, cengelTr } from "./cengel-bulmaca-legal";
+import { OUTDEX_APP_ID, outdexTr } from "./outdex-legal";
 import { SY_APP_ID, syTr } from "./sanayuruyorum-legal";
 
 export const rollbyeTr: Partial<AppData> = {
@@ -161,6 +162,9 @@ export function applyAppLocale(app: AppData, locale: LegalLocale): AppData {
   }
   if (locale === "tr" && app.id === CENGEL_APP_ID) {
     return { ...app, ...cengelTr };
+  }
+  if (locale === "tr" && app.id === OUTDEX_APP_ID) {
+    return { ...app, ...outdexTr };
   }
   if (locale === "tr" && app.id === SY_APP_ID) {
     return { ...app, ...syTr };
