@@ -22,6 +22,10 @@ Apps are free and ad-supported. They do not require an account. Prank apps simul
 - [Walking to You terms of use](https://boaappstudio.com/apps/sanayuruyorum/terms)
 - [Walking to You delete data](https://boaappstudio.com/apps/sanayuruyorum/delete-data)
 - [Walking to You support](https://boaappstudio.com/apps/sanayuruyorum/support)
+- [Outdex: App Blocker Quests](https://boaappstudio.com/apps/outdex): Locks a chosen app until you find a small real thing and take a photo of it. The find becomes a sticker in an album. Photos and app names stay on the phone, and there is no account and no ads. It is free, with an optional Plus. It is not yet available in the stores.
+- [Outdex privacy policy](https://boaappstudio.com/apps/outdex/privacy)
+- [Outdex terms of use](https://boaappstudio.com/apps/outdex/terms)
+- [Outdex delete data](https://boaappstudio.com/apps/outdex/delete-data)
 
 ## Pages
 

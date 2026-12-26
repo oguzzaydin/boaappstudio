@@ -718,6 +718,139 @@ export const apps: AppData[] = [
     locales: ["en", "tr"]
   },
 
+  {
+    id: "outdex",
+    name: "Outdex: App Blocker Quests",
+    version: "1.0.0",
+    icon: "/icons/outdex.png",
+    screenshots: [
+      "/screenshots/outdex/en/1.webp",
+      "/screenshots/outdex/en/2.webp",
+      "/screenshots/outdex/en/3.webp",
+      "/screenshots/outdex/en/4.webp",
+      "/screenshots/outdex/en/5.webp"
+    ],
+    storeLinks: {
+      googlePlay: "#",
+      appStore: "#"
+    },
+    privacyPolicy: "/apps/outdex/privacy",
+    termsUrl: "/apps/outdex/terms",
+    deleteDataUrl: "/apps/outdex/delete-data",
+    packageName: "com.boaapps.outdex",
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "ANDROID, IOS",
+    ogImage: "/og/outdex.jpg",
+    ogImageWidth: 1024,
+    ogImageHeight: 500,
+    locales: [
+      "en",
+      "tr"
+    ],
+    tagline: "Stop scrolling. Go see what’s out there.",
+    description: "Outdex locks the app that swallows your time. To open it, find something small around you and snap it. What you find is cut out and becomes a sticker in your album.",
+    screenshotAlts: [
+      "Lock screen: the app is one sticker away.",
+      "Quest: find a flower.",
+      "A rare flower sticker was found.",
+      "Nature page of the sticker album.",
+      "Today screen with the stickers found today."
+    ],
+    monetization: "Free • optional Plus",
+    monetizationNote: "The app is free, locks one app, and has no ads. Optional Outdex Plus adds unlimited apps, special sets, album colors, and schedules.",
+    features: [
+      "Locks the app you choose until you finish a small quest",
+      "Every find is cut out and becomes a sticker",
+      "Sets for colors, nature, home, and street",
+      "Quests you can do at home or outside",
+      "A free emergency pass, always",
+      "A weekly look at how often you walked away",
+      "Works offline; photos never leave your phone",
+      "No account and no ads"
+    ],
+    lastUpdated: "December 27, 2026",
+    collectionLimits: "Photos, stickers, the names of your apps, and settings stay on your phone and are not sent to Boa Apps Studio. There is no account and no server. The app does not request access to your location, contacts, microphone, or photo library.",
+    dataUsageNote: "Your photos and stickers stay on your phone, and there is no account. Google Firebase is used for usage statistics and crash logs, Google ML Kit recognises things on the phone, and RevenueCat validates Plus.",
+    advertisingIntro: "Outdex has no ads. We use the Google services below to improve the app and to recognise things on your phone. Photos and the names of your apps are not sent to them.",
+    advertisingServices: [],
+    analyticsServices: [
+      {
+        name: "Google Firebase Analytics",
+        description: "Processes which screens and features are used, technical details such as device type and country, and a random installation ID. In the European Economic Area, the United Kingdom, and Switzerland it does not run before you agree."
+      },
+      {
+        name: "Google Firebase Crashlytics",
+        description: "If the app crashes, processes the crash log, device state, and an installation ID."
+      },
+      {
+        name: "Google ML Kit (Android)",
+        description: "Recognises things on the phone. Images are not sent to Google, but ML Kit may send technical data about its performance and use."
+      }
+    ],
+    childrenPrivacyNote: "Outdex is not directed at children under 13, and we do not knowingly collect personal data from them. If you believe a child has given us personal data, contact us and we will help delete it. We do not sell personal data.",
+    privacyHighlights: [
+      {
+        icon: "Smartphone",
+        title: "Photos Stay on Your Phone",
+        description: "Photos are checked and cut out on the phone. Only the sticker is kept.",
+        color: "emerald"
+      },
+      {
+        icon: "Shield",
+        title: "No Account Required",
+        description: "There is nothing to sign up for.",
+        color: "blue"
+      },
+      {
+        icon: "Lock",
+        title: "Your Apps Stay Private",
+        description: "Which apps you have and lock is never sent anywhere.",
+        color: "purple"
+      }
+    ],
+    dataCollection: [
+      {
+        icon: "Smartphone",
+        title: "Data on your phone",
+        description: "Stickers, chosen apps, lock hours, history, and settings are stored only on your phone."
+      },
+      {
+        icon: "BarChart",
+        title: "Usage statistics",
+        description: "Google Firebase Analytics processes screen and feature usage and an installation ID. You can turn it off in Settings."
+      },
+      {
+        icon: "Bug",
+        title: "Crash logs and diagnostics",
+        description: "Google Firebase Crashlytics processes crash logs. Google ML Kit may process technical performance data."
+      },
+      {
+        icon: "Database",
+        title: "Purchases",
+        description: "Plus is processed by Google Play or Apple and validated by RevenueCat with an anonymous ID. Your card details never reach us."
+      }
+    ],
+    ogImageAlt: "Colorful stickers and the words Find it. Snap it. Unlock it.",
+    faqs: [
+      {
+        question: "What if I need the app right now?",
+        answer: "Use the emergency pass. It opens the app for three minutes and is always free."
+      },
+      {
+        question: "Do I have to go outside?",
+        answer: "No. Many quests can be done at home, and you can swap a quest you don’t like."
+      },
+      {
+        question: "Where do my photos go?",
+        answer: "Nowhere. They are checked on your phone, and only the sticker is kept there."
+      },
+      {
+        question: "Is it free?",
+        answer: "Yes. One app can always be locked for free, without ads. Optional Plus unlocks more."
+      }
+    ]
+  },
+
   // {
   //   id: "fake-low-battery",
   //   name: "Fake Low Battery",
