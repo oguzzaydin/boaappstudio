@@ -16,14 +16,14 @@ type PageProps = {
 
 const meta = {
     en: {
-        title: "Privacy Policy — Fake Incoming Call - Prank",
+        title: "Privacy Policy — Fake Call: Prank & Escape",
         description:
-            "How Fake Incoming Call - Prank handles data: no account, on-device storage, Google AdMob ads with UMP consent, an optional Remove ads purchase via Google Play and RevenueCat, and Firebase Analytics and Crashlytics.",
+            "How Fake Call: Prank & Escape handles data: no account, on-device storage, Google AdMob ads with UMP consent, an optional Remove ads purchase via Google Play and RevenueCat, and Firebase Analytics and Crashlytics.",
     },
     tr: {
-        title: "Gizlilik Politikası — Fake Incoming Call - Prank",
+        title: "Gizlilik Politikası — Sahte Arama: Şaka ve Kaçış",
         description:
-            "Fake Incoming Call - Prank verileri nasıl işler: hesap yok, cihazda saklama, UMP onaylı Google AdMob reklamları, Google Play ve RevenueCat ile isteğe bağlı reklam kaldırma satın alımı, Firebase Analytics ve Crashlytics.",
+            "Sahte Arama: Şaka ve Kaçış verileri nasıl işler: hesap yok, cihazda saklama, UMP onaylı Google AdMob reklamları, Google Play ve RevenueCat ile isteğe bağlı reklam kaldırma satın alımı, Firebase Analytics ve Crashlytics.",
     },
 };
 

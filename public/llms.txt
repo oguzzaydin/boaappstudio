@@ -6,7 +6,7 @@ Apps are free and ad-supported. They do not require an account. Prank apps simul
 
 ## Apps
 
-- [Fake Incoming Call - Prank](https://boaappstudio.com/apps/fake-incoming-call-prank): Android entertainment app that simulates an incoming call. You can set a caller name and number, choose a ringtone, and schedule a call you can cancel before it rings. It works offline, does not make or receive real phone calls, and does not access contacts or precise location. It is free and may show ads. Ads are not shown during a call. Install: https://play.google.com/store/apps/details?id=com.boaapps.fakeincomingcall
+- [Fake Call: Prank & Escape](https://boaappstudio.com/apps/fakeincomingcall): Android entertainment app that shows a simulated incoming call screen. Pick a ready-made caller or type any name, and let it ring now, after a short countdown, or at a set time. It has 14 call screen styles, a voice that speaks when you answer, and an option to record your own voice, which stays on the device. The core features work offline. It does not make or receive real phone calls, is not an emergency service, and does not request contacts or location permissions. It is free and shows ads, but not during a call. An optional one-time purchase removes ads and unlocks extras. Install: https://play.google.com/store/apps/details?id=com.boaapps.fakeincomingcall
 
 - [Rollbye](https://boaappstudio.com/apps/rollbye): Photo and video cleaner. Media stays on the device. Optional Premium. Android free tier may show one ad. Firebase Analytics and Crashlytics start after UMP consent. Install: https://play.google.com/store/apps/details?id=com.boaapps.rollbye
 - [Rollbye privacy policy](https://boaappstudio.com/apps/rollbye/privacy)
@@ -24,9 +24,9 @@ Apps are free and ad-supported. They do not require an account. Prank apps simul
 - [Apps](https://boaappstudio.com/apps)
 - [Support](https://boaappstudio.com/support)
 - [Privacy Policy](https://boaappstudio.com/privacy-policy)
-- [Fake Incoming Call privacy policy](https://boaappstudio.com/privacy-policy/fake-incoming-call-prank)
+- [Fake Call privacy policy](https://boaappstudio.com/apps/fakeincomingcall/privacy)
 - [Terms of Service](https://boaappstudio.com/terms-of-service)
-- [Fake Incoming Call terms](https://boaappstudio.com/terms-of-service/fake-incoming-call-prank)
+- [Fake Call terms](https://boaappstudio.com/apps/fakeincomingcall/terms)
 - [Cookie Policy](https://boaappstudio.com/cookie-policy)
 - [Sitemap](https://boaappstudio.com/sitemap.xml)
 
