@@ -18,14 +18,14 @@ type PageProps = {
 
 const meta = {
     en: {
-        title: "Terms of Use — Fake Incoming Call - Prank",
+        title: "Terms of Use — Fake Call: Prank & Escape",
         description:
-            "Terms of use for Fake Incoming Call - Prank: entertainment and prank use only, not real telephony, acceptable use, and the optional one-time Remove ads purchase via Google Play.",
+            "Terms of use for Fake Call: Prank & Escape: entertainment and prank use only, not real telephony, acceptable use, and the optional one-time Remove ads purchase via Google Play.",
     },
     tr: {
-        title: "Kullanım Koşulları — Fake Incoming Call - Prank",
+        title: "Kullanım Koşulları — Sahte Arama: Şaka ve Kaçış",
         description:
-            "Fake Incoming Call - Prank kullanım koşulları: yalnızca eğlence ve şaka amaçlı kullanım, gerçek telefon hizmeti değildir, kabul edilebilir kullanım ve Google Play üzerinden isteğe bağlı tek seferlik reklam kaldırma satın alımı.",
+            "Sahte Arama: Şaka ve Kaçış kullanım koşulları: yalnızca eğlence ve şaka amaçlı kullanım, gerçek telefon hizmeti değildir, kabul edilebilir kullanım ve Google Play üzerinden isteğe bağlı tek seferlik reklam kaldırma satın alımı.",
     },
 };
 

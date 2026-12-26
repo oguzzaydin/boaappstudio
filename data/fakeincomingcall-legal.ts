@@ -18,13 +18,13 @@ export const ficLastUpdated: Record<LegalLocale, string> = {
 
 export const ficUi = {
   en: {
-    backToApp: "Back to Fake Incoming Call - Prank",
+    backToApp: "Back to Fake Call: Prank & Escape",
     privacy: "Privacy Policy",
     terms: "Terms of Use",
     deleteData: "Delete your data",
   },
   tr: {
-    backToApp: "Fake Incoming Call - Prank sayfasına dön",
+    backToApp: "Sahte Arama: Şaka ve Kaçış sayfasına dön",
     privacy: "Gizlilik Politikası",
     terms: "Kullanım Koşulları",
     deleteData: "Verilerinizi silin",
@@ -49,7 +49,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Who is responsible",
       paragraphs: [
-        "The data controller for Fake Incoming Call - Prank (package com.boaapps.fakeincomingcall) is Boa Apps Studio. This policy applies to the Android app and to these app pages. You can reach us at contact@boaappstudio.com for any privacy question or request.",
+        "The data controller for Fake Call: Prank & Escape (formerly listed as Fake Call: Prank & Escape; package com.boaapps.fakeincomingcall) is Boa Apps Studio. This policy applies to the Android app and to these app pages. You can reach us at contact@boaappstudio.com for any privacy question or request.",
       ],
     },
     {
@@ -150,7 +150,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Sorumlu kim",
       paragraphs: [
-        "Fake Incoming Call - Prank (paket com.boaapps.fakeincomingcall) için veri sorumlusu Boa Apps Studio'dur. Bu politika Android uygulamasını ve bu uygulama sayfalarını kapsar. Her türlü gizlilik sorusu veya talebi için contact@boaappstudio.com adresinden bize ulaşabilirsiniz.",
+        "Sahte Arama: Şaka ve Kaçış (eski adıyla Fake Incoming Call - Prank; paket com.boaapps.fakeincomingcall) için veri sorumlusu Boa Apps Studio'dur. Bu politika Android uygulamasını ve bu uygulama sayfalarını kapsar. Her türlü gizlilik sorusu veya talebi için contact@boaappstudio.com adresinden bize ulaşabilirsiniz.",
       ],
     },
     {
@@ -258,7 +258,7 @@ export const ficTermsSections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Entertainment and prank use only",
       paragraphs: [
-        "Fake Incoming Call - Prank simulates an incoming call screen for entertainment, for example to leave an awkward situation or to play a harmless prank. It is not a telephone service: it cannot make, receive, forward, or record real calls, and it must not be relied on for emergencies or any real communication.",
+        "Fake Call: Prank & Escape simulates an incoming call screen for entertainment, for example to leave an awkward situation or to play a harmless prank. It is not a telephone service: it cannot make, receive, forward, or record real calls, and it must not be relied on for emergencies or any real communication.",
         "Call screens, caller names, and voices in the app are simulations. Boa Apps Studio is not affiliated with Google, Samsung, Apple, or any phone or network brand whose style a call screen may resemble.",
       ],
     },
@@ -284,7 +284,7 @@ export const ficTermsSections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Yalnızca eğlence ve şaka amaçlı kullanım",
       paragraphs: [
-        "Fake Incoming Call - Prank, örneğin sıkıcı bir ortamdan çıkmak veya zararsız bir şaka yapmak için eğlence amacıyla sahte bir gelen arama ekranı gösterir. Bir telefon hizmeti değildir: gerçek arama yapamaz, alamaz, yönlendiremez veya kaydedemez; acil durumlar veya gerçek iletişim için kullanılmamalıdır.",
+        "Sahte Arama: Şaka ve Kaçış, örneğin sıkıcı bir ortamdan çıkmak veya zararsız bir şaka yapmak için eğlence amacıyla sahte bir gelen arama ekranı gösterir. Bir telefon hizmeti değildir: gerçek arama yapamaz, alamaz, yönlendiremez veya kaydedemez; acil durumlar veya gerçek iletişim için kullanılmamalıdır.",
         "Uygulamadaki arama ekranları, arayan adları ve sesler simülasyondur. Boa Apps Studio; Google, Samsung, Apple veya arama ekranının benzediği herhangi bir telefon ya da operatör markasıyla bağlantılı değildir.",
       ],
     },
@@ -309,8 +309,8 @@ export const ficTermsSections: Record<LegalLocale, LegalBlock[]> = {
 };
 
 export const ficTermsPrivacyNote: Record<LegalLocale, string> = {
-  en: "For Fake Incoming Call - Prank, your callers, schedules, and settings stay on your device. There is no account. Ads are provided by Google AdMob, and the optional purchase is billed by Google Play and verified with RevenueCat. You can delete your data as described on the data deletion page.",
-  tr: "Fake Incoming Call - Prank'te arayanlarınız, planlarınız ve ayarlarınız cihazınızda kalır. Hesap yoktur. Reklamlar Google AdMob tarafından sunulur; isteğe bağlı satın alma Google Play tarafından faturalandırılır ve RevenueCat ile doğrulanır. Verilerinizi veri silme sayfasında anlatıldığı gibi silebilirsiniz.",
+  en: "For Fake Call: Prank & Escape, your callers, schedules, and settings stay on your device. There is no account. Ads are provided by Google AdMob, and the optional purchase is billed by Google Play and verified with RevenueCat. You can delete your data as described on the data deletion page.",
+  tr: "Sahte Arama: Şaka ve Kaçış uygulamasında arayanlarınız, planlarınız ve ayarlarınız cihazınızda kalır. Hesap yoktur. Reklamlar Google AdMob tarafından sunulur; isteğe bağlı satın alma Google Play tarafından faturalandırılır ve RevenueCat ile doğrulanır. Verilerinizi veri silme sayfasında anlatıldığı gibi silebilirsiniz.",
 };
 
 /* -------------------------------------------------------------------------- */
@@ -319,10 +319,10 @@ export const ficTermsPrivacyNote: Record<LegalLocale, string> = {
 
 export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
   en: {
-    title: "Delete your data — Fake Incoming Call - Prank",
+    title: "Delete your data — Fake Call: Prank & Escape",
     summary:
-      "Fake Incoming Call - Prank has no account and no cloud database, so most of your data lives only on your phone. This page explains how to delete it, and how to ask us to delete purchase, analytics, or other records held by our service providers.",
-    updatedLabel: "Last updated: November 21, 2026",
+      "Fake Call: Prank & Escape has no account and no cloud database, so most of your data lives only on your phone. This page explains how to delete it, and how to ask us to delete purchase, analytics, or other records held by our service providers.",
+    updatedLabel: "Last updated: December 26, 2026",
     sections: [
       {
         heading: "1. There is no account to delete",
@@ -337,7 +337,7 @@ export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         ],
         bullets: [
           "Uninstall the app. Android deletes the app's local data when it is removed.",
-          "Or keep the app and open Settings > Apps > Fake Incoming Call > Storage & cache > Clear storage. Menu names can differ slightly by device and Android version.",
+          "Or keep the app and open Settings > Apps > Fake Call > Storage & cache > Clear storage. Menu names can differ slightly by device and Android version.",
         ],
       },
       {
@@ -360,16 +360,16 @@ export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
       {
         heading: "5. How to contact us",
         paragraphs: [
-          "Email contact@boaappstudio.com with the subject \"Data deletion — Fake Incoming Call\". Tell us what you would like deleted and, for purchase records, your Google Play order number. We reply within 30 days. We will never ask for your Google password or your card details.",
+          "Email contact@boaappstudio.com with the subject \"Data deletion — Fake Call\". Tell us what you would like deleted and, for purchase records, your Google Play order number. We reply within 30 days. We will never ask for your Google password or your card details.",
         ],
       },
     ],
   },
   tr: {
-    title: "Verilerinizi silin — Fake Incoming Call - Prank",
+    title: "Verilerinizi silin — Sahte Arama: Şaka ve Kaçış",
     summary:
-      "Fake Incoming Call - Prank'te hesap ve bulut veritabanı yoktur; verilerinizin çoğu yalnızca telefonunuzda bulunur. Bu sayfa, bu verileri nasıl sileceğinizi ve hizmet sağlayıcılarımızda tutulan satın alma, analitik veya diğer kayıtların silinmesini nasıl talep edeceğinizi açıklar.",
-    updatedLabel: "Son güncelleme: 21 Kasım 2026",
+      "Sahte Arama: Şaka ve Kaçış uygulamasında hesap ve bulut veritabanı yoktur; verilerinizin çoğu yalnızca telefonunuzda bulunur. Bu sayfa, bu verileri nasıl sileceğinizi ve hizmet sağlayıcılarımızda tutulan satın alma, analitik veya diğer kayıtların silinmesini nasıl talep edeceğinizi açıklar.",
+    updatedLabel: "Son güncelleme: 26 Aralık 2026",
     sections: [
       {
         heading: "1. Silinecek bir hesap yok",
@@ -384,7 +384,7 @@ export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         ],
         bullets: [
           "Uygulamayı kaldırın. Android, uygulama kaldırıldığında yerel verilerini siler.",
-          "Ya da uygulamayı tutup Ayarlar > Uygulamalar > Fake Incoming Call > Depolama ve önbellek > Depolamayı temizle yolunu izleyin. Menü adları cihaza ve Android sürümüne göre biraz farklı olabilir.",
+          "Ya da uygulamayı tutup Ayarlar > Uygulamalar > Fake Call > Depolama ve önbellek > Depolamayı temizle yolunu izleyin. Menü adları cihaza ve Android sürümüne göre biraz farklı olabilir.",
         ],
       },
       {
@@ -407,7 +407,7 @@ export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
       {
         heading: "5. Bize nasıl ulaşırsınız",
         paragraphs: [
-          "contact@boaappstudio.com adresine \"Veri silme — Fake Incoming Call\" konusuyla yazın. Neyin silinmesini istediğinizi ve satın alma kayıtları için Google Play sipariş numaranızı belirtin. 30 gün içinde yanıt veririz. Google şifrenizi veya kart bilgilerinizi asla istemeyiz.",
+          "contact@boaappstudio.com adresine \"Veri silme — Fake Call\" konusuyla yazın. Neyin silinmesini istediğinizi ve satın alma kayıtları için Google Play sipariş numaranızı belirtin. 30 gün içinde yanıt veririz. Google şifrenizi veya kart bilgilerinizi asla istemeyiz.",
         ],
       },
     ],
@@ -430,35 +430,38 @@ export const fakeIncomingCallTr: Partial<AppData> = {
     "/screenshots/fake-incoming-call/tr/8.webp"
   ],
   screenshotAlts: [
-    "Ortamdan kibarca çık, tek dokunuşla. Tam ihtiyacın olduğunda gerçekçi bir arama.",
-    "Telefonunun kendi arama ekranı gibi. 14 arama stili ya da telefona uyum sağlayan Otomatik.",
-    "10 saniyede çıkış yolu. Ertele'ye dokun, arama kısa bir geri sayımla gelir.",
-    "Çıkışını önceden planla. Hızlı süreler ya da belirli bir saat. İstediğin an iptal et.",
-    "Açınca bir ses konuşur. Cevaplayınca kısa bir ses kaydı çalar.",
-    "Ana ekrandan tek dokunuşla başlat. Ana ekran widget'ı ya da Arka Plana Dokunma ayarları.",
-    "Kim arasın, sen seç. Hazır arayanlar ya da kendi adın ve fotoğrafın.",
-    "Temiz bir çıkış için her şey hazır. Görünüm, izinler ve daha fazlası için ayarlar."
+    "Telefonun çalsın, kalk ve çık. Gerçeğe benzeyen gelen arama ekranında Annem arıyor.",
+    "Her şey tek ekranda. Arayanlar, Şimdi ara düğmesi, süreler, arama teması ve cevap sesi ana ekranda.",
+    "14 farklı arama ekranı. Ya da telefonuna uyan Otomatik'i seç.",
+    "Kim arasın, sen seç. Hazır arayanlar ya da kendi yazdığın isim.",
+    "Kendi sesini kaydet. Aramayı açınca çalar, telefonunda kalır.",
+    "Hemen ya da seçtiğin saatte. Hızlı süreler ya da tam saat. İstediğin an iptal et.",
+    "Açınca karşıda bir ses konuşur. Kendi dilinde ya da senin kaydınla.",
+    "Gizlice başlat. Ana ekran widget'ıyla ya da uygulama açıkken telefonu sallayarak."
   ],
-  tagline: "Sıkıcı ortamlardan kurtulmak için gelen arama simüle edin.",
+  name: "Sahte Arama: Şaka ve Kaçış",
+  tagline: "Eğlence ve kişisel kullanım içindir.",
   description:
-    "Fake Incoming Call - Prank, arayan adı, zil sesi ve gecikmeyi özelleştirerek gerçekçi bir gelen arama simüle etmenizi sağlar. Planlanmış aramayı çalmadan önce iptal edebilirsiniz; arama sırasında reklam gösterilmez. Sıkıcı veya garip ortamlardan eğlenceli bir şekilde çıkmanız için yalnızca eğlence amacıyla tasarlanmıştır.",
+    "Sıkıcı bir toplantıda mısın? Kötü bir buluşmada mı? Telefonun çalsın, kalk ve çık. Arayanı seç, zamanı belirle ve gerçeğe benzeyen bir gelen arama ekranı gör. Uygulama gerçek arama yapmaz ve acil yardım hizmeti değildir.",
   monetization: "Ücretsiz • Reklam destekli",
   adNote:
-    "Kurulum sırasında ve sahte arama sürerken reklam gösterilmez. Sunulduğu yerlerde, isteğe bağlı tek seferlik bir satın almayla tüm reklamlar kaldırılabilir.",
+    "Kurulum sırasında ve sahte arama sürerken reklam gösterilmez. Uygulamanın diğer yerlerinde reklam vardır. Sunulduğu yerlerde, tek seferlik bir satın alma tüm reklamları kaldırır ve ek özellikleri açar. Abonelik değildir.",
   features: [
-    "Sahte gelen arama simülasyonu",
-    "Özel arayan adı ve numarası",
-    "Seçilebilir zil sesi",
-    "Arama planlama ve çalmadan önce iptal",
-    "Arama sırasında reklam yok",
-    "Tamamen çevrimdışı çalışır",
-    "Yalnızca eğlence amaçlıdır",
+    "Anne, patron ya da kurye gibi hazır arayanlar, istersen kendi yazdığın isim",
+    "Hemen, 5, 10 veya 30 saniye sonra, 1 dakika sonra ya da seçtiğin saatte arama",
+    "14 farklı arama ekranı ve telefonuna uyan Otomatik seçeneği",
+    "Aramayı açınca kendi dilinde konuşan bir ses",
+    "Kendi sesini ya da bir arkadaşının sesini kaydetme; kayıt telefonunda kalır",
+    "Arama açılınca ne diyeceğini gösteren konuşma metni",
+    "Ana ekran widget'ıyla ya da uygulama açıkken telefonu sallayarak veya ses tuşuyla gizli başlatma",
+    "Arama sırasında reklam yok, hesap açmak gerekmez",
+    "Temel özellikler çevrimdışı çalışır",
   ],
   lastUpdated: ficLastUpdated.tr,
   collectionLimits:
-    "Uygulama rehber okuma, arama kaydı, hassas konum veya fotoğraf galerisi izni istemez ve hesap gerektirmez. Arayanlar, planlar ve ayarlar yalnızca cihazınızda saklanır.",
+    "Uygulama rehber okuma, arama kaydı, hassas konum veya fotoğraf galerisi izni istemez ve hesap gerektirmez. Mikrofon izni yalnızca kendi sesinizi kaydetmek isterseniz istenir. Arayanlar, ses kayıtları, planlar ve ayarlar yalnızca cihazınızda saklanır.",
   dataUsageNote:
-    "Gizliliğine saygı duyuyoruz. Arayanların, planların ve ayarların cihazında kalır; hesap yoktur. Uygulama gerçek arama yapmaz, rehberini veya konumunu okumaz. Reklamlar için reklam kimliği kullanılabilir; gerekli yerlerde önce onay istenir.",
+    "Gizliliğine saygı duyuyoruz. Arayanların, ses kayıtların, planların ve ayarların cihazında kalır; hesap yoktur. Uygulama gerçek arama yapmaz, rehberini veya konumunu okumaz. Reklamlar için reklam kimliği kullanılabilir; gerekli yerlerde önce onay istenir.",
   advertisingIntro:
     "Uygulamayı ücretsiz tutmak için reklam ve analitik hizmetleri kullanırız. Kurulum sırasında ve sahte arama sürerken reklam gösterilmez.",
   advertisingServices: [
@@ -481,7 +484,7 @@ export const fakeIncomingCallTr: Partial<AppData> = {
     },
   ],
   childrenPrivacyNote:
-    "Fake Incoming Call - Prank, 13 yaş ve üzeri kullanıcılar için tasarlanmış bir eğlence uygulamasıdır ve 13 yaşından küçük çocuklara yönelik değildir. 13 yaşından küçük çocuklardan bilerek kişisel veri toplamayız. 13 yaşından küçük bir çocuğun uygulama üzerinden kişisel veri paylaştığını düşünüyorsanız bize ulaşın; verileri sileriz. Kişisel verilerinizi üçüncü taraflara satmaz, kiralamaz veya takas etmeyiz.",
+    "Sahte Arama: Şaka ve Kaçış, 13 yaş ve üzeri kullanıcılar için tasarlanmış bir eğlence uygulamasıdır ve 13 yaşından küçük çocuklara yönelik değildir. 13 yaşından küçük çocuklardan bilerek kişisel veri toplamayız. 13 yaşından küçük bir çocuğun uygulama üzerinden kişisel veri paylaştığını düşünüyorsanız bize ulaşın; verileri sileriz. Kişisel verilerinizi üçüncü taraflara satmaz, kiralamaz veya takas etmeyiz.",
   privacyHighlights: [
     {
       icon: "CheckCircle",
@@ -507,7 +510,7 @@ export const fakeIncomingCallTr: Partial<AppData> = {
       icon: "Smartphone",
       title: "Cihazdaki uygulama verileri",
       description:
-        "Arayan adları, numaraları, fotoğrafları, zil sesleri ve planlar yalnızca cihazınızda saklanır ve bize gönderilmez.",
+        "Arayan adları, numaraları, fotoğrafları, zil sesleri, ses kayıtları ve planlar yalnızca cihazınızda saklanır ve bize gönderilmez.",
     },
     {
       icon: "Ad",
@@ -537,26 +540,36 @@ export const fakeIncomingCallTr: Partial<AppData> = {
     {
       question: "Bu gerçek bir telefon araması mı?",
       answer:
-        "Hayır. Fake Incoming Call - Prank eğlence amacıyla gelen arama simüle eder. Uygulama gerçek telefon araması yapmaz veya almaz.",
+        "Hayır. Sahte Arama, eğlence amacıyla bir gelen arama ekranı gösterir. Gerçek telefon araması yapmaz veya almaz ve acil yardım hizmeti değildir.",
     },
     {
       question: "Uygulama ücretsiz mi?",
       answer:
-        "Evet. Uygulama ücretsizdir ve reklam desteklidir. Arama sırasında reklam gösterilmez. Sunulduğu yerlerde, isteğe bağlı tek seferlik bir satın almayla tüm reklamları kaldırabilirsiniz.",
+        "Evet. Sahte arama ücretsizdir ve arama sırasında reklam çıkmaz. Uygulamanın diğer yerlerinde reklam vardır. Sunulduğu yerlerde, tek seferlik bir satın alma reklamları kaldırır ve ek özellikleri açar.",
+    },
+    {
+      question: "Kendi sesimi kullanabilir miyim?",
+      answer:
+        "Evet. Kendini ya da bir arkadaşını kaydedersin, aramayı açınca bu sesi duyarsın. Uygulama mikrofon iznini yalnızca kayıt yapmak istediğinde ister. Kayıt telefonunda kalır ve hiçbir yere yüklenmez.",
+    },
+    {
+      question: "Arayanı ve zamanı seçebilir miyim?",
+      answer:
+        "Evet. Hazır bir arayan seçebilir ya da istediğin ismi yazabilirsin. Arama hemen, kısa bir geri sayımdan sonra ya da seçtiğin saatte gelir. Çalmadan önce iptal edebilirsin.",
+    },
+    {
+      question: "Telefonu sallayınca arama gelir mi?",
+      answer:
+        "Evet, uygulama açıkken. Sallama ve ses tuşu kombinasyonu yalnızca uygulama açıkken çalışır. Uygulamayı açmadan başlatmak için ana ekran widget'ını kullanabilirsin.",
     },
     {
       question: "Uygulama rehberime veya konumuma erişiyor mu?",
       answer:
-        "Hayır. Uygulama rehber okuma veya konum izni istemez. \"Kişi seç\"i kullanırsanız yalnızca seçtiğiniz kişinin adı ve numarası uygulamaya aktarılır ve cihazınızda saklanır.",
-    },
-    {
-      question: "Arayan adını ve zamanlayıcıyı ayarlayabilir miyim?",
-      answer:
-        "Evet. Özel bir arayan adı ve numarası belirleyebilir, zil sesi seçebilir ve arama planlayabilirsiniz. Çalmadan önce iptal edebilirsiniz.",
+        "Hayır. Uygulama rehber okuma veya konum izni istemez. Rehberden bir kişi seçersen yalnızca o kişinin adı ve numarası uygulamaya aktarılır ve cihazında saklanır.",
     },
     {
       question: "Uygulama çevrimdışı çalışır mı?",
-      answer: "Evet. Temel özellikler tamamen çevrimdışı çalışır.",
+      answer: "Evet. Temel özellikler çevrimdışı çalışır.",
     },
   ],
 };

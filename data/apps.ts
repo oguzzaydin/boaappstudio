@@ -66,11 +66,11 @@ export interface AppData {
 export const apps: AppData[] = [
   {
     id: "fakeincomingcall",
-    name: "Fake Incoming Call - Prank",
-    tagline: "Simulate incoming calls to escape awkward situations.",
+    name: "Fake Call: Prank & Escape",
+    tagline: "For entertainment and personal use.",
     description:
-      "Fake Incoming Call - Prank lets you simulate realistic incoming calls with a customizable caller name, ringtone, and delay. You can cancel a scheduled call before it rings, and ads are not shown during a call. Designed purely for entertainment purposes to help you exit awkward or boring situations in a fun way.",
-    version: "1.0.0",
+      "Stuck in a boring meeting? On a bad date? Let your phone ring, then get up and leave. Pick a caller, set the time and see a realistic incoming call screen. The app does not place real calls and is not an emergency service.",
+    version: "1.7.6",
     icon: "/icons/fake-incoming-call.png",
     screenshots: [
       "/screenshots/fake-incoming-call/1.webp",
@@ -83,14 +83,14 @@ export const apps: AppData[] = [
       "/screenshots/fake-incoming-call/8.webp"
     ],
     screenshotAlts: [
-      "Your polite way out, one tap away. A realistic call screen, right when you need it.",
-      "Looks like your phone's own call screen. 14 call styles, or Auto match to your phone.",
-      "Out of there in 10 seconds. Tap Nix and the call follows a short countdown.",
-      "Plan your exit in advance. Quick timers or an exact time. Cancel anytime.",
-      "No awkward silence on the line. A short voice line plays when you answer.",
-      "Start it from your home screen. Home-screen widget or Back Tap settings.",
-      "Choose who calls you. Ready-made callers, or your own name and photo.",
-      "Everything for a clean exit. Settings for appearance, permissions and more."
+      "Your phone rings. You get to leave. A realistic incoming call screen with Mom calling.",
+      "Everything on one screen. Callers, Call now, timers, call theme and answer voice on the home screen.",
+      "14 call screen styles. Or choose Auto to match your phone.",
+      "Choose who calls you. Ready-made callers, or any name you type.",
+      "Record your own voice. It plays when you answer and stays on your phone.",
+      "Now, or at the time you set. Quick timers or an exact time. Cancel anytime.",
+      "A voice speaks when you answer. In your language, or in your own recording.",
+      "Start it quietly. With a home screen widget, or a shake while the app is open."
     ],
     storeLinks: {
       googlePlay: "https://play.google.com/store/apps/details?id=com.boaapps.fakeincomingcall",
@@ -98,25 +98,27 @@ export const apps: AppData[] = [
     },
     monetization: "Free • Ad-supported",
     adNote:
-      "Ads are not shown during setup or during a fake call. Where available, an optional one-time purchase removes all ads.",
+      "Ads are not shown during setup or during a fake call. There are ads elsewhere in the app. Where available, a one-time purchase removes all ads and unlocks extras. It is not a subscription.",
     privacyPolicy: "/apps/fakeincomingcall/privacy",
     termsUrl: "/apps/fakeincomingcall/terms",
     deleteDataUrl: "/apps/fakeincomingcall/delete-data",
     features: [
-      "Fake incoming call simulation",
-      "Custom caller name and number",
-      "Selectable ringtone",
-      "Schedule a call and cancel before it rings",
-      "No ads during a call",
-      "Core features work offline",
-      "For entertainment purposes only"
+      "Ready-made callers such as Mom, Boss or Courier, or any name you type",
+      "Ring now, in 5, 10 or 30 seconds, in 1 minute, or at a time you choose",
+      "14 call screen styles, plus Auto to match your phone",
+      "A voice that speaks your language when you answer",
+      "Record your own voice or a friend's; the recording stays on your phone",
+      "On-screen lines that tell you what to say after you answer",
+      "Quiet start with a home screen widget, or with a shake or the volume keys while the app is open",
+      "No ads during a call, no account needed",
+      "Core features work offline"
     ],
     lastUpdated: "December 26, 2026",
     packageName: "com.boaapps.fakeincomingcall",
     collectionLimits:
-      "The app does not request permission to read your contacts, call log, precise location, or photo library, and it does not require an account. Callers, schedules, and settings are stored only on your device.",
+      "The app does not request permission to read your contacts, call log, precise location, or photo library, and it does not require an account. It asks for the microphone only if you choose to record your own voice. Callers, voice recordings, schedules, and settings are stored only on your device.",
     dataUsageNote:
-      "We respect your privacy. Your callers, schedules, and settings stay on your device, and there is no account. The app does not make real calls or read your contacts or location. An advertising ID may be used for ads; where required, consent is requested first.",
+      "We respect your privacy. Your callers, voice recordings, schedules, and settings stay on your device, and there is no account. The app does not make real calls or read your contacts or location. An advertising ID may be used for ads; where required, consent is requested first.",
     advertisingIntro:
       "To keep the app free, we use advertising and analytics services. Ads are not shown during setup or during an active fake call.",
     advertisingServices: [
@@ -127,7 +129,7 @@ export const apps: AppData[] = [
       }
     ],
     childrenPrivacyNote:
-      "Fake Incoming Call - Prank is an entertainment app intended for users aged 13 and over and is not directed at children under 13. We do not knowingly collect personal data from children under 13. If you believe a child under 13 has provided personal data through the app, contact us and we will delete it. We do not sell, rent, or trade your personal data to third parties.",
+      "Fake Call: Prank & Escape is an entertainment app intended for users aged 13 and over and is not directed at children under 13. We do not knowingly collect personal data from children under 13. If you believe a child under 13 has provided personal data through the app, contact us and we will delete it. We do not sell, rent, or trade your personal data to third parties.",
     locales: ["en", "tr"],
     applicationCategory: "EntertainmentApplication",
     operatingSystem: "ANDROID",
@@ -147,26 +149,36 @@ export const apps: AppData[] = [
       {
         question: "Is this a real phone call?",
         answer:
-          "No. Fake Incoming Call - Prank simulates an incoming call for entertainment. The app does not make or receive real phone calls."
+          "No. Fake Call shows a simulated incoming call screen for entertainment. It does not make or receive real phone calls, and it is not an emergency service."
       },
       {
         question: "Is the app free?",
         answer:
-          "Yes. The app is free and ad-supported. It may display ads from Google AdMob. Ads are not shown during a call. Where available, you can remove all ads with an optional one-time purchase."
+          "Yes. The fake call is free and no ads appear during it. There are ads elsewhere in the app. Where available, a one-time purchase removes them and unlocks extras."
+      },
+      {
+        question: "Can I use my own voice?",
+        answer:
+          "Yes. Record yourself or a friend, and you will hear it when you answer. The app asks for the microphone only when you choose to record. The recording stays on your phone and is never uploaded."
+      },
+      {
+        question: "Can I choose the caller and the time?",
+        answer:
+          "Yes. Pick a ready-made caller or type any name. The call can come now, after a short countdown, or at a time you choose. You can cancel it before it rings."
+      },
+      {
+        question: "Can I start a call by shaking the phone?",
+        answer:
+          "Yes, while the app is open. Shake and the volume key pattern work only while the app is open. To start a call without opening the app, use the home screen widget."
       },
       {
         question: "Does the app access my contacts or location?",
         answer:
-          "No. The app does not request contacts or location permissions. If you use \"Pick contact\", only the name and number of the contact you choose are passed to the app and saved on your device. Advertising IDs may be used for ads."
-      },
-      {
-        question: "Can I set the caller name and a timer?",
-        answer:
-          "Yes. You can set a custom caller name and number, choose a ringtone, and schedule a call. You can cancel it before it rings."
+          "No. The app does not request contacts or location permissions. If you select a contact, only that person's name and number are passed to the app and saved on your device. Advertising IDs may be used for ads."
       },
       {
         question: "Does the app work offline?",
-        answer: "Yes. The core features work fully offline."
+        answer: "Yes. The core features work offline."
       }
     ],
     privacyHighlights: [
@@ -197,7 +209,7 @@ export const apps: AppData[] = [
         icon: "Smartphone",
         title: "App data on your device",
         description:
-          "Caller names, numbers, photos, ringtones, and schedules are stored only on your device and are not sent to us."
+          "Caller names, numbers, photos, ringtones, voice recordings, and schedules are stored only on your device and are not sent to us."
       },
       {
         icon: "Ad",

@@ -14,7 +14,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
     const locale = parseLegalLocale((await searchParams).lang);
     const base = apps.find((app) => app.id === FIC_APP_ID);
     if (!base) {
-        return { title: "Fake Incoming Call - Prank" };
+        return { title: "Fake Call: Prank & Escape" };
     }
     const app = applyAppLocale(base, locale);
     return pageMetadata({
