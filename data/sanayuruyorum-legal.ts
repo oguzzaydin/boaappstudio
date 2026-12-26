@@ -59,7 +59,7 @@ export const syPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Data stored on your phone",
       paragraphs: [
-        "There is no account, and Boa Apps Studio has no server that stores letters. The following is stored on your phone and is not sent to us:",
+        "There is no account, and Boa Apps Studio has no server that stores letters. The following is stored on your phone and is not sent to us, except for the optional live progress described below:",
       ],
       bullets: [
         "The letters you write, the names you enter, and the road and carrier you choose.",
@@ -77,7 +77,7 @@ export const syPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       heading: "Step data and permissions",
       paragraphs: [
         "Steps are read only to move your letter and to show your statistics. The app asks for the motion and fitness permission on iPhone, or the physical activity permission on Android. You can take it back in your phone’s settings; you can still write and receive letters.",
-        "Step counts are not sent to analytics or advertising services, are not used for advertising, and are not sold. A link you share contains the length of the road and the steps walked so far, because you choose to send it.",
+        "Step counts are not sent to us or to analytics or advertising services, are not used for advertising, and are not sold. A link you share contains the length of the road and the steps walked so far, because you choose to send it.",
         "The optional evening reminder uses the notification permission. The app does not request your location, contacts, camera, microphone, or photos.",
       ],
     },
@@ -86,7 +86,25 @@ export const syPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       paragraphs: [
         "When you share your progress, the link contains a random letter ID, your name, the recipient’s name, the carrier, the length of the road, and the steps walked. Only the final “at your door” link also contains the text of the letter.",
         "The letter in the link is not encrypted. Anyone who has the link can read it. We cannot take back or delete a link you have already sent. The app you use to send the link applies its own rules.",
-        "The letter details are after the # sign in the link. Browsers do not send that part to our web server. The page that opens the link has no analytics, advertising, or cookies. Like any website, our hosting provider receives technical request data such as the IP address and browser type.",
+        "The letter details are after the # sign in the link. Browsers do not send that part to our web server. If the sender shares live progress, the page reads one random ID from it and asks our server for the progress; the letter and the names are not sent. The page that opens the link has no analytics, advertising, or cookies. Like any website, our hosting provider receives technical request data such as the IP address and browser type.",
+      ],
+    },
+    {
+      heading: "Live progress (optional, from version 1.1)",
+      paragraphs: [
+        "The first time you share a letter that is on its way, the app asks whether the recipient may follow it live. Nothing is sent if you say no. If you agree, your phone sends the following to our server while you use the app, so that the page and the app of the person who has the link can show how far the letter is:",
+      ],
+      bullets: [
+        "The percentage of the road that is behind you. Not the number of steps, not the length of the road, and never your location.",
+        "The time of the update.",
+        "A random ID made for this one letter. It is not linked to your name, your device, an account, or another letter.",
+      ],
+    },
+    {
+      heading: "How long live progress is kept",
+      paragraphs: [
+        "A record is deleted when you turn off “Share live progress” in Settings, cancel the letter, or delete your data in the app. For this the phone needs a connection. Otherwise the record deletes itself 30 days after its last update. Anyone who has the link can see the progress while the record exists. We use it only to show the progress: not for advertising, analytics, or profiles, and we do not sell it.",
+        "Our website runs on Vercel and the records are kept in a database operated by Upstash. If you open somebody’s link, the page or the app asks our server for the progress of that letter with its random ID. The app remembers the letter on your phone until it arrives or has not moved for 30 days.",
       ],
     },
     {
@@ -110,7 +128,7 @@ export const syPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "International processing",
       paragraphs: [
-        "Google, Apple, and RevenueCat may process data in countries other than your own, under their own privacy terms.",
+        "Google, Apple, RevenueCat, Vercel, and Upstash may process data in countries other than your own, under their own privacy terms.",
       ],
     },
     {
@@ -136,7 +154,7 @@ export const syPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Telefonunuzda saklanan veriler",
       paragraphs: [
-        "Hesap yoktur ve Boa Apps Studio’nun mektupları saklayan bir sunucusu yoktur. Aşağıdakiler telefonunuzda saklanır ve bize gönderilmez:",
+        "Hesap yoktur ve Boa Apps Studio’nun mektupları saklayan bir sunucusu yoktur. Aşağıdakiler telefonunuzda saklanır ve aşağıda anlatılan isteğe bağlı canlı ilerleyiş dışında bize gönderilmez:",
       ],
       bullets: [
         "Yazdığınız mektuplar, girdiğiniz isimler, seçtiğiniz yol ve taşıyıcı.",
@@ -154,7 +172,7 @@ export const syPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       heading: "Adım verisi ve izinler",
       paragraphs: [
         "Adımlar yalnızca mektubunuzu ilerletmek ve istatistiklerinizi göstermek için okunur. Uygulama iPhone’da hareket ve fitness, Android’de fiziksel aktivite iznini ister. İzni telefonunuzun ayarlarından geri alabilirsiniz; mektup yazmaya ve almaya devam edebilirsiniz.",
-        "Adım sayıları analitik veya reklam hizmetlerine gönderilmez, reklam için kullanılmaz ve satılmaz. Paylaştığınız linkte, göndermeyi siz seçtiğiniz için, yolun uzunluğu ve o ana kadar atılan adım yer alır.",
+        "Adım sayıları bize, analitik veya reklam hizmetlerine gönderilmez, reklam için kullanılmaz ve satılmaz. Paylaştığınız linkte, göndermeyi siz seçtiğiniz için, yolun uzunluğu ve o ana kadar atılan adım yer alır.",
         "İsteğe bağlı akşam hatırlatması bildirim iznini kullanır. Uygulama konum, rehber, kamera, mikrofon veya fotoğraf izni istemez.",
       ],
     },
@@ -163,7 +181,25 @@ export const syPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       paragraphs: [
         "İlerlemenizi paylaştığınızda linkte rastgele bir mektup kimliği, sizin adınız, alıcının adı, taşıyıcı, yolun uzunluğu ve atılan adım bulunur. Mektubun metni yalnızca son “kapındayım” linkinde yer alır.",
         "Linkteki mektup şifreli değildir. Linke sahip olan herkes mektubu okuyabilir. Gönderdiğiniz bir linki geri alamayız veya silemeyiz. Linki gönderdiğiniz uygulamanın kendi kuralları geçerlidir.",
-        "Mektup bilgileri linkte # işaretinden sonra yer alır. Tarayıcılar bu bölümü web sunucumuza göndermez. Linki açan sayfada analitik, reklam veya çerez yoktur. Her web sitesinde olduğu gibi barındırma sağlayıcımız IP adresi ve tarayıcı türü gibi teknik istek verilerini alır.",
+        "Mektup bilgileri linkte # işaretinden sonra yer alır. Tarayıcılar bu bölümü web sunucumuza göndermez. Gönderen canlı ilerleyişi paylaşıyorsa sayfa buradan yalnızca rastgele bir kimlik okuyup ilerleyişi sunucumuza sorar; mektup ve isimler gönderilmez. Linki açan sayfada analitik, reklam veya çerez yoktur. Her web sitesinde olduğu gibi barındırma sağlayıcımız IP adresi ve tarayıcı türü gibi teknik istek verilerini alır.",
+      ],
+    },
+    {
+      heading: "Canlı ilerleyiş (isteğe bağlı, 1.1 sürümünden itibaren)",
+      paragraphs: [
+        "Yoldaki bir mektubu ilk paylaştığınızda uygulama, alıcının onu canlı izleyip izleyemeyeceğini sorar. Hayır derseniz hiçbir şey gönderilmez. Kabul ederseniz, linke sahip kişinin açtığı sayfa ve uygulama mektubun ne kadar yol aldığını gösterebilsin diye, siz uygulamayı kullanırken telefonunuz sunucumuza şunları gönderir:",
+      ],
+      bullets: [
+        "Yolun yüzde kaçını yürüdüğünüz. Adım sayısı, yolun uzunluğu ve konumunuz gönderilmez.",
+        "Güncelleme saati.",
+        "Yalnızca bu mektup için üretilen rastgele bir kimlik. Adınıza, cihazınıza, bir hesaba veya başka bir mektuba bağlı değildir.",
+      ],
+    },
+    {
+      heading: "Canlı ilerleyiş ne kadar saklanır",
+      paragraphs: [
+        "Kayıt; Ayarlar içindeki “Canlı ilerleyişi paylaş” seçeneğini kapattığınızda, mektuptan vazgeçtiğinizde veya uygulamada verilerinizi sildiğinizde silinir. Bunun için telefonun bağlantısı olmalıdır. Aksi hâlde kayıt, son güncellemeden 30 gün sonra kendiliğinden silinir. Kayıt durdukça linke sahip olan herkes ilerleyişi görebilir. Bu veriyi yalnızca ilerleyişi göstermek için kullanırız; reklam, analiz veya profil çıkarmak için kullanmayız ve satmayız.",
+        "Web sitemiz Vercel üzerinde çalışır, kayıtlar Upstash’in işlettiği bir veritabanında tutulur. Birinin linkini açtığınızda sayfa veya uygulama, o mektubun ilerleyişini rastgele kimliğiyle sunucumuza sorar. Uygulama mektubu, varana kadar veya 30 gün ilerlemeyene kadar telefonunuzda hatırlar.",
       ],
     },
     {
@@ -187,7 +223,7 @@ export const syPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Verilerin başka ülkelerde işlenmesi",
       paragraphs: [
-        "Google, Apple ve RevenueCat verileri kendi gizlilik koşullarına göre sizin ülkenizden başka ülkelerde işleyebilir.",
+        "Google, Apple, RevenueCat, Vercel ve Upstash verileri kendi gizlilik koşullarına göre sizin ülkenizden başka ülkelerde işleyebilir.",
       ],
     },
     {
@@ -283,8 +319,8 @@ export const syTermsSections: Record<LegalLocale, LegalBlock[]> = {
 };
 
 export const syTermsPrivacyNote: Record<LegalLocale, string> = {
-  en: "For Walking to You, your letters and steps stay on your phone and there is no account. A letter leaves your phone only inside a link you choose to send. Optional rewarded ads are provided by Google AdMob, and Plus purchases are billed by Apple or Google Play and validated with RevenueCat.",
-  tr: "Sana Yürüyorum’da mektuplarınız ve adımlarınız telefonunuzda kalır ve hesap yoktur. Mektup, telefonunuzdan yalnızca göndermeyi seçtiğiniz linkin içinde çıkar. İsteğe bağlı ödüllü reklamlar Google AdMob tarafından sunulur; Plus satın almaları Apple veya Google Play tarafından faturalandırılır ve RevenueCat ile doğrulanır.",
+  en: "For Walking to You, your letters and steps stay on your phone and there is no account. A letter leaves your phone only inside a link you choose to send. If you allow live progress, only a percentage, a time, and a random ID are sent to our server. Optional rewarded ads are provided by Google AdMob, and Plus purchases are billed by Apple or Google Play and validated with RevenueCat.",
+  tr: "Sana Yürüyorum’da mektuplarınız ve adımlarınız telefonunuzda kalır ve hesap yoktur. Mektup, telefonunuzdan yalnızca göndermeyi seçtiğiniz linkin içinde çıkar. Canlı ilerleyişe izin verirseniz sunucumuza yalnızca bir yüzde, bir saat ve rastgele bir kimlik gider. İsteğe bağlı ödüllü reklamlar Google AdMob tarafından sunulur; Plus satın almaları Apple veya Google Play tarafından faturalandırılır ve RevenueCat ile doğrulanır.",
 };
 
 /* -------------------------------------------------------------------------- */
@@ -301,7 +337,7 @@ export const syDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
       {
         heading: "1. Delete everything on your phone",
         paragraphs: [
-          "In the app, open Settings > Delete my data > Delete everything. Letters, names, steps, and settings on this phone are deleted immediately. This cannot be undone.",
+          "In the app, open Settings > Delete my data > Delete everything. Letters, names, steps, and settings on this phone are deleted immediately. This cannot be undone. If you shared live progress, the app also deletes those records from our server; without a connection they delete themselves 30 days after their last update.",
           "Uninstalling the app also deletes its data from the phone. If you use iPhone backups, an older backup can still contain a copy; you can manage backups in your Apple settings.",
         ],
       },
@@ -342,7 +378,7 @@ export const syDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
       {
         heading: "1. Telefonunuzdaki her şeyi silin",
         paragraphs: [
-          "Uygulamada Ayarlar > Verilerimi sil > Her şeyi sil yolunu izleyin. Bu telefondaki mektuplar, isimler, adımlar ve ayarlar hemen silinir. Bu işlem geri alınamaz.",
+          "Uygulamada Ayarlar > Verilerimi sil > Her şeyi sil yolunu izleyin. Bu telefondaki mektuplar, isimler, adımlar ve ayarlar hemen silinir. Bu işlem geri alınamaz. Canlı ilerleyiş paylaştıysanız uygulama bu kayıtları sunucumuzdan da siler; bağlantı yoksa kayıtlar son güncellemeden 30 gün sonra kendiliğinden silinir.",
           "Uygulamayı kaldırmak da telefondaki verilerini siler. iPhone yedeği kullanıyorsanız eski bir yedekte kopya kalabilir; yedekleri Apple ayarlarınızdan yönetebilirsiniz.",
         ],
       },
@@ -501,7 +537,7 @@ export const syTr: Partial<AppData> = {
   ],
   lastUpdated: syLastUpdated.tr,
   collectionLimits:
-    "Mektuplarınız, isimler, adımlarınız ve ayarlarınız telefonunuzda saklanır ve Boa Apps Studio’ya gönderilmez. Hesap ve mektup sunucusu yoktur. Uygulama konum, rehber, kamera, mikrofon veya fotoğraf erişimi istemez.",
+    "Mektuplarınız, isimler, adımlarınız ve ayarlarınız telefonunuzda saklanır ve Boa Apps Studio’ya gönderilmez. Canlı ilerleyişe izin verirseniz yalnızca bir yüzde, bir saat ve rastgele bir kimlik gönderilir. Hesap ve mektup sunucusu yoktur. Uygulama konum, rehber, kamera, mikrofon veya fotoğraf erişimi istemez.",
   dataUsageNote:
     "Mektupların ve adımların telefonunda kalır; hesap yoktur. Mektup yalnızca senin gönderdiğin linkin içinde paylaşılır. Kullanım istatistikleri ve çökme kayıtları için Google Firebase, isteğe bağlı reklamlar için Google AdMob, Plus için RevenueCat kullanılır.",
   advertisingIntro:
