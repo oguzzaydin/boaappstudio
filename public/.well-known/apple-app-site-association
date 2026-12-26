@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "3CZZV8XUT3.com.boaapps.sanayuruyorum"
+        ],
+        "components": [
+          {
+            "/": "/apps/sanayuruyorum/yol",
+            "comment": "Walking to You letter links"
+          }
+        ]
+      }
+    ]
+  }
+}

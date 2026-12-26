@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        // The file has no extension, and iOS expects JSON.
+        source: "/.well-known/apple-app-site-association",
+        headers: [{ key: "Content-Type", value: "application/json" }],
+      },
+      {
         // The letter is in the URL fragment, so nothing about this page may leak or go stale.
         source: "/apps/sanayuruyorum/yol",
         headers: [
