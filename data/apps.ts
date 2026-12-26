@@ -576,7 +576,7 @@ export const apps: AppData[] = [
       "The recipient’s browser page: the door is open and the letter can be read."
     ],
     storeLinks: {
-      googlePlay: "#",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.boaapps.sanayuruyorum",
       appStore: "#"
     },
     monetization: "Free • optional Plus",
