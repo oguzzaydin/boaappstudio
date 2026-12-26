@@ -4,7 +4,7 @@ import AppLanding from "@/components/AppLanding";
 import { pageMetadata } from "@/lib/seo";
 
 // Apps with their own folder under app/apps/ (EN/TR legal pages).
-const DEDICATED_APP_IDS = ["rollbye", "fakeincomingcall", "cengel-bulmaca"];
+const DEDICATED_APP_IDS = ["rollbye", "fakeincomingcall", "cengel-bulmaca", "sanayuruyorum"];
 
 // SSG: Generate params for catalog apps that do not have a dedicated folder
 export async function generateStaticParams() {

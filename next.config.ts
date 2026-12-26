@@ -19,7 +19,29 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      {
+        // The letter is in the URL fragment, so nothing about this page may leak or go stale.
+        source: "/apps/sanayuruyorum/yol",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "no-cache" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
     ];
+  },
+  async rewrites() {
+    return {
+      // Walking to You letter links. A static file, so the site layout and analytics never load.
+      beforeFiles: [
+        {
+          source: "/apps/sanayuruyorum/yol",
+          destination: "/apps/sanayuruyorum/yol.html",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async redirects() {
     return [

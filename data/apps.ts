@@ -31,6 +31,8 @@ export interface AppData {
   };
   monetization: string;
   adNote?: string;
+  /** Replaces the generic monetization paragraphs on the app page. */
+  monetizationNote?: string;
   privacyPolicy: string;
   features: string[];
   lastUpdated: string;
@@ -538,6 +540,167 @@ export const apps: AppData[] = [
         question: "How many puzzles are there?",
         answer:
           "The game includes 123 handcrafted Turkish crossword puzzles in Easy, Medium, and Hard difficulties, plus a puzzle of the day."
+      }
+    ],
+    locales: ["en", "tr"]
+  },
+
+  {
+    id: "sanayuruyorum",
+    name: "Walking to You",
+    tagline: "Deliver letters by walking.",
+    description:
+      "Write a short letter to someone you love. It moves towards their door as you walk. When you arrive, you send a link; they open the door in their browser and read your letter, no app needed. Known as Sana Yürüyorum in Turkish.",
+    version: "1.0.0",
+    icon: "/icons/sanayuruyorum.png",
+    screenshots: [
+      "/screenshots/sanayuruyorum/en/1.webp",
+      "/screenshots/sanayuruyorum/en/2.webp",
+      "/screenshots/sanayuruyorum/en/3.webp"
+    ],
+    screenshotAlts: [
+      "Road screen: 1,200 steps to Zeynep’s door, with the letter on its way.",
+      "The recipient’s browser page: Leo is at your door, with a button to open the door.",
+      "The recipient’s browser page: the door is open and the letter can be read."
+    ],
+    storeLinks: {
+      googlePlay: "#",
+      appStore: "#"
+    },
+    monetization: "Free • optional Plus",
+    monetizationNote:
+      "The app is free. The optional Plus subscription unlocks longer roads, every carrier, every road theme, and a letter queue. There are no banner or automatic ads.",
+    adNote:
+      "You may choose to watch a rewarded ad to unlock one carrier or road look for a single letter. Ads are not personalised, never give steps, and are not shown to Plus users.",
+    privacyPolicy: "/apps/sanayuruyorum/privacy",
+    termsUrl: "/apps/sanayuruyorum/terms",
+    deleteDataUrl: "/apps/sanayuruyorum/delete-data",
+    supportPageUrl: "/apps/sanayuruyorum/support",
+    features: [
+      "Letters that move as you walk",
+      "Roads of 2,000 or 5,000 steps",
+      "Links to share when you set off, halfway, and on arrival",
+      "The recipient opens the letter in a browser, no app needed",
+      "Weekly and monthly step statistics with a daily goal",
+      "Home screen widget and an optional evening reminder",
+      "No account; letters and steps stay on your phone",
+      "Optional Plus: 10,000 and 20,000 step roads, eight carriers, four road themes, 5 letters in line"
+    ],
+    lastUpdated: "December 26, 2026",
+    packageName: "com.boaapps.sanayuruyorum",
+    collectionLimits:
+      "Your letters, names, steps, and settings are stored on your phone and are not sent to Boa Apps Studio. There is no account and no letter server. The app does not request access to your location, contacts, camera, microphone, or photos.",
+    dataUsageNote:
+      "Your letters and steps stay on your phone, and there is no account. A letter is shared only inside the link you send. Google Firebase is used for usage statistics and crash logs, Google AdMob for optional ads, and RevenueCat for Plus.",
+    advertisingIntro:
+      "An ad is shown only when you choose to watch one, and it is not personalised. We use Google analytics and crash reporting services to improve the app. Names, letters, links, and step counts are not sent to these services.",
+    advertisingServices: [
+      {
+        name: "Google AdMob",
+        description:
+          "Used to show a rewarded ad only when you choose to watch one. AdMob may process the IP address and the approximate location derived from it, interactions with ads and the app, device and performance information, and an identifier limited to apps from the same developer, for advertising, analytics, and fraud prevention. The advertising ID and IDFA are not used."
+      }
+    ],
+    analyticsServices: [
+      {
+        name: "Google Firebase Analytics",
+        description:
+          "Processes which screens and features are used, technical details such as device type and country, and a random ID of the app installation. In the European Economic Area, the United Kingdom, and Switzerland it does not run before you agree."
+      },
+      {
+        name: "Google Firebase Crashlytics",
+        description:
+          "If the app crashes, processes the crash log, device state, and an installation ID so we can find and fix the problem."
+      }
+    ],
+    childrenPrivacyNote:
+      "Walking to You is not directed at children under 13. We do not knowingly collect personal data from children under 13. If you believe a child has provided personal data through the app, contact us and we will help delete it.",
+    privacyHighlights: [
+      {
+        icon: "Smartphone",
+        title: "Letters Stay on Your Phone",
+        description:
+          "Your letters and steps are stored on your phone. A letter is shared only with the link you send.",
+        color: "emerald"
+      },
+      {
+        icon: "Shield",
+        title: "No Account Required",
+        description:
+          "The app does not ask you to create an account or sign in.",
+        color: "blue"
+      },
+      {
+        icon: "CheckCircle",
+        title: "Steps Are Not Used for Ads",
+        description:
+          "Step counts are not sent to advertising or analytics services and are not sold.",
+        color: "purple"
+      }
+    ],
+    dataCollection: [
+      {
+        icon: "Smartphone",
+        title: "Data on your phone",
+        description:
+          "Letters, names, hourly step totals, your daily goal, and settings are stored only on your phone and are not sent to us."
+      },
+      {
+        icon: "BarChart",
+        title: "Usage statistics",
+        description:
+          "Google Firebase Analytics processes screen and feature usage and an installation ID. Names, letters, links, and step counts are not sent."
+      },
+      {
+        icon: "Bug",
+        title: "Crash logs",
+        description:
+          "Google Firebase Crashlytics processes crash logs and device state."
+      },
+      {
+        icon: "Eye",
+        title: "Advertising data",
+        description:
+          "Google AdMob processes technical data and the approximate location derived from the IP address for optional rewarded ads. The advertising ID is not used."
+      },
+      {
+        icon: "Database",
+        title: "Purchases",
+        description:
+          "The Plus subscription is processed by Apple or Google Play and validated by RevenueCat with an anonymous app user ID. Your card details never reach us."
+      }
+    ],
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "ANDROID, IOS",
+    ogImage: "/og/sanayuruyorum.jpg",
+    ogImageAlt:
+      "A sealed envelope with feet and the words Deliver letters by walking.",
+    ogImageWidth: 1024,
+    ogImageHeight: 500,
+    faqs: [
+      {
+        question: "Does the recipient need the app?",
+        answer:
+          "No. The link you send opens in a browser. The recipient opens the door and reads your letter."
+      },
+      {
+        question: "Can someone else read my letter?",
+        answer:
+          "The letter is written inside the final link and is not encrypted. Anyone who has that link can read it, so send it only to the person you wrote it for."
+      },
+      {
+        question: "Is the app free?",
+        answer:
+          "Yes. Roads of 2,000 and 5,000 steps and three carriers are free. The optional Plus subscription unlocks longer roads, all carriers and themes, and a letter queue."
+      },
+      {
+        question: "Are there ads?",
+        answer:
+          "Only if you choose to watch one. A rewarded ad unlocks one carrier or road look for a single letter. No ad appears on its own."
+      },
+      {
+        question: "Do steps from my watch count?",
+        answer: "No. Only the steps counted by your phone are used."
       }
     ],
     locales: ["en", "tr"]

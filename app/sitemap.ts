@@ -3,6 +3,7 @@ import { apps } from "@/data/apps";
 import { rollbyeLegalPaths } from "@/data/rollbye-legal";
 import { FIC_APP_ID, FIC_UPDATED, ficLegalPaths } from "@/data/fakeincomingcall-legal";
 import { CENGEL_APP_ID, CENGEL_UPDATED, cengelLegalPaths } from "@/data/cengel-bulmaca-legal";
+import { SY_APP_ID, SY_UPDATED, syLegalPaths } from "@/data/sanayuruyorum-legal";
 import { CONTENT_UPDATED, SITE_URL } from "@/lib/seo";
 
 const BASE_URL = SITE_URL;
@@ -21,7 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
                   ? FIC_UPDATED
                   : app.id === CENGEL_APP_ID
                     ? CENGEL_UPDATED
-                    : CONTENT_UPDATED,
+                    : app.id === SY_APP_ID
+                      ? SY_UPDATED
+                      : CONTENT_UPDATED,
         changeFrequency: "weekly" as const,
         priority: 0.8,
     }));
@@ -98,6 +101,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
     ]);
 
+    const syLegalUrls = [
+        syLegalPaths.privacy,
+        syLegalPaths.terms,
+        syLegalPaths.deleteData,
+        syLegalPaths.support,
+    ].flatMap((path) => [
+        {
+            url: `${BASE_URL}${path}`,
+            lastModified: SY_UPDATED,
+            changeFrequency: "monthly" as const,
+            priority: 0.5,
+        },
+        {
+            url: `${BASE_URL}${path}?lang=tr`,
+            lastModified: SY_UPDATED,
+            changeFrequency: "monthly" as const,
+            priority: 0.5,
+        },
+    ]);
+
     return [
         {
             url: BASE_URL,
@@ -141,5 +164,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...rollbyeLegalUrls,
         ...ficLegalUrls,
         ...cengelLegalUrls,
+        ...syLegalUrls,
     ];
 }
