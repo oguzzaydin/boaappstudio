@@ -3,13 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eanHlIgfuQ2YXPaKjFL+ZRUgqK8gzpxv06dO3HmszZQ='; style-src 'sha256-EIOfCh9P3qyz6Zva3qjwXkJgFB7YMP9I5wuVbn+dJtU='; font-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xYIBRqii91JAKhbtU+KiHOjCWGhVSzwxpPUQeEDFG3g='; style-src 'sha256-EIOfCh9P3qyz6Zva3qjwXkJgFB7YMP9I5wuVbn+dJtU='; font-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#17505f">
 <title>Sana Yürüyorum</title>
 <link rel="icon" href="data:,">
+<!-- No og:url: an app that opens it instead of the shared link would drop the letter after the #. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Biri sana yürüyor · Someone is walking to you">
+<meta property="og:description" content="Sana bir mektup var · There is a letter for you">
+<meta property="og:image" content="https://boaappstudio.com/og/sanayuruyorum-mektup.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
 <style>/* Rubik and Caveat, SIL Open Font License 1.1. Ranges from Fontsource. */
 @font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(fonts/rubik-arabic.woff2) format('woff2');unicode-range:U+20,U+A0,U+60C,U+61B,U+61F,U+621-63A,U+640-656,U+660-671,U+67E,U+686,U+698,U+6A1,U+6A4,U+6A9,U+6AF,U+6BA,U+6CC,U+6F0-6F9,U+FB57-FB59,U+FB7B-FB7D,U+FB8B,U+FB8F-FB91,U+FB93-FB95,U+FB9F,U+FBFD-FBFF,U+FC03-FC04,U+FC09-FC0A,U+FC0F-FC10,U+FC13-FC14,U+FC31-FC32,U+FC35-FC36,U+FC3D-FC3E,U+FC43-FC44,U+FC4F-FC50,U+FC64-FC65,U+FC67-FC6B,U+FC6D-FC71,U+FC74-FC77,U+FC79-FC7B,U+FC83-FC84,U+FC86-FC87,U+FC8A-FC8B,U+FC8D-FC8F,U+FC91-FC92,U+FC94-FC96,U+FCFB-FD08,U+FD0D-FD10,U+FD17-FD24,U+FD29-FD2C,U+FD3E-FD3F}
 @font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(fonts/rubik-cyrillic.woff2) format('woff2');unicode-range:U+20,U+A0,U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
@@ -886,7 +893,7 @@ function openApp(where) {
   var data = where + '?d=1.' + link.data;
   var agent = navigator.userAgent;
   if (/Android/i.test(agent)) {
-    location.href = 'intent://' + data + '#Intent;scheme=sanayuruyorum;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+    location.href = 'intent://' + data + '#Intent;scheme=sanayuruyorum;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(PLAY + '&referrer=' + encodeURIComponent('utm_source=letter&utm_medium=recipient_page&utm_campaign=' + link.stage)) + ';end';
   } else if (/iPhone|iPad|iPod/i.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) {
     location.href = 'sanayuruyorum://' + data;
     setTimeout(function () { if (!document.hidden) location.href = APP_STORE || APP_PAGE; }, 1800);
