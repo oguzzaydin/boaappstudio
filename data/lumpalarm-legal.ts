@@ -53,13 +53,13 @@ export const dozelumpPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "Alarms and notifications",
       "paragraphs": [
-        "The alarm permission lets Dozelump ring on time. Notifications show a ringing alarm and, if you turn it on, a bedtime reminder. They are created on your phone and are not sent through a server."
+        "The alarm permission lets Dozelump ring on time. Notifications show a ringing alarm and quiet reminders: that part of a dream is waiting, that no alarm is set for tomorrow, that a free trial is about to end, and, if you turn it on, bedtime. You can turn the evening reminders off in Settings. All of them are created on your phone and are not sent through a server."
       ]
     },
     {
       "heading": "Data stored only on your phone",
       "paragraphs": [
-        "Your alarms, wake-up times, dreams, and settings are stored on your phone. On Android they are excluded from cloud backup. On iPhone they may be part of your own iCloud or computer backup, which we cannot see. “Delete all my data” in Settings or uninstalling the app removes them from the phone. A dream picture leaves the phone only if you share or save it yourself."
+        "Your alarms, wake-up times, dreams, and settings are stored on your phone. On Android they are excluded from cloud backup. On iPhone they may be part of your own iCloud or computer backup, which we cannot see. “Delete all my data” in Settings or uninstalling the app removes them from the phone. A dream picture or the summary of your week, which contains no times, leaves the app only if you share or save it yourself."
       ]
     },
     {
@@ -78,7 +78,7 @@ export const dozelumpPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "Optional Dozelump Plus",
       "paragraphs": [
-        "Plus is sold through Google Play or the Apple App Store as a monthly or yearly subscription or a one-time purchase. The store processes the payment, and your card details never reach us. RevenueCat checks what you bought with a random app user ID. To do this, the app contacts RevenueCat when it starts, even if you have not bought anything, and RevenueCat processes that ID together with technical details such as app version, platform, and country. It does not receive your alarms, wake-up times, or dreams."
+        "Plus is sold through Google Play or the Apple App Store as a monthly or yearly subscription or a one-time purchase. The store processes the payment, and your card details never reach us. RevenueCat checks what you bought with a random app user ID. To do this, the app contacts RevenueCat when it starts, even if you have not bought anything, and RevenueCat processes that ID together with technical details such as app version, platform, and country. It does not receive your alarms, wake-up times, or dreams. On Android, Google Play’s own payment library also sends technical records about how the payment connection works to Google. Neither depends on your answer about usage data."
       ]
     },
     {
@@ -110,13 +110,13 @@ export const dozelumpPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "Alarmlar ve bildirimler",
       "paragraphs": [
-        "Alarm izni, Dozelump’ın zamanında çalmasını sağlar. Bildirimler çalan alarmı ve açarsanız yatma vakti hatırlatmasını gösterir. Telefonunuzda oluşturulur, bir sunucudan gönderilmez."
+        "Alarm izni, Dozelump’ın zamanında çalmasını sağlar. Bildirimler çalan alarmı ve sessiz hatırlatmaları gösterir: yarım kalan bir rüya olduğu, yarın için alarm kurulu olmadığı, ücretsiz denemenin bitmek üzere olduğu ve açarsanız yatma vakti. Akşam hatırlatmalarını Ayarlar’dan kapatabilirsiniz. Hepsi telefonunuzda oluşturulur, bir sunucudan gönderilmez."
       ]
     },
     {
       "heading": "Yalnızca telefonunuzda saklanan veriler",
       "paragraphs": [
-        "Alarmlarınız, kalkış saatleriniz, rüyalarınız ve ayarlarınız telefonunuzda saklanır. Android’de bulut yedeğine dahil edilmez. iPhone’da, bizim göremediğimiz kendi iCloud veya bilgisayar yedeğinizin parçası olabilir. Ayarlar’daki “Tüm verilerimi sil” seçeneği veya uygulamayı kaldırmak bu verileri telefondan siler. Bir rüya resmi, ancak siz paylaşır veya kaydederseniz uygulamadan çıkar."
+        "Alarmlarınız, kalkış saatleriniz, rüyalarınız ve ayarlarınız telefonunuzda saklanır. Android’de bulut yedeğine dahil edilmez. iPhone’da, bizim göremediğimiz kendi iCloud veya bilgisayar yedeğinizin parçası olabilir. Ayarlar’daki “Tüm verilerimi sil” seçeneği veya uygulamayı kaldırmak bu verileri telefondan siler. Bir rüya resmi veya içinde saat bulunmayan hafta özetiniz, ancak siz paylaşır veya kaydederseniz uygulamadan çıkar."
       ]
     },
     {
@@ -135,7 +135,7 @@ export const dozelumpPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "İsteğe bağlı Dozelump Plus",
       "paragraphs": [
-        "Plus; Google Play veya Apple App Store üzerinden aylık ya da yıllık abonelik veya tek seferlik satın alma olarak satılır. Ödemeyi mağaza işler; kart bilgileriniz bize ulaşmaz. RevenueCat, ne satın aldığınızı rastgele bir uygulama kullanıcı kimliğiyle kontrol eder. Bunun için uygulama, hiçbir şey satın almamış olsanız bile açılırken RevenueCat’e bağlanır; RevenueCat bu kimliği uygulama sürümü, platform ve ülke gibi teknik bilgilerle birlikte işler. Alarmlarınızı, kalkış saatlerinizi veya rüyalarınızı almaz."
+        "Plus; Google Play veya Apple App Store üzerinden aylık ya da yıllık abonelik veya tek seferlik satın alma olarak satılır. Ödemeyi mağaza işler; kart bilgileriniz bize ulaşmaz. RevenueCat, ne satın aldığınızı rastgele bir uygulama kullanıcı kimliğiyle kontrol eder. Bunun için uygulama, hiçbir şey satın almamış olsanız bile açılırken RevenueCat’e bağlanır; RevenueCat bu kimliği uygulama sürümü, platform ve ülke gibi teknik bilgilerle birlikte işler. Alarmlarınızı, kalkış saatlerinizi veya rüyalarınızı almaz. Android’de Google Play’in kendi ödeme kütüphanesi de ödeme bağlantısının nasıl çalıştığına dair teknik kayıtları Google’a gönderir. İkisi de kullanım verisi sorusuna verdiğiniz yanıta bağlı değildir."
       ]
     },
     {
