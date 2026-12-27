@@ -79,7 +79,7 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       "heading": "Usage statistics and crash logs",
       "paragraphs": [
         "Google Firebase Analytics processes which screens and features are used, technical details such as device type and country, and a random ID of the app installation. Photos, stickers and the names of your apps are never included. In the European Economic Area, the United Kingdom, and Switzerland it stays off until you agree. Everywhere, you can turn it off in Settings.",
-        "If the app crashes, Google Firebase Crashlytics processes the crash log, device state, and an installation ID so we can fix the problem."
+        "Crash reports work separately from usage statistics. Each time the app starts, in every country and also before you have answered the question about usage statistics, Firebase contacts Google. It creates a random installation ID, loads the settings for crash reports, and may send technical data about the start, such as app version and device type. If the app crashes, Google Firebase Crashlytics processes the crash log, device state, and that installation ID so we can fix the problem."
       ]
     },
     {
@@ -91,7 +91,7 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "Optional Outdex Plus",
       "paragraphs": [
-        "Plus is sold through Google Play or the Apple App Store as a monthly or yearly subscription or a one-time purchase. The store processes the payment, and your card details never reach us. RevenueCat validates purchases with an anonymous app user ID and does not receive your stickers or the names of your apps."
+        "Plus is sold through Google Play or the Apple App Store as a monthly or yearly subscription or a one-time purchase. The store processes the payment, and your card details never reach us. RevenueCat validates purchases with an anonymous app user ID. The app contacts RevenueCat when it starts, to load the offers and check for Plus. RevenueCat does not receive your stickers or the names of your apps."
       ]
     },
     {
@@ -149,7 +149,7 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       "heading": "Kullanım istatistikleri ve çökme kayıtları",
       "paragraphs": [
         "Google Firebase Analytics; hangi ekranların ve özelliklerin kullanıldığını, cihaz türü ve ülke gibi teknik bilgileri ve uygulama kurulumuna ait rastgele bir kimliği işler. Fotoğraflar, çıkartmalar ve uygulamalarınızın adları hiçbir zaman dahil edilmez. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’de siz kabul edene kadar kapalı kalır. Her yerde Ayarlar’dan kapatabilirsiniz.",
-        "Uygulama çökerse Google Firebase Crashlytics, sorunu düzeltebilmemiz için çökme kaydını, cihaz durumunu ve bir kurulum kimliğini işler."
+        "Çökme kayıtları kullanım istatistiklerinden ayrı çalışır. Uygulama her açıldığında Firebase, bütün ülkelerde ve siz kullanım istatistikleri sorusunu yanıtlamadan önce de Google’a bağlanır. Rastgele bir kurulum kimliği oluşturur, çökme kaydı ayarlarını alır ve uygulama sürümü ile cihaz türü gibi açılışa ait teknik verileri gönderebilir. Uygulama çökerse Google Firebase Crashlytics, sorunu düzeltebilmemiz için çökme kaydını, cihaz durumunu ve bu kurulum kimliğini işler."
       ]
     },
     {
@@ -161,7 +161,7 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "İsteğe bağlı Outdex Plus",
       "paragraphs": [
-        "Plus; Google Play veya Apple App Store üzerinden aylık ya da yıllık abonelik veya tek seferlik satın alma olarak satılır. Ödemeyi mağaza işler; kart bilgileriniz bize ulaşmaz. RevenueCat satın almaları anonim bir uygulama kullanıcı kimliğiyle doğrular; çıkartmalarınızı veya uygulamalarınızın adlarını almaz."
+        "Plus; Google Play veya Apple App Store üzerinden aylık ya da yıllık abonelik veya tek seferlik satın alma olarak satılır. Ödemeyi mağaza işler; kart bilgileriniz bize ulaşmaz. RevenueCat satın almaları anonim bir uygulama kullanıcı kimliğiyle doğrular. Uygulama, teklifleri yüklemek ve Plus’ı kontrol etmek için açılışta RevenueCat’e bağlanır. RevenueCat çıkartmalarınızı veya uygulamalarınızın adlarını almaz."
       ]
     },
     {
