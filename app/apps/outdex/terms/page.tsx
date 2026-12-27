@@ -18,12 +18,12 @@ type PageProps = {
 
 const meta = {
     en: {
-        title: "Terms of Use: Outdex: App Blocker Quests",
+        title: "Terms of Use: Outdex",
         description:
             "Terms of use for Outdex: what the lock can do, doing quests safely, the free version, and optional Outdex Plus.",
     },
     tr: {
-        title: "Kullanım Koşulları: Outdex: App Blocker Quests",
+        title: "Kullanım Koşulları: Outdex",
         description:
             "Outdex kullanım koşulları: kilidin yapabildikleri, güvenli görevler, ücretsiz sürüm ve isteğe bağlı Outdex Plus.",
     },

@@ -845,6 +845,10 @@ export const apps: AppData[] = [
         answer: "Nowhere. They are checked on your phone, and only the sticker is kept there."
       },
       {
+        question: "How does it work on iPhone?",
+        answer: "On iPhone, Outdex is a pause, not a lock. You set up one automation in the Shortcuts app, and Outdex comes up first when you open the app you chose."
+      },
+      {
         question: "Is it free?",
         answer: "Yes. One app can always be locked for free, without ads. Optional Plus unlocks more."
       }

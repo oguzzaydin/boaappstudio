@@ -17,8 +17,8 @@ export const outdexLastUpdated: Record<LegalLocale, string> = {
 };
 
 export const outdexUi = {
-  en: { backToApp: "Back to Outdex: App Blocker Quests", privacy: "Privacy Policy", terms: "Terms of Use", deleteData: "Delete your data" },
-  tr: { backToApp: "Outdex: App Blocker Quests sayfasına dön", privacy: "Gizlilik Politikası", terms: "Kullanım Koşulları", deleteData: "Verilerinizi silin" },
+  en: { backToApp: "Back to Outdex", privacy: "Privacy Policy", terms: "Terms of Use", deleteData: "Delete your data" },
+  tr: { backToApp: "Outdex sayfasına dön", privacy: "Gizlilik Politikası", terms: "Kullanım Koşulları", deleteData: "Verilerinizi silin" },
 } as const;
 
 export function outdexLegalLinks(locale: LegalLocale) {
@@ -35,7 +35,7 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "Who is responsible",
       "paragraphs": [
-        "The data controller for Outdex: App Blocker Quests (package / bundle ID com.boaapps.outdex) is Boa Apps Studio. This policy applies to the Android and iPhone apps and to these app pages. For any privacy question or request, write to contact@boaappstudio.com."
+        "The data controller for Outdex (package / bundle ID com.boaapps.outdex) is Boa Apps Studio. This policy applies to the Android and iPhone apps and to these app pages. For any privacy question or request, write to contact@boaappstudio.com."
       ]
     },
     {
@@ -55,6 +55,12 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       "paragraphs": [
         "To lock an app, Outdex needs to know when that app is on screen. With your permission, it uses Android usage access to check which app is open, and shows the lock screen on top of the apps you chose. While the lock is on, a small service keeps running and shows a notification.",
         "The names of your apps and how you use them stay on your phone. They are not sent to us, to analytics, or to anyone else. You can turn off either permission in Android settings at any time."
+      ]
+    },
+    {
+      "heading": "The break on iPhone (Shortcuts)",
+      "paragraphs": [
+        "On iPhone, Outdex does not see which apps you use. You set up an automation in Apple’s Shortcuts app, and Shortcuts opens Outdex when you open the app you chose. Outdex stores only the app you picked and whether its automation has run, on your phone. Objects in photos are recognized on the phone with Apple’s Vision framework."
       ]
     },
     {
@@ -99,7 +105,7 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "Sorumlu kim",
       "paragraphs": [
-        "Outdex: App Blocker Quests (paket / bundle kimliği com.boaapps.outdex) için veri sorumlusu Boa Apps Studio’dur. Bu politika Android ve iPhone uygulamaları ile bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için contact@boaappstudio.com adresine yazabilirsiniz."
+        "Outdex (paket / bundle kimliği com.boaapps.outdex) için veri sorumlusu Boa Apps Studio’dur. Bu politika Android ve iPhone uygulamaları ile bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için contact@boaappstudio.com adresine yazabilirsiniz."
       ]
     },
     {
@@ -119,6 +125,12 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       "paragraphs": [
         "Outdex’in bir uygulamayı kilitleyebilmesi için o uygulamanın ekranda olduğunu bilmesi gerekir. İzninizle, hangi uygulamanın açık olduğunu Android kullanım erişimiyle kontrol eder ve kilit ekranını seçtiğiniz uygulamaların üzerinde gösterir. Kilit açıkken küçük bir hizmet çalışmaya devam eder ve bir bildirim gösterir.",
         "Uygulamalarınızın adları ve onları nasıl kullandığınız telefonunuzda kalır. Bize, analitiğe veya başka birine gönderilmez. İki izni de Android ayarlarından istediğiniz zaman kapatabilirsiniz."
+      ]
+    },
+    {
+      "heading": "iPhone’da mola (Kestirmeler)",
+      "paragraphs": [
+        "iPhone’da Outdex hangi uygulamaları kullandığınızı görmez. Apple’ın Kestirmeler uygulamasında bir otomasyon kurarsınız ve seçtiğiniz uygulamayı açtığınızda Kestirmeler Outdex’i açar. Outdex yalnızca seçtiğiniz uygulamayı ve otomasyonunun çalışıp çalışmadığını telefonunuzda saklar. Fotoğraflardaki nesneler telefonda Apple’ın Vision altyapısıyla tanınır."
       ]
     },
     {
@@ -166,7 +178,8 @@ export const outdexTermsSections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "What the lock can and cannot do",
       "paragraphs": [
-        "Outdex is a tool that helps you pause before you open an app. It is not parental control or a security product, and it cannot guarantee that an app stays closed. Your phone’s settings, battery saving, or a missing permission can stop the lock. The emergency pass is always free."
+        "Outdex is a tool that helps you pause before you open an app. It is not parental control or a security product, and it cannot guarantee that an app stays closed. Your phone’s settings, battery saving, or a missing permission can stop the lock. The emergency pass is always free.",
+        "On iPhone, Outdex is a pause, not a lock. It opens through an automation that you set up in Apple’s Shortcuts app and that you can turn off at any time."
       ]
     },
     {
@@ -200,7 +213,8 @@ export const outdexTermsSections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "Kilit neyi yapabilir, neyi yapamaz",
       "paragraphs": [
-        "Outdex, bir uygulamayı açmadan önce durmanıza yardım eden bir araçtır. Ebeveyn denetimi veya güvenlik ürünü değildir ve bir uygulamanın kapalı kalacağını garanti edemez. Telefonunuzun ayarları, pil tasarrufu veya eksik bir izin kilidi durdurabilir. Acil geçiş her zaman ücretsizdir."
+        "Outdex, bir uygulamayı açmadan önce durmanıza yardım eden bir araçtır. Ebeveyn denetimi veya güvenlik ürünü değildir ve bir uygulamanın kapalı kalacağını garanti edemez. Telefonunuzun ayarları, pil tasarrufu veya eksik bir izin kilidi durdurabilir. Acil geçiş her zaman ücretsizdir.",
+        "iPhone’da Outdex bir kilit değil, moladır. Apple’ın Kestirmeler uygulamasında kurduğunuz ve istediğiniz zaman kapatabildiğiniz bir otomasyonla açılır."
       ]
     },
     {
@@ -239,7 +253,7 @@ export const outdexTermsPrivacyNote: Record<LegalLocale, string> = {
 
 export const outdexDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
   "en": {
-    "title": "Delete your data: Outdex: App Blocker Quests",
+    "title": "Delete your data: Outdex",
     "summary": "Outdex has no account and no cloud database. Your stickers and settings are only on your phone. This page explains how to delete them, and how to ask us to delete records held by our service providers.",
     "updatedLabel": "Last updated: December 27, 2026",
     "sections": [
@@ -281,7 +295,7 @@ export const outdexDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
     ]
   },
   "tr": {
-    "title": "Verilerinizi silin: Outdex: App Blocker Quests",
+    "title": "Verilerinizi silin: Outdex",
     "summary": "Outdex’te hesap ve bulut veritabanı yoktur. Çıkartmalarınız ve ayarlarınız yalnızca telefonunuzdadır. Bu sayfa onları nasıl sileceğinizi ve hizmet sağlayıcılarımızdaki kayıtların silinmesini nasıl isteyeceğinizi anlatır.",
     "updatedLabel": "Son güncelleme: 27 Aralık 2026",
     "sections": [
@@ -421,6 +435,10 @@ export const outdexTr: Partial<AppData> = {
     {
       "question": "Fotoğraflarım nereye gidiyor?",
       "answer": "Hiçbir yere. Telefonunda incelenir ve orada yalnızca çıkartma kalır."
+    },
+    {
+      "question": "iPhone’da nasıl çalışır?",
+      "answer": "iPhone’da Outdex kilitlemez, mola verdirir. Kestirmeler uygulamasında bir kez otomasyon kurarsın; seçtiğin uygulamayı açtığında önce Outdex gelir."
     },
     {
       "question": "Ücretsiz mi?",
