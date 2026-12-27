@@ -11,6 +11,17 @@
             "comment": "Walking to You letter links"
           }
         ]
+      },
+      {
+        "appIDs": [
+          "3CZZV8XUT3.com.boaapps.outdex"
+        ],
+        "components": [
+          {
+            "/": "/outdex/av",
+            "comment": "Outdex challenges"
+          }
+        ]
       }
     ]
   }
