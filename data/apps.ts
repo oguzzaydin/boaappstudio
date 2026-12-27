@@ -855,6 +855,139 @@ export const apps: AppData[] = [
     ]
   },
 
+  {
+    id: "lumpalarm",
+    name: "Dozelump: Wake Up Alarm Clock",
+    version: "1.0.0",
+    icon: "/icons/lumpalarm.png",
+    screenshots: [
+      "/screenshots/lumpalarm/en/1.webp",
+      "/screenshots/lumpalarm/en/2.webp",
+      "/screenshots/lumpalarm/en/3.webp",
+      "/screenshots/lumpalarm/en/4.webp",
+      "/screenshots/lumpalarm/en/5.webp"
+    ],
+    storeLinks: {
+      googlePlay: "#",
+      appStore: "#"
+    },
+    privacyPolicy: "/apps/lumpalarm/privacy",
+    termsUrl: "/apps/lumpalarm/terms",
+    deleteDataUrl: "/apps/lumpalarm/delete-data",
+    packageName: "com.boaapps.lumpalarm",
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "ANDROID, IOS",
+    ogImage: "/og/lumpalarm.jpg",
+    ogImageWidth: 1024,
+    ogImageHeight: 500,
+    locales: [
+      "en",
+      "tr"
+    ],
+    tagline: "Don’t get up for an alarm. Get up for Lump.",
+    description: "Dozelump is an alarm clock with a sleepy creature in it. Wake it in the morning and it tells you what it dreamed. The dream is yours to keep.",
+    screenshotAlts: [
+      "The alarm rings and the creature is still asleep.",
+      "Calling out to wake the creature.",
+      "The creature woke up and tells its dream.",
+      "Album with collected dreams.",
+      "Good night screen with the time until the alarm."
+    ],
+    monetization: "Free • optional Plus",
+    monetizationNote: "The app is free, with unlimited alarms, all dreams, and no ads. Optional Dozelump Plus adds four creatures, four room themes, and the choice of how to wake them.",
+    features: [
+      "As many alarms as you like",
+      "Rings when the phone is on silent",
+      "Wake the creature by calling, tickling, shaking, walking, or morning light",
+      "60 short, strange dreams to collect",
+      "Snooze and the dream fades; finish it the next morning",
+      "A free “turn it off” button, always there",
+      "A look at your wake-up times of the week",
+      "No account and no ads"
+    ],
+    lastUpdated: "December 27, 2026",
+    collectionLimits: "Alarms, wake-up times, dreams, and settings stay on your phone and are not sent to Boa Apps Studio. There is no account and no server. Sound and camera are used only while you wake the creature and are never recorded. The app does not request your location or contacts.",
+    dataUsageNote: "Your alarms and dreams stay on your phone, and there is no account. Google Firebase is used for usage statistics and crash reports only if you agree, and RevenueCat validates Plus.",
+    advertisingIntro: "Dozelump has no ads. If you agree, we use the Google services below to improve the app. Your alarm times, sound, and camera are not sent to them.",
+    advertisingServices: [],
+    analyticsServices: [
+      {
+        name: "Google Firebase Analytics",
+        description: "Off until you agree. Processes which features are used, technical details such as device type and country, and a random installation ID."
+      },
+      {
+        name: "Google Firebase Crashlytics",
+        description: "Off until you agree. If the app crashes, processes the crash log, device state, and an installation ID."
+      }
+    ],
+    childrenPrivacyNote: "Dozelump is not directed at children under 13, and we do not knowingly collect personal data from them. If you believe a child has given us personal data, contact us and we will help delete it. We do not sell personal data.",
+    privacyHighlights: [
+      {
+        icon: "Smartphone",
+        title: "Nothing Is Recorded",
+        description: "Sound, camera, and movement are used on the phone, only while you wake the creature.",
+        color: "emerald"
+      },
+      {
+        icon: "Shield",
+        title: "No Account Required",
+        description: "There is nothing to sign up for.",
+        color: "blue"
+      },
+      {
+        icon: "Lock",
+        title: "Off Until You Say Yes",
+        description: "Usage statistics and crash reports start only if you agree.",
+        color: "purple"
+      }
+    ],
+    dataCollection: [
+      {
+        icon: "Smartphone",
+        title: "Data on your phone",
+        description: "Alarms, wake-up times, dreams, and settings are stored only on your phone."
+      },
+      {
+        icon: "BarChart",
+        title: "Usage statistics",
+        description: "Only if you agree, Google Firebase Analytics processes feature usage and an installation ID. You can turn it off in Settings."
+      },
+      {
+        icon: "Bug",
+        title: "Crash reports",
+        description: "Only if you agree, Google Firebase Crashlytics processes crash logs."
+      },
+      {
+        icon: "Database",
+        title: "Purchases",
+        description: "Plus is processed by Google Play or Apple and validated by RevenueCat with a random ID. Your card details never reach us."
+      }
+    ],
+    ogImageAlt: "A sleeping green creature under a blanket and the words Wake Lump. Keep its dream.",
+    faqs: [
+      {
+        question: "What if I can’t wake the creature right now?",
+        answer: "Tap “I can’t right now, turn it off”. The alarm stops at once, always for free."
+      },
+      {
+        question: "Does it ring on silent?",
+        answer: "Yes, when it has the alarm permission. Use “Test the alarm now” in Settings to hear it on your phone."
+      },
+      {
+        question: "Is my voice recorded?",
+        answer: "No. The phone only measures how loud it is while you call out. Nothing is saved or sent."
+      },
+      {
+        question: "Which phones does it run on?",
+        answer: "Android 8 or newer, and iPhones with iOS 26 or newer."
+      },
+      {
+        question: "Is it free?",
+        answer: "Yes. Unlimited alarms and all 60 dreams are free and without ads. Optional Plus adds more creatures and themes."
+      }
+    ]
+  },
+
   // {
   //   id: "fake-low-battery",
   //   name: "Fake Low Battery",
