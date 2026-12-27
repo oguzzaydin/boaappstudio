@@ -2,7 +2,7 @@ import type { AppData } from "./apps";
 import type { LegalBlock, LegalDoc, LegalLocale } from "./rollbye-legal";
 
 export const OUTDEX_APP_ID = "outdex";
-export const OUTDEX_UPDATED = "2026-12-27";
+export const OUTDEX_UPDATED = "2026-12-28";
 
 export const outdexLegalPaths = {
   app: "/apps/outdex",
@@ -12,8 +12,8 @@ export const outdexLegalPaths = {
 } as const;
 
 export const outdexLastUpdated: Record<LegalLocale, string> = {
-  en: "December 27, 2026",
-  tr: "27 Aralık 2026",
+  en: "December 28, 2026",
+  tr: "28 Aralık 2026",
 };
 
 export const outdexUi = {
@@ -79,7 +79,7 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       "heading": "Usage statistics and crash logs",
       "paragraphs": [
         "Google Firebase Analytics processes which screens and features are used, technical details such as device type and country, and a random ID of the app installation. Photos, stickers and the names of your apps are never included. In the European Economic Area, the United Kingdom, and Switzerland it stays off until you agree. Everywhere, you can turn it off in Settings.",
-        "Crash reports work separately from usage statistics. Each time the app starts, in every country and also before you have answered the question about usage statistics, Firebase contacts Google. It creates a random installation ID, loads the settings for crash reports, and may send technical data about the start, such as app version and device type. If the app crashes, Google Firebase Crashlytics processes the crash log, device state, and that installation ID so we can fix the problem."
+        "Google Firebase Crashlytics processes the crash log, device state, and a random installation ID if the app crashes, so we can fix the problem. From version 1.0.1, crash reports follow the same choice as usage statistics: in the European Economic Area, the United Kingdom, and Switzerland, Firebase does not start and does not contact Google until you agree. In other countries, Firebase starts with the app unless you have turned this off in Settings. When it starts, it creates the installation ID, loads the settings for crash reports, and may send technical data about the start, such as app version and device type. Version 1.0.0 contacted Google at every start, in every country and before you answered. To change that, please update the app."
       ]
     },
     {
@@ -149,7 +149,7 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       "heading": "Kullanım istatistikleri ve çökme kayıtları",
       "paragraphs": [
         "Google Firebase Analytics; hangi ekranların ve özelliklerin kullanıldığını, cihaz türü ve ülke gibi teknik bilgileri ve uygulama kurulumuna ait rastgele bir kimliği işler. Fotoğraflar, çıkartmalar ve uygulamalarınızın adları hiçbir zaman dahil edilmez. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’de siz kabul edene kadar kapalı kalır. Her yerde Ayarlar’dan kapatabilirsiniz.",
-        "Çökme kayıtları kullanım istatistiklerinden ayrı çalışır. Uygulama her açıldığında Firebase, bütün ülkelerde ve siz kullanım istatistikleri sorusunu yanıtlamadan önce de Google’a bağlanır. Rastgele bir kurulum kimliği oluşturur, çökme kaydı ayarlarını alır ve uygulama sürümü ile cihaz türü gibi açılışa ait teknik verileri gönderebilir. Uygulama çökerse Google Firebase Crashlytics, sorunu düzeltebilmemiz için çökme kaydını, cihaz durumunu ve bu kurulum kimliğini işler."
+        "Uygulama çökerse Google Firebase Crashlytics, sorunu düzeltebilmemiz için çökme kaydını, cihaz durumunu ve rastgele bir kurulum kimliğini işler. 1.0.1 sürümünden itibaren çökme kayıtları kullanım istatistikleriyle aynı tercihe bağlıdır: Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’de siz kabul edene kadar Firebase başlamaz ve Google’a bağlanmaz. Diğer ülkelerde, Ayarlar’dan kapatmadıysanız Firebase uygulamayla birlikte başlar. Başladığında kurulum kimliğini oluşturur, çökme kaydı ayarlarını alır ve uygulama sürümü ile cihaz türü gibi açılışa ait teknik verileri gönderebilir. 1.0.0 sürümü ise her açılışta, bütün ülkelerde ve siz soruyu yanıtlamadan önce Google’a bağlanıyordu. Bunu değiştirmek için lütfen uygulamayı güncelleyin."
       ]
     },
     {
@@ -255,7 +255,7 @@ export const outdexDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
   "en": {
     "title": "Delete your data: Outdex",
     "summary": "Outdex has no account and no cloud database. Your stickers and settings are only on your phone. This page explains how to delete them, and how to ask us to delete records held by our service providers.",
-    "updatedLabel": "Last updated: December 27, 2026",
+    "updatedLabel": "Last updated: December 28, 2026",
     "sections": [
       {
         "heading": "1. There is no account to delete",
@@ -276,7 +276,7 @@ export const outdexDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
       {
         "heading": "3. Usage statistics and crash logs",
         "paragraphs": [
-          "Turn off “Share anonymous usage data” in Settings to stop usage statistics. These records are linked only to a random installation ID, not to your name. Uninstalling the app removes that ID from your phone. To ask about deleting existing records, use the email address below."
+          "Turn off “Share anonymous usage data” in Settings to stop usage statistics and, from version 1.0.1, crash reports. These records are linked only to a random installation ID, not to your name. Uninstalling the app removes that ID from your phone. To ask about deleting existing records, use the email address below."
         ]
       },
       {
@@ -297,7 +297,7 @@ export const outdexDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
   "tr": {
     "title": "Verilerinizi silin: Outdex",
     "summary": "Outdex’te hesap ve bulut veritabanı yoktur. Çıkartmalarınız ve ayarlarınız yalnızca telefonunuzdadır. Bu sayfa onları nasıl sileceğinizi ve hizmet sağlayıcılarımızdaki kayıtların silinmesini nasıl isteyeceğinizi anlatır.",
-    "updatedLabel": "Son güncelleme: 27 Aralık 2026",
+    "updatedLabel": "Son güncelleme: 28 Aralık 2026",
     "sections": [
       {
         "heading": "1. Silinecek bir hesap yok",
@@ -318,7 +318,7 @@ export const outdexDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
       {
         "heading": "3. Kullanım istatistikleri ve çökme kayıtları",
         "paragraphs": [
-          "Kullanım istatistiklerini durdurmak için Ayarlar’da “Anonim kullanım verisi paylaş” seçeneğini kapatın. Bu kayıtlar adınıza değil, yalnızca rastgele bir kurulum kimliğine bağlıdır. Uygulamayı kaldırmak bu kimliği telefonunuzdan siler. Var olan kayıtların silinmesini sormak için aşağıdaki e-posta adresini kullanın."
+          "Kullanım istatistiklerini ve 1.0.1 sürümünden itibaren çökme kayıtlarını durdurmak için Ayarlar’da “Anonim kullanım verisi paylaş” seçeneğini kapatın. Bu kayıtlar adınıza değil, yalnızca rastgele bir kurulum kimliğine bağlıdır. Uygulamayı kaldırmak bu kimliği telefonunuzdan siler. Var olan kayıtların silinmesini sormak için aşağıdaki e-posta adresini kullanın."
         ]
       },
       {
@@ -360,7 +360,7 @@ export const outdexTr: Partial<AppData> = {
     "İnternetsiz çalışır; fotoğrafların telefonundan çıkmaz",
     "Hesap ve reklam yok"
   ],
-  "lastUpdated": "27 Aralık 2026",
+  "lastUpdated": "28 Aralık 2026",
   "collectionLimits": "Fotoğraflar, çıkartmalar, uygulamalarınızın adları ve ayarlar telefonunuzda kalır ve Boa Apps Studio’ya gönderilmez. Hesap ve sunucu yoktur. Uygulama konum, rehber, mikrofon veya fotoğraf arşivi erişimi istemez.",
   "dataUsageNote": "Fotoğrafların ve çıkartmaların telefonunda kalır; hesap yoktur. Kullanım istatistikleri ve çökme kayıtları için Google Firebase, nesneleri telefonda tanımak için Google ML Kit, Plus doğrulaması için RevenueCat kullanılır.",
   "advertisingIntro": "Outdex’te reklam yoktur. Uygulamayı geliştirmek ve nesneleri telefonda tanımak için aşağıdaki Google hizmetlerini kullanırız. Fotoğraflar ve uygulamalarınızın adları bu hizmetlere gönderilmez.",
@@ -372,7 +372,7 @@ export const outdexTr: Partial<AppData> = {
     },
     {
       "name": "Google Firebase Crashlytics",
-      "description": "Uygulama çökerse çökme kaydını, cihaz durumunu ve bir kurulum kimliğini işler."
+      "description": "Uygulama çökerse çökme kaydını, cihaz durumunu ve bir kurulum kimliğini işler. 1.0.1 sürümünden itibaren Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’de siz kabul etmeden çalışmaz."
     },
     {
       "name": "Google ML Kit (Android)",

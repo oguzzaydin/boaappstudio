@@ -768,7 +768,7 @@ export const apps: AppData[] = [
       "Works offline; photos never leave your phone",
       "No account and no ads"
     ],
-    lastUpdated: "December 27, 2026",
+    lastUpdated: "December 28, 2026",
     collectionLimits: "Photos, stickers, the names of your apps, and settings stay on your phone and are not sent to Boa Apps Studio. There is no account and no server. The app does not request access to your location, contacts, microphone, or photo library.",
     dataUsageNote: "Your photos and stickers stay on your phone, and there is no account. Google Firebase is used for usage statistics and crash logs, Google ML Kit recognises things on the phone, and RevenueCat validates Plus.",
     advertisingIntro: "Outdex has no ads. We use the Google services below to improve the app and to recognise things on your phone. Photos and the names of your apps are not sent to them.",
@@ -780,7 +780,7 @@ export const apps: AppData[] = [
       },
       {
         name: "Google Firebase Crashlytics",
-        description: "If the app crashes, processes the crash log, device state, and an installation ID."
+        description: "If the app crashes, processes the crash log, device state, and an installation ID. From version 1.0.1, it does not run in the European Economic Area, the United Kingdom, or Switzerland until you agree."
       },
       {
         name: "Google ML Kit (Android)",
