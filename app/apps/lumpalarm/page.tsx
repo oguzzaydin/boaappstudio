@@ -14,7 +14,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
     const locale = parseLegalLocale((await searchParams).lang);
     const base = apps.find((app) => app.id === DOZELUMP_APP_ID);
     if (!base) {
-        return { title: "Dozelump: Wake Up Alarm Clock" };
+        return { title: "Dozelump: Cute Alarm Clock" };
     }
     const app = applyAppLocale(base, locale);
     return pageMetadata({

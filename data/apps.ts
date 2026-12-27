@@ -857,7 +857,7 @@ export const apps: AppData[] = [
 
   {
     id: "lumpalarm",
-    name: "Dozelump: Wake Up Alarm Clock",
+    name: "Dozelump: Cute Alarm Clock",
     version: "1.0.0",
     icon: "/icons/lumpalarm.png",
     screenshots: [
