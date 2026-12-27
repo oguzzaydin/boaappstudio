@@ -1,7 +1,7 @@
 # 01 Mesaj atmadım: paylaşım metinleri
 
 Yalnızca Google Play söylenir. iPhone sürümü henüz yayında değil.
-"Play'de Sana Yürüyorum diye ara" yazılmaz, link ya da "Walking to You" adı verilir.
+27 Aralık 2026'dan beri Play sayfası 85 dilde yayında. Türkçe yeni paylaşımlarda "Google Play'de Sana Yürüyorum diye arat" denir, "Walking to You" adı yazılmaz. İngilizcede ad "Walking to You" kalır.
 
 ## Türkçe video (sana-yuruyorum-01-tr.mp4)
 
@@ -66,3 +66,9 @@ Write someone a letter and your steps carry it to their door. Who would you walk
 
 Free on Google Play:
 https://play.google.com/store/apps/details?id=com.boaapps.sanayuruyorum&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dvideo01_en
+
+## Yayınlanan gönderiler (Türkçe, 27 Aralık 2026 gecesi)
+- X: https://x.com/boaappstudio/status/2136943554907758772
+- YouTube: https://www.youtube.com/shorts/Zsk9wQ7pqUo
+- Instagram: https://www.instagram.com/reel/DhbXp4YM5Uw/
+- TikTok: https://www.tiktok.com/@boaappstudio/video/7723735972382346514
