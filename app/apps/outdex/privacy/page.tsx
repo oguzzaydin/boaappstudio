@@ -16,12 +16,12 @@ type PageProps = {
 
 const meta = {
     en: {
-        title: "Privacy Policy: Outdex: App Blocker Quests",
+        title: "Privacy Policy: Outdex",
         description:
             "How Outdex handles data: no account, no ads, photos and app names stay on your phone, usage statistics you can turn off, and optional Plus purchases.",
     },
     tr: {
-        title: "Gizlilik Politikası: Outdex: App Blocker Quests",
+        title: "Gizlilik Politikası: Outdex",
         description:
             "Outdex verileri nasıl işler: hesap ve reklam yok, fotoğraflar ve uygulama adları telefonda kalır, kapatılabilen kullanım istatistikleri ve isteğe bağlı Plus.",
     },
