@@ -12,5 +12,20 @@
         "16:4B:3D:86:68:E7:41:FD:15:25:BF:51:BD:F3:3C:0C:8C:F6:B8:90:C9:BD:37:55:2B:FB:26:B3:30:B9:12:12"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.boaapps.outdex",
+      "sha256_cert_fingerprints": [
+        "C8:30:EB:CB:FA:B4:7C:BE:75:34:41:F3:FC:33:E4:65:BC:E5:89:E5:28:49:AA:B2:98:4E:1D:1B:2C:E3:4D:BE",
+        "B0:0F:22:07:31:C0:BE:A8:AB:9E:36:FE:85:AD:1B:CA:CD:50:C9:AE:67:85:DE:BC:38:8F:BE:9F:43:14:49:E5",
+        "A0:06:8F:81:26:CC:8D:06:65:56:02:D1:A6:53:62:C3:06:B4:8A:EA:5B:83:3A:F7:48:4A:8E:22:F1:46:32:F3",
+        "62:8A:D8:7C:D2:52:64:49:D3:59:74:7C:4A:B3:7F:10:73:EC:65:0D:66:98:4C:38:76:08:35:F1:44:71:7F:A6"
+      ]
+    }
   }
 ]

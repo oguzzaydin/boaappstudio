@@ -33,6 +33,15 @@ const nextConfig: NextConfig = {
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
+      {
+        // The quest and the time are in the URL fragment.
+        source: "/outdex/av",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "no-cache" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
     ];
   },
   async rewrites() {
@@ -43,6 +52,8 @@ const nextConfig: NextConfig = {
           source: "/apps/sanayuruyorum/yol",
           destination: "/apps/sanayuruyorum/yol.html",
         },
+        // Outdex challenges, for the same reason a static file.
+        { source: "/outdex/av", destination: "/outdex/av.html" },
       ],
       afterFiles: [],
       fallback: [],
