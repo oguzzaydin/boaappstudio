@@ -1,5 +1,5 @@
 import FAQ from "@/components/FAQ";
-import HomeStage from "@/components/HomeStage";
+import HomePhone from "@/components/HomePhone";
 import JsonLd from "@/components/JsonLd";
 import NeedList from "@/components/NeedList";
 import { appTheme, appWords, hasLink, priceLine } from "@/data/app-themes";
@@ -43,11 +43,11 @@ export default async function Home({ searchParams }: PageProps) {
 
   return (
     <div lang={locale}>
-      <HomeStage key={locale} apps={stageApps} locale={locale} copy={copy} />
+      <HomePhone key={locale} apps={stageApps} locale={locale} copy={copy} />
 
-      <section id="apps" className="pt-18 lg:pt-28">
-        <h2 className="shell display-md pb-9 lg:pb-12">{copy.needsTitle}</h2>
-        <NeedList items={needItems} more={copy.more} coming={copy.coming} locale={locale} />
+      <section id="apps" className="shell section-y">
+        <h2 className="display-md mb-9 lg:mb-14">{copy.needsTitle}</h2>
+        <NeedList items={needItems} coming={copy.coming} locale={locale} />
       </section>
 
       <section id="faq" className="bg-ground">

@@ -14,8 +14,8 @@ export default function Navbar({ colors }: NavbarProps) {
   const [section, id] = usePathname().split("/").filter(Boolean);
   const color = (section === "apps" && id && colors[id]) || {
     // The home page stage sets these while an app is open on its phone.
-    bg: section ? "var(--color-ground)" : "var(--stage-bg, var(--color-boa))",
-    fg: section ? "var(--color-ink)" : "var(--stage-fg, #ffffff)",
+    bg: "var(--stage-bg, var(--color-ground))",
+    fg: "var(--stage-fg, var(--color-ink))",
   };
 
   return (
