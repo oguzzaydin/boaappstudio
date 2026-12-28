@@ -1137,7 +1137,7 @@ export const apps: AppData[] = [
       "The books finished in 2026 lying in a stack, with its height."
     ],
     storeLinks: {
-      googlePlay: "#",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.boaapps.ciltara",
       appStore: "#"
     },
     monetization: "Free • optional package",
@@ -1176,7 +1176,7 @@ export const apps: AppData[] = [
       },
       {
         question: "Is there an iPhone version?",
-        answer: "Not yet, but it is planned. Ciltara comes to Google Play first, for phones with Android 7 or newer."
+        answer: "Not yet, but it is planned. Ciltara is on Google Play today, for phones with Android 7 or newer."
       },
       {
         question: "Is it free?",
