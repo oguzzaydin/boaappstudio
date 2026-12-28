@@ -21,7 +21,7 @@ const order = Object.keys(layouts);
 
 const shotClass = {
   wide: "lg:absolute lg:right-9 lg:top-14 lg:m-0 lg:w-[280px]",
-  narrow: "lg:absolute lg:right-8 lg:top-24 lg:m-0 lg:w-[190px]",
+  narrow: "lg:absolute lg:-bottom-8 lg:right-8 lg:m-0 lg:w-[190px]",
   tall: "",
 };
 const copyClass = {

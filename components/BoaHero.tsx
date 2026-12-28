@@ -6,41 +6,41 @@ import { apps } from "@/data/apps";
 type Point = [number, number];
 
 /** Order along the body, from the tail to the head. Up to seven apps fit. */
-const order = ["fakeincomingcall", "rollbye", "cengel-bulmaca", "sanayuruyorum", "kasetro", "outdex", "lumpalarm"];
+const order = ["fakeincomingcall", "rollbye", "cengel-bulmaca", "kasetro", "sanayuruyorum", "outdex", "lumpalarm"];
 
 const GREEN = "#0b5d43";
 const SPOT = "#6fcb97";
 
+/** One slim row, so the apps below are visible without scrolling far. */
 const desktop = {
   width: 1440,
-  height: 570,
-  body: "M-60 130H1310A150 150 0 0 1 1310 430H300",
-  bodyWidth: 86,
-  points: [[210, 130], [527, 130], [843, 130], [1160, 130], [1130, 430], [813, 430], [496, 430]] as Point[],
-  spots: [[24, 130], [368, 130], [685, 130], [1001, 130], [971, 430], [654, 430]] as Point[],
-  turn: "M1318 130A150 150 0 0 1 1318 430",
-  scale: 1,
-  head: "translate(300 430)",
-  icon: 136,
+  height: 160,
+  body: "M-60 64H1256",
+  bodyWidth: 48,
+  points: [[174, 64], [342, 64], [510, 64], [678, 64], [846, 64], [1014, 64], [1182, 64]] as Point[],
+  spots: [[50, 64], [72, 64], [258, 64], [426, 64], [594, 64], [762, 64], [930, 64], [1098, 64]] as Point[],
+  scale: 0.56,
+  // The drawing looks left. The minus turns it to the right, where the body ends.
+  head: "translate(1256 64) scale(-0.6 0.6)",
+  icon: 76,
   className: "hidden md:block",
-  labelClass: "mt-[clamp(20px,2.4vw,34px)] text-[clamp(14px,1.25vw,18px)]",
-  sizes: "10vw",
+  labelClass: "mt-[1.7vw] text-[clamp(12px,1.4vw,18px)]",
+  sizes: "6vw",
 };
 
 const phone = {
   width: 390,
-  height: 870,
-  body: "M-60 110H311A110 110 0 0 1 311 330H79A110 110 0 0 0 79 550H311A110 110 0 0 1 311 770H120",
-  bodyWidth: 55,
-  points: [[80, 110], [225, 110], [310, 330], [165, 330], [80, 550], [225, 550], [225, 770]] as Point[],
+  height: 366,
+  body: "M-60 48H311A62 62 0 0 1 311 172H79A62 62 0 0 0 79 296H268",
+  bodyWidth: 36,
+  points: [[66, 48], [160, 48], [253, 48], [250, 172], [140, 172], [130, 296], [226, 296]] as Point[],
   spots: [] as Point[],
-  turn: null,
-  scale: 0.64,
-  head: "translate(130 770) scale(0.64)",
-  icon: 88,
+  scale: 0.42,
+  head: "translate(268 296) scale(-0.45 0.45)",
+  icon: 60,
   className: "md:hidden",
-  labelClass: "mt-4 text-sm",
-  sizes: "23vw",
+  labelClass: "mt-[4vw] text-[clamp(12px,3.6vw,14px)]",
+  sizes: "16vw",
 };
 
 /** The body around a swallowed app, centred on 0,0. */
@@ -66,12 +66,9 @@ function Boa({ layout }: { layout: typeof desktop | typeof phone }) {
             transform={`translate(${layout.points[index].join(" ")}) scale(${layout.scale})`}
           />
         ))}
-        {layout.spots.map(([x, y]) =>
-          [-34, 0, 34].map((dx) => <circle key={`${x}-${y}-${dx}`} cx={x + dx} cy={y} r="8" fill={SPOT} />)
-        )}
-        {layout.turn ? (
-          <path d={layout.turn} fill="none" stroke={SPOT} strokeWidth="16" strokeLinecap="round" strokeDasharray="0 36" />
-        ) : null}
+        {layout.spots.map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="5" fill={SPOT} />
+        ))}
         <g transform={layout.head}>
           <path
             d="M-128 8H-196M-196 8L-222 -12M-196 8L-222 28"

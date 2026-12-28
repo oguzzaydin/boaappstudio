@@ -72,6 +72,6 @@ Derleme, tip kontrolü ve lint temiz, `npm test` 8/8 geçti, adres karşılaşt�
 
 - Türkçe sayfalarda Google Play rozetinin görseli İngilizce
 - Ana sayfa, `/apps` ve destek sayfası yalnızca İngilizce
-- Boa çizimine en fazla 7 uygulama sığıyor. Sekizinci için `BoaHero.tsx` içindeki `order` ve noktalar genişletilmeli
+- Boa çizimine en fazla 7 uygulama sığıyor. Sekizinci için `BoaHero.tsx` içindeki `order` ve `points` genişletilmeli
 - Kasetro'nun Google Play linki yok (`data/apps.ts`), sayfada "Coming to Google Play" yazıyor
 - Canlı sitede art arda istek atınca Vercel 403 güvenlik sayfası çıktı, aralıklı üç istek 200 döndü. Arama botlarının erişimi test edilmedi

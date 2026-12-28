@@ -41,7 +41,7 @@ export default function SupportPage() {
                                 <h3 className="font-display text-2xl font-bold leading-tight">{appTheme(app.id).shortName || app.name}</h3>
                                 <p className="flex flex-wrap gap-x-5 font-semibold">
                                     <Link href={app.supportPageUrl ?? `/apps/${app.id}#faq`} className="py-1.5 underline underline-offset-4">
-                                        {app.supportPageUrl ? "Support page" : "Questions"}
+                                        {app.supportPageUrl ? "Support" : "Questions"}
                                     </Link>
                                     <Link href={app.privacyPolicy} className="py-1.5 underline underline-offset-4">
                                         Privacy

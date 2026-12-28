@@ -196,7 +196,7 @@ export default function AppPrivacyPolicy({
             <div className="border-b-2 border-ink/10">
                 <div className={"shell py-4" + (showLocaleSwitch ? " flex items-center justify-between gap-4" : "")}>
                     <Link href={appHref} className="inline-flex items-center text-sm font-semibold text-ink/75 hover:underline hover:underline-offset-4">
-                        <ArrowLeft className="mr-2 h-4 w-4" /> {t.back(app.name)}
+                        <ArrowLeft className="mr-2 h-4 w-4 shrink-0" /> {t.back(app.name)}
                     </Link>
                     {showLocaleSwitch ? <LocaleSwitch path={canonicalPath} locale={locale} /> : null}
                 </div>

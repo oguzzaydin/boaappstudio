@@ -85,7 +85,7 @@ export default function AppLegalArticle({
                         href={localeHref(`/apps/${app.id}`, locale)}
                         className="inline-flex items-center text-sm font-semibold text-ink/75 hover:underline hover:underline-offset-4"
                     >
-                        <ArrowLeft className="mr-2 h-4 w-4" /> {backLabel ?? labels.backToApp}
+                        <ArrowLeft className="mr-2 h-4 w-4 shrink-0" /> {backLabel ?? labels.backToApp}
                     </Link>
                     <LocaleSwitch path={path} locale={locale} />
                 </div>
