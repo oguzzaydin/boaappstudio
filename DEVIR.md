@@ -1,0 +1,77 @@
+# Devir notu: yeni site (28 Aralık 2026)
+
+Bu iş artık "boa app studio app idea" projesinde sürüyor. Dal: `claude/keen-edison-w76sdn`.
+`main`'e birleştirilmedi, pull request açılmadı, canlıya çıkmadı.
+
+## Değişmez kural
+
+Yayındaki adresler değişmez, çünkü mağazalar bu sayfalara link veriyor. `?lang=tr` adresleri ve yönlendirmeler de buna dahil.
+
+## Biten
+
+- Ana sayfa, `/apps`, 7 uygulama sayfası (İngilizce ve Türkçe), destek sayfası
+- Gizlilik, koşullar, veri silme ve çerez sayfalarının görünümü. Metinleri aynı kaldı, yalnızca dil düğmesi "EN / TR" yerine "English / Türkçe" oldu
+- A ikonu: `public/icon.svg`, `logo.png`, `logo-wordmark.webp`, favicon'lar, `apple-touch-icon.png`, `android-chrome-*`, `og-image.jpg`
+- SEO: Türkçe sayfalara kendi canonical adresi ve hreflang, iki dilli site haritası, düzeltilmiş JSON-LD (`lib/seo.ts`)
+- AEO: `/llms.txt` uygulama verisinden üretiliyor (`app/llms.txt/route.ts`), SSS yanıtları bütün uygulamalar için doğru (`data/faq.ts`)
+- `.agent/rules/development.md` yeni tasarıma göre güncellendi
+
+Yarım kalan sayfa yok.
+
+## Tasarım kararları
+
+- Kullanıcı tasarımı Claude Design'da onayladı ve A ikonunu seçti: https://claude.ai/artifact/CKHSQPt5Qx62zcrT7wZC75
+- Fikir: "Seven apps. One hungry boa." Boa, uygulama ikonlarını yutmuş. Çizim `components/BoaHero.tsx`, ikon `components/BoaMark.tsx`
+- Her uygulamanın renkleri, kısa adı ve üç adımı `data/app-themes.ts` içinde. Yeni uygulama buraya da eklenmeli
+- Başlıklar Gabarito, metin Onest. Stüdyo renkleri `app/globals.css` içinde
+
+## main ile durum
+
+Dal `0c6f787` üzerinden açıldı. PR 27 (Kasetro sayfaları) ve PR 28 (mağaza linkleri) dalda var.
+PR 29 (reklam bilgisi) ve PR 30 (Kasetro'nun Türkçe ekran görüntüleri) yok. Birleştirirken iki çakışma çıkıyor:
+
+- `data/faq.ts`: iki taraf da "her uygulamada reklam yok" düzeltmesini yaptı. Bu daldaki sürüm yeni SSS'nin tamamı
+- `public/llms.txt`: main'de düzeltildi, bu dalda silindi. Geri gelmemeli, yerini `app/llms.txt/route.ts` aldı
+
+PR 30'un görselleri çakışmıyor.
+
+## 92 referans adresi
+
+`docs/devir/eski-site-92-adres.json`: yeniden tasarımdan önceki kodun (`0c6f787`) yerel derlemesinden alındı, canlı siteden değil.
+Her adresin durum kodu, yönlendirmesi, başlığı, linkleri, bölüm kimlikleri ve metni var: 81 adres 200, 9 adres 308, 2 adres bilerek 404.
+
+Yeniden karşılaştırmak için:
+
+```bash
+npx next build
+npx next start -p 3111
+```
+
+Sonra ikinci bir terminalde:
+
+```bash
+node docs/devir/tara.mjs yeni.json 3111
+node docs/devir/karsilastir.mjs docs/devir/eski-site-92-adres.json yeni.json
+```
+
+`BAD 0` beklenir. `TEXT` satırlarında yalnızca EN/TR düğmesinin değişen yazısı görünmeli.
+
+## Son kontroller
+
+Derleme, tip kontrolü ve lint temiz, `npm test` 8/8 geçti, adres karşılaştırması `BAD 0`.
+70 sayfa 320 ve 360 piksel genişlikte denendi, yana taşan yok.
+
+## Kalan işler
+
+1. `main`'i dala al, iki çakışmayı çöz, kontrolleri ve adres karşılaştırmasını yeniden çalıştır
+2. Kullanıcı "How it works / Nasıl çalışır?" adımlarını okusun (`data/app-themes.ts`). Uygulama verisinden yazıldı, kullanıcı henüz onaylamadı
+3. Kullanıcının onayıyla birleştir ve yayınla
+4. Yayından sonra mağazalardaki linkleri canlıda dene ve site haritasını Search Console'da kontrol et
+
+## Bilinen eksikler
+
+- Türkçe sayfalarda Google Play rozetinin görseli İngilizce
+- Ana sayfa, `/apps` ve destek sayfası yalnızca İngilizce
+- Boa çizimine en fazla 7 uygulama sığıyor. Sekizinci için `BoaHero.tsx` içindeki `order` ve noktalar genişletilmeli
+- Kasetro'nun Google Play linki yok (`data/apps.ts`), sayfada "Coming to Google Play" yazıyor
+- Canlı sitede art arda istek atınca Vercel 403 güvenlik sayfası çıktı, aralıklı üç istek 200 döndü. Arama botlarının erişimi test edilmedi
