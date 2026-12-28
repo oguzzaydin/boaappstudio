@@ -419,6 +419,86 @@ function Kasetro({ locale, step, setStep }: DemoProps) {
   );
 }
 
+/** The books on the demo shelf. The app misses the third one, so there is something to add. */
+const SPINES = [
+  { width: 202, height: 1350, en: "Martin Eden", tr: "Martin Eden" },
+  { width: 345, height: 1500, en: "Les Misérables", tr: "Sefiller" },
+  { width: 120, height: 1200, en: "The Metamorphosis", tr: "Dönüşüm" },
+  { width: 211, height: 1320, en: "Emma", tr: "Emma" },
+  { width: 256, height: 1425, en: "Dracula", tr: "Drakula" },
+  { width: 164, height: 1260, en: "Treasure Island", tr: "Hazine Adası" },
+  { width: 187, height: 1335, en: "Frankenstein", tr: "Frankenstein" },
+];
+const MISSED = 2;
+const AUTHORS = [{ name: "Kafka", book: 2 }, { name: "Austen", book: 3 }, { name: "Orwell", book: -1 }];
+
+function Ciltara({ locale, step, setStep }: DemoProps) {
+  const tr = locale === "tr";
+  const [added, setAdded] = useState(false);
+  const [asked, setAsked] = useState<(typeof AUTHORS)[number] | null>(null);
+  const found = step === 2 ? (asked?.book ?? null) : null;
+  const shelf = (
+    <div className="flex items-end justify-center gap-0.5 border-b-[10px] border-[#c69a66]">
+      {SPINES.map(({ width, height, ...title }, index) => {
+        const outlined = step === 1 && (index !== MISSED || added);
+        const picture = <Image src={`/shops/ciltara/spine-${index + 1}-${locale}.webp`} alt="" width={width} height={height} sizes="60px" className="block w-full" />;
+        const look: CSSProperties = {
+          width: width * 0.152,
+          outline: outlined ? "2px solid #ffc82e" : undefined,
+          outlineOffset: -1,
+          opacity: found === null || found === index ? 1 : 0.3,
+          transform: found === index ? "translateY(-14px)" : undefined,
+        };
+        return step === 1 && index === MISSED && !added ? (
+          <button key={index} type="button" onClick={() => setAdded(true)} aria-label={tr ? `${title.tr} kitabını ekle` : `Add ${title.en}`} className="relative shrink-0" style={look}>
+            {picture}
+            <span className="absolute -top-11 left-1/2 grid h-10 w-10 -translate-x-1/2 place-items-center rounded-full bg-[#ffc82e] text-2xl font-extrabold leading-none text-[#12302b]" aria-hidden="true">+</span>
+          </button>
+        ) : (
+          <span key={index} className="shrink-0 transition-[transform,opacity] duration-300" style={look}>{picture}</span>
+        );
+      })}
+    </div>
+  );
+  if (step === 0) {
+    return (
+      <Screen bg="#e9dfcc" fg="#12302b">
+        <Title>{tr ? "Evdeki rafın" : "Your shelf at home"}</Title>
+        <div className="my-auto">{shelf}</div>
+        <Key bg="#12302b" fg="#fff" onClick={() => { setAdded(false); setAsked(null); setStep(1); }}>{tr ? "Fotoğrafını çek" : "Take a photo"}</Key>
+      </Screen>
+    );
+  }
+  if (step === 1) {
+    return (
+      <Screen bg="#0c211d" fg="#fff">
+        <Title>{tr ? `${added ? 7 : 6} kitap bulundu` : `${added ? 7 : 6} books found`}</Title>
+        <p>{added ? (tr ? "Şimdi hepsi tamam." : "Now they are all here.") : tr ? "Birini kaçırdı. Eklemek için ona dokun." : "It missed one. Tap that book to add it."}</p>
+        <div className="my-auto">{shelf}</div>
+        <Key bg="#ffc82e" fg="#12302b" onClick={() => setStep(2)}>{tr ? "Rafa diz" : "Put them on the shelf"}</Key>
+      </Screen>
+    );
+  }
+  return (
+    <Screen bg="#c9d9d2" fg="#12302b">
+      <Title>{tr ? "Bende var mı?" : "Do I have it?"}</Title>
+      <p className="min-h-[3lh]" aria-live="polite">
+        {!asked
+          ? tr ? "Kitapçıdasın. Bir yazar seç." : "You are in a bookshop. Pick an author."
+          : asked.book < 0
+            ? tr ? `Hayır, rafında ${asked.name} yok. Alabilirsin.` : `No ${asked.name} on your shelf. You can buy one.`
+            : tr ? `Evet, ${asked.name} evde: ${SPINES[asked.book].tr}.` : `Yes, you have ${asked.name} at home: ${SPINES[asked.book].en}.`}
+      </p>
+      <div className="my-auto">{shelf}</div>
+      <div className="grid grid-cols-3 gap-1.5">
+        {AUTHORS.map((author) => (
+          <Key key={author.name} bg={asked === author ? "#ffc82e" : "#12302b"} fg={asked === author ? "#12302b" : "#fff"} className="!px-1" onClick={() => setAsked(author)}>{author.name}</Key>
+        ))}
+      </div>
+    </Screen>
+  );
+}
+
 function Lump({ mood }: { mood: number }) {
   return (
     <svg viewBox="0 0 200 180" className="block w-full" aria-hidden="true">
@@ -494,6 +574,7 @@ const demos: Record<string, (props: DemoProps) => ReactNode> = {
   outdex: Outdex,
   lumpalarm: Dozelump,
   kasetro: Kasetro,
+  ciltara: Ciltara,
 };
 
 export function hasDemo(id: string): boolean {

@@ -23,8 +23,8 @@ import { SITE_NAME, STUDIO_DESCRIPTION, TWITTER_SITE } from "@/lib/seo";
 
 const navColors = Object.fromEntries(Object.entries(appThemes).map(([id, { bg, fg }]) => [id, appPitch[id] ? { bg: "#0d2238", fg: "#fff" } : { bg, fg }]));
 
-// The [slug] pages of other apps are in English only. Ciltara has legal pages, but no app page yet.
-const bilingual = apps.filter(({ privacyPolicy }) => privacyPolicy.startsWith("/apps/")).map(({ id }) => id).concat("ciltara");
+// The [slug] pages of other apps are in English only.
+const bilingual = apps.filter(({ privacyPolicy }) => privacyPolicy.startsWith("/apps/")).map(({ id }) => id);
 
 export const viewport: Viewport = {
   themeColor: "#0d2238",

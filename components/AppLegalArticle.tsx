@@ -16,8 +16,6 @@ type AppLegalArticleProps = {
     links?: { href: string; label: string }[];
     /** Label for the back link. Defaults to the Rollbye label. */
     backLabel?: string;
-    /** Target of the back link. Defaults to the page of the app. */
-    backHref?: string;
 };
 
 function slugify(heading: string) {
@@ -83,7 +81,6 @@ export default function AppLegalArticle({
     breadcrumbName,
     links,
     backLabel,
-    backHref = `/apps/${app.id}`,
 }: AppLegalArticleProps) {
     const labels = ui[locale];
     const related = (
@@ -100,14 +97,14 @@ export default function AppLegalArticle({
             <JsonLd
                 data={breadcrumbJsonLd([
                     { name: "Home", path: "/" },
-                    { name: backHref === "/apps" ? "Apps" : app.name, path: backHref },
+                    { name: app.name, path: `/apps/${app.id}` },
                     { name: breadcrumbName, path },
                 ])}
             />
             <div className="border-b-2 border-ink/10">
                 <div className="shell py-4 flex items-center justify-between gap-4">
                     <Link
-                        href={localeHref(backHref, locale)}
+                        href={localeHref(`/apps/${app.id}`, locale)}
                         className="inline-flex items-center text-sm font-semibold text-ink/75 hover:underline hover:underline-offset-4"
                     >
                         <ArrowLeft className="mr-2 h-4 w-4 shrink-0" /> {backLabel ?? labels.backToApp}

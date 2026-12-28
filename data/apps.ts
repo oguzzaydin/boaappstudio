@@ -1120,6 +1120,74 @@ export const apps: AppData[] = [
       }
     ]
   },
+  {
+    id: "ciltara",
+    name: "Ciltara: Bookshelf Scanner",
+    tagline: "Your bookshelf on your phone, from one photo.",
+    description: "Take a photo of your bookshelf. Ciltara finds the books in it, cuts out each spine and puts them on a shelf on your phone. Search your books without internet, remember who borrowed one, and keep your reading time and page.",
+    version: "1.0.0",
+    icon: "/icons/ciltara.png",
+    screenshots: ["shelf", "photo", "have", "lent", "reading", "year"].map((name) => `/screenshots/ciltara/en/${name}.webp`),
+    screenshotAlts: [
+      "Shelf screen with books shown by their own spines, one lent to Anna.",
+      "Shelf photo with a yellow outline around each of the 12 books found.",
+      "Search for Kafka showing two books that are already on the shelf.",
+      "Page of Moby Dick, lent to Anna for 12 days, with a button to remind kindly.",
+      "Reading screen with a timer at 24:36 and page 412 of Crime and Punishment.",
+      "The books finished in 2026 lying in a stack, with its height."
+    ],
+    storeLinks: {
+      googlePlay: "#",
+      appStore: "#"
+    },
+    monetization: "Free • optional package",
+    monetizationNote: "The free version holds 50 books in one bookcase. The optional package is one payment, not a subscription. It removes the limit on books and bookcases and opens all wall and shelf colors.",
+    adNote: "There are no ads.",
+    privacyPolicy: "/apps/ciltara/privacy",
+    termsUrl: "/apps/ciltara/terms",
+    deleteDataUrl: "/apps/ciltara/delete-data",
+    packageName: "com.boaapps.ciltara",
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "ANDROID",
+    ogImage: "/og/ciltara.jpg",
+    ogImageAlt: "A shelf of colorful books under the words: Your bookshelf, from one photo.",
+    ogImageWidth: 1024,
+    ogImageHeight: 500,
+    locales: ["en", "tr"],
+    features: [
+      "Finds the books in one photo of your shelf",
+      "Shows the real spines of your own books",
+      "Search by title or author, without internet",
+      "Lent books with a name, a reminder, and a kind message",
+      "Reading time, page, and notes for each book",
+      "The books you finished this year as a stack",
+      "Backup to a file, export as a table, and import from Goodreads",
+      "Wall and shelf colors, and a picture of your shelf to share"
+    ],
+    lastUpdated: "December 28, 2026",
+    faqs: [
+      {
+        question: "Does it find every book?",
+        answer: "Not always. It marks the spines it finds, and you can fix an edge or add a book it missed. Worn or decorated spines may need a name typed in by hand."
+      },
+      {
+        question: "Does it work without internet?",
+        answer: "Yes. Books are found and read on your phone. The app connects to the internet only for the store purchase."
+      },
+      {
+        question: "Is there an iPhone version?",
+        answer: "Not yet, but it is planned. Ciltara comes to Google Play first, for phones with Android 7 or newer."
+      },
+      {
+        question: "Is it free?",
+        answer: "Yes, for 50 books in one bookcase, with two wall colors and two shelf colors. There are no ads. An optional one-time package removes the limits."
+      },
+      {
+        question: "What happens when I change phones?",
+        answer: "Your shelf is kept only on your phone, so save a backup to a file first. Then load it on the new phone."
+      }
+    ]
+  },
 
   // {
   //   id: "fake-low-battery",

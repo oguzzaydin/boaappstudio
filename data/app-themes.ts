@@ -162,6 +162,37 @@ export const appThemes: Record<string, AppTheme> = {
       ],
     },
   },
+  ciltara: {
+    shortName: "Ciltara",
+    line: "Take one photo of your shelf and see your own books on your phone.",
+    tr: { shortName: "Ciltara", line: "Rafının tek fotoğrafını çek, kendi kitaplarını telefonunda gör." },
+    bg: "#12302b",
+    fg: "#ffffff",
+    ink: "#12302b",
+    band: "#c9d9d2",
+    loop: {
+      folder: "/screenshots/ciltara/{locale}",
+      size: [500, 1056],
+      frames: [
+        { tap: [87, 93], alt: { en: "A photo of a shelf, with each of the 12 books outlined.", tr: "Raf fotoğrafı, bulunan 12 kitabın her biri çizgiyle çevrili." } },
+        { tap: [68, 34], alt: { en: "The same books on the shelf in the app. One place is empty, with the name of the person who has the book.", tr: "Aynı kitaplar uygulamadaki rafta. Birinin yeri boş, kitabın kimde olduğu yazıyor." } },
+        { alt: { en: "The page of the lent book, with a button to remind kindly.", tr: "Ödünç verilen kitabın sayfası, kibarca hatırlatma düğmesiyle." } },
+        { alt: { en: "The reading timer and the page number.", tr: "Okuma süresi ve kalınan sayfa." } },
+      ],
+    },
+    steps: {
+      en: [
+        { title: "Take a photo of your shelf", text: "Or choose one you already have." },
+        { title: "Check the books", text: "Each book it finds gets an outline. Add the one it missed." },
+        { title: "Ask: do I have it?", text: "Look up an author or a title, at home or in a bookshop." },
+      ],
+      tr: [
+        { title: "Rafının fotoğrafını çek", text: "Ya da galerinden bir fotoğraf seç." },
+        { title: "Kitapları kontrol et", text: "Bulduğu her kitap çizgiyle çevrilir. Kaçırdığını sen eklersin." },
+        { title: "Sor: bende var mı?", text: "Yazarı ya da kitabı ara, evde de kitapçıda da." },
+      ],
+    },
+  },
   kasetro: {
     shortName: "Kasetro",
     line: "Turns your Android home screen into a cassette player. Your apps become small tapes.",

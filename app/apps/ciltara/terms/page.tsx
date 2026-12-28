@@ -27,9 +27,7 @@ export default async function Page({ searchParams }: PageProps) {
       doc={ciltaraDocs.terms[locale]}
       breadcrumbName={ui[locale].terms}
       links={ciltaraLegalLinks[locale]}
-      // Ciltara has no app page yet.
-      backHref="/apps"
-      backLabel={locale === "tr" ? "Tüm uygulamalar" : "All apps"}
+      backLabel={locale === "tr" ? "Ciltara sayfasına dön" : "Back to Ciltara"}
     />
   );
 }
