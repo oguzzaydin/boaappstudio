@@ -331,7 +331,7 @@ export const ciltaraTr: Partial<AppData> = {
     },
     {
       question: "iPhone’da var mı?",
-      answer: "Henüz yok ama planlanıyor. Ciltara önce Google Play’e, Android 7 ve üstü telefonlar için geliyor.",
+      answer: "Henüz yok ama planlanıyor. Ciltara bugün Google Play’de, Android 7 ve üstü telefonlar için.",
     },
     {
       question: "Ücretsiz mi?",

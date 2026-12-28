@@ -721,7 +721,7 @@ export const apps: AppData[] = [
   {
     id: "kasetro",
     name: "Kasetro: Cassette Home Screen",
-    version: "1.0.0",
+    version: "1.0.1",
     icon: "/icons/kasetro.png",
     screenshots: [
       "/screenshots/kasetro/en/1.webp",
@@ -733,7 +733,7 @@ export const apps: AppData[] = [
       "/screenshots/kasetro/en/permissions.webp"
     ],
     storeLinks: {
-      googlePlay: "#"
+      googlePlay: "https://play.google.com/store/apps/details?id=com.boaapps.kasetro"
     },
     privacyPolicy: "/apps/kasetro/privacy",
     termsUrl: "/apps/kasetro/terms",
@@ -1137,7 +1137,7 @@ export const apps: AppData[] = [
       "The books finished in 2026 lying in a stack, with its height."
     ],
     storeLinks: {
-      googlePlay: "#",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.boaapps.ciltara",
       appStore: "#"
     },
     monetization: "Free • optional package",
@@ -1176,7 +1176,7 @@ export const apps: AppData[] = [
       },
       {
         question: "Is there an iPhone version?",
-        answer: "Not yet, but it is planned. Ciltara comes to Google Play first, for phones with Android 7 or newer."
+        answer: "Not yet, but it is planned. Ciltara is on Google Play today, for phones with Android 7 or newer."
       },
       {
         question: "Is it free?",

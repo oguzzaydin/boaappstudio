@@ -76,7 +76,7 @@ Kullanıcı pembeyi ve genel renkleri beğenmedi, uygulama sayfalarının tanıt
 - Kasetro'nun ikinci görseli artık Raf ekranı. İzin ekranı galerinin sonunda. Bir görsel değişince dosyaya yeni ad ver, yoksa önbellek eskisini gösterir
 - Dil seçimi başlıkta, bayraklı açılır menü: `components/LanguageMenu.tsx`. Yalnızca iki dilli sayfalarda görünür (sitenin genel yasal sayfaları İngilizce)
 
-- Ciltara eklendi: yasal sayfalar 28 Aralık 2026'da yayında, metinler `data/ciltara-legal.ts` içinde ve uygulamanın `docs/web/` taslaklarıyla aynı kalmalı. Dükkânı ve sayfası `data/pitch/ciltara.ts`, görseller Ciltara'nın mağaza ekranları ve kendi kitap çizimleri. Google Play linki gelince `data/apps.ts` içindeki `googlePlay: "#"` değişecek
+- Ciltara eklendi: yasal sayfalar 28 Aralık 2026'da yayında, metinler `data/ciltara-legal.ts` içinde ve uygulamanın `docs/web/` taslaklarıyla aynı kalmalı. Dükkânı ve sayfası `data/pitch/ciltara.ts`, görseller Ciltara'nın mağaza ekranları ve kendi kitap çizimleri.
 
 ## Kalan işler
 
@@ -89,5 +89,4 @@ Kullanıcı pembeyi ve genel renkleri beğenmedi, uygulama sayfalarının tanıt
 ## Bilinen eksikler
 
 - Türkçe sayfalarda Google Play rozetinin görseli İngilizce
-- Kasetro'nun Google Play linki yok (`data/apps.ts`), sayfada "Coming to Google Play" yazıyor
 - Canlı sitede art arda istek atınca Vercel 403 güvenlik sayfası çıktı, aralıklı üç istek 200 döndü. Arama botlarının erişimi test edilmedi
