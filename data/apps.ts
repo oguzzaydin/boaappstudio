@@ -721,7 +721,7 @@ export const apps: AppData[] = [
   {
     id: "kasetro",
     name: "Kasetro: Cassette Home Screen",
-    version: "1.0.0",
+    version: "1.0.1",
     icon: "/icons/kasetro.png",
     screenshots: [
       "/screenshots/kasetro/en/1.webp",
@@ -733,7 +733,7 @@ export const apps: AppData[] = [
       "/screenshots/kasetro/en/permissions.webp"
     ],
     storeLinks: {
-      googlePlay: "#"
+      googlePlay: "https://play.google.com/store/apps/details?id=com.boaapps.kasetro"
     },
     privacyPolicy: "/apps/kasetro/privacy",
     termsUrl: "/apps/kasetro/terms",

@@ -89,5 +89,4 @@ Kullanıcı pembeyi ve genel renkleri beğenmedi, uygulama sayfalarının tanıt
 ## Bilinen eksikler
 
 - Türkçe sayfalarda Google Play rozetinin görseli İngilizce
-- Kasetro'nun Google Play linki yok (`data/apps.ts`), sayfada "Coming to Google Play" yazıyor
 - Canlı sitede art arda istek atınca Vercel 403 güvenlik sayfası çıktı, aralıklı üç istek 200 döndü. Arama botlarının erişimi test edilmedi
