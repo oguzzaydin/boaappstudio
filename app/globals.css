@@ -244,7 +244,7 @@
   82%, 100% { object-position: 50% 100%; }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1099px) {
   .moon {
     display: none;
   }
@@ -256,9 +256,12 @@
   animation: loop-frame ease-out infinite both;
 }
 
+.loop-3 .loop-frame {
+  animation-name: loop-frame-3;
+}
+
 .loop-tap {
   position: absolute;
-  left: 50%;
   width: 9cqw;
   height: 9cqw;
   margin: -4.5cqw;
@@ -297,6 +300,14 @@
   4% { opacity: 1; transform: none; z-index: 2; }
   25%, 29.9% { opacity: 1; transform: none; z-index: 1; }
   30%, 100% { opacity: 0; transform: none; z-index: 0; }
+}
+
+/* The same for a loop of three frames, where each one stays a third of the time. */
+@keyframes loop-frame-3 {
+  0% { opacity: 1; transform: translateX(100%); z-index: 2; }
+  5% { opacity: 1; transform: none; z-index: 2; }
+  33%, 38.9% { opacity: 1; transform: none; z-index: 1; }
+  39%, 100% { opacity: 0; transform: none; z-index: 0; }
 }
 
 @keyframes loop-tap {

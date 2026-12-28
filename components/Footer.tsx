@@ -54,11 +54,11 @@ export default function Footer() {
 
         <nav aria-label="Footer" className="mt-20 grid grid-cols-2 gap-9 md:grid-cols-4">
           <Column title="Apps" tr="Uygulamalar" links={appLinks.slice(0, half)} />
-          <Column title="More apps" tr="Diğerleri" links={[...appLinks.slice(half), { label: "All apps", tr: "Tüm uygulamalar", href: "/apps" }]} />
+          <Column title="More apps" tr="Diğerleri" links={[...appLinks.slice(half), { label: "All apps", tr: "Tüm uygulamalar", href: "/apps", both: true }]} />
           <Column
             title="Studio" tr="Stüdyo"
             links={[
-              { label: "Support", tr: "Destek", href: "/support" },
+              { label: "Support", tr: "Destek", href: "/support", both: true },
               { label: "Contact", tr: "İletişim", href: "mailto:support@boaappstudio.com" },
               { label: "Privacy policy", tr: "Gizlilik politikası", href: "/privacy-policy" },
               { label: "Terms of service", tr: "Kullanım koşulları", href: "/terms-of-service" },

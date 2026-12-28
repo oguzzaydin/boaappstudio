@@ -20,6 +20,8 @@ export interface Shop {
 }
 
 const photo: CSSProperties = { border: "3cqw solid #fff", borderBottomWidth: "9cqw" };
+/** The same, for the big window. */
+const print: CSSProperties = { border: "1.2cqw solid #fff", borderBottomWidth: "4cqw" };
 
 /**
  * The shopfronts on Boa Street, by app id. An app that is not here still gets a shop:
@@ -32,6 +34,12 @@ export const shops: Record<string, Shop> = {
     sign: "#7cf0ad",
     back: "#bff0d6",
     art: [{ src: "/shops/fake-call/screen-{locale}.webp", style: { width: "100%", top: 0, left: 0 } }],
+    stand: [
+      { src: "/shops/fake-call/mom.webp", style: { width: "24%", left: "1.5%", top: "8%" } },
+      { src: "/shops/fake-call/boss.webp", style: { width: "24%", right: "1.5%", top: "12%" } },
+      { src: "/shops/fake-call/courier.webp", style: { width: "24%", left: "1.5%", bottom: "7%" } },
+      { src: "/shops/fake-call/clinic.webp", style: { width: "24%", right: "1.5%", bottom: "4%" } },
+    ],
   },
   rollbye: {
     wall: "#3b57ff",
@@ -42,6 +50,10 @@ export const shops: Record<string, Shop> = {
       { src: "/shops/rollbye/cat.webp", style: { ...photo, width: "58%", right: "5%", bottom: "5%", rotate: "5deg" } },
     ],
     screen: "/shops/rollbye/screen-{locale}.webp",
+    stand: [
+      { src: "/shops/rollbye/dog.webp", style: { ...print, width: "25%", left: "1%", top: "8%", rotate: "-6deg" } },
+      { src: "/shops/rollbye/cat.webp", style: { ...print, width: "25%", right: "1%", bottom: "6%", rotate: "5deg" } },
+    ],
   },
   "cengel-bulmaca": {
     wall: "#e8edf3",
@@ -49,6 +61,12 @@ export const shops: Record<string, Shop> = {
     back: "#ffffff",
     art: [{ src: "/shops/cengel/grid.webp", style: { width: "112%", top: 0, left: 0 } }],
     screen: "/shops/cengel/screen-{locale}.webp",
+    stand: [
+      { src: "/shops/cengel/clue.webp", style: { width: "24%", left: "1.5%", top: "8%", rotate: "-6deg" } },
+      { src: "/shops/cengel/k.webp", style: { width: "24%", right: "1.5%", top: "12%", rotate: "6deg" } },
+      { src: "/shops/cengel/o.webp", style: { width: "24%", left: "1.5%", bottom: "7%", rotate: "5deg" } },
+      { src: "/shops/cengel/s.webp", style: { width: "24%", right: "1.5%", bottom: "4%", rotate: "-5deg" } },
+    ],
   },
   sanayuruyorum: {
     wall: "#1f5b69",
@@ -56,6 +74,12 @@ export const shops: Record<string, Shop> = {
     back: "#1d5b69",
     art: [{ src: "/shops/walking/door.webp", style: { height: "100%", width: "auto", left: "50%", translate: "-50%", bottom: 0 } }],
     screen: "/shops/walking/screen-{locale}.webp",
+    stand: [
+      { src: "/shops/walking/kedi.webp", style: { width: "24%", left: "1.5%", top: "8%", rotate: "-6deg" } },
+      { src: "/shops/walking/robot.webp", style: { width: "24%", right: "1.5%", top: "12%", rotate: "6deg" } },
+      { src: "/shops/walking/penguen.webp", style: { width: "24%", left: "1.5%", bottom: "7%", rotate: "5deg" } },
+      { src: "/shops/walking/tilki.webp", style: { width: "24%", right: "1.5%", bottom: "4%", rotate: "-5deg" } },
+    ],
   },
   kasetro: {
     wall: "#c9341f",
@@ -63,6 +87,12 @@ export const shops: Record<string, Shop> = {
     back: "#ffe3b0",
     art: [{ src: "/shops/kasetro/cassette-{locale}.webp", style: { width: "88%", left: "6%", bottom: "9%", borderRadius: "3cqw" } }],
     screen: "/shops/kasetro/screen-{locale}.webp",
+    stand: [
+      { src: "/shops/kasetro/tape-green.webp", style: { width: "24%", left: "1.5%", top: "8%", rotate: "-6deg" } },
+      { src: "/shops/kasetro/tape-yellow.webp", style: { width: "24%", right: "1.5%", top: "12%", rotate: "6deg" } },
+      { src: "/shops/kasetro/tape-blue.webp", style: { width: "24%", left: "1.5%", bottom: "7%", rotate: "5deg" } },
+      { src: "/shops/kasetro/tape-brown.webp", style: { width: "24%", right: "1.5%", bottom: "4%", rotate: "-5deg" } },
+    ],
   },
   outdex: {
     wall: "#ffc21a",
@@ -87,6 +117,12 @@ export const shops: Record<string, Shop> = {
     back: "#ffe08a",
     art: [{ src: "/shops/dozelump/lump.svg", style: { width: "80%", left: "10%", bottom: 0 } }],
     screen: "/shops/dozelump/screen-{locale}.webp",
+    stand: [
+      { src: "/shops/dozelump/noodle.svg", style: { width: "24%", left: "1.5%", top: "8%", rotate: "-6deg", borderRadius: "22%" } },
+      { src: "/shops/dozelump/whale.svg", style: { width: "24%", right: "1.5%", top: "12%", rotate: "6deg", borderRadius: "22%" } },
+      { src: "/shops/dozelump/toast.svg", style: { width: "24%", left: "1.5%", bottom: "7%", rotate: "5deg", borderRadius: "22%" } },
+      { src: "/shops/dozelump/jelly.svg", style: { width: "24%", right: "1.5%", bottom: "4%", rotate: "-5deg", borderRadius: "22%" } },
+    ],
   },
 };
 
@@ -102,3 +138,11 @@ export function shopFor(id: string, icon: string): Shop {
 }
 
 export const inLocale = (src: string, locale: LegalLocale) => src.replace("{locale}", locale);
+
+/** Not an app: the help desk on the support page. */
+export const supportDesk: Shop = {
+  wall: "#0b7a52",
+  sign: "#c8f45c",
+  back: "#e6f7c4",
+  art: [{ src: "/icon.svg", style: { width: "64%", left: "18%", bottom: "9%", borderRadius: "23%" } }],
+};

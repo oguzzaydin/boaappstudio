@@ -3,6 +3,7 @@ import test from "node:test";
 import { homeCopy } from "../data/home-copy.ts";
 import { shopFor, shops } from "../data/shops.ts";
 import { existsSync } from "node:fs";
+import { appThemes } from "../data/app-themes.ts";
 
 const names = (count) => Array.from({ length: count }, (_, index) => `App ${index + 1}`);
 
@@ -22,6 +23,16 @@ test("every window picture exists in both languages", () => {
   for (const { art, stand = [], screen } of Object.values(shops)) {
     for (const src of [...art, ...stand].map((piece) => piece.src).concat(screen ?? [])) {
       for (const locale of ["en", "tr"]) assert.ok(existsSync(`public${src.replace("{locale}", locale)}`), src);
+    }
+  }
+});
+
+test("every loop has three or four frames, and each one exists in both languages", () => {
+  for (const { loop } of Object.values(appThemes)) {
+    if (!loop) continue;
+    assert.ok([3, 4].includes(loop.frames.length));
+    for (const locale of ["en", "tr"]) {
+      loop.frames.forEach((_, index) => assert.ok(existsSync(`public${loop.folder.replace("{locale}", locale)}/loop-${index + 1}.webp`), loop.folder));
     }
   }
 });

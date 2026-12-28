@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Shopfront from "@/components/Shopfront";
 import StoreBadge from "@/components/StoreBadge";
-import type { LegalLocale } from "@/data/rollbye-legal";
+import { localeHref, type LegalLocale } from "@/data/rollbye-legal";
 import type { Shop } from "@/data/shops";
 
 export type ShopItem = { id: string; name: string; line: string; need?: string; price: string; href: string; playUrl?: string; shop: Shop };
@@ -41,7 +41,7 @@ export default function ShopGrid({ items, locale, copy }: ShopGridProps) {
       <li className={`shop-lot flex-col justify-center p-4 sm:p-7 ${two[rest(count, 2)]} ${three[rest(count, 3)]} ${four[rest(count, 4)]}`}>
         <p className="font-display text-[1.3rem] font-extrabold leading-[1.1] tracking-tight text-balance sm:text-[1.7rem]">{copy.lotTitle}</p>
         <p className="mt-2.5 text-[15px] leading-snug sm:text-lg sm:leading-normal">{copy.lotText}</p>
-        <Link href="/support" className="mt-2 self-start py-2 font-semibold underline underline-offset-4">{copy.lotLink}</Link>
+        <Link href={localeHref("/support", locale)} className="mt-2 self-start py-2 font-semibold underline underline-offset-4">{copy.lotLink}</Link>
       </li>
     </ul>
   );

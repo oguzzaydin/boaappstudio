@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import type { LegalLocale } from "@/data/rollbye-legal";
 
@@ -85,7 +86,7 @@ function Outdex({ locale, step, setStep }: DemoProps) {
   }
   return (
     <Screen bg="#2b39e0" fg="#fff" style={{ backgroundImage: "url(/screenshots/outdex/en/loop-3.webp)", backgroundSize: "150% auto", backgroundPosition: "50% 0", paddingTop: 318 }}>
-      <div className="-mx-5 flex grow flex-col gap-3 bg-[#2b39e0] px-5 pt-4">
+      <div className="-mx-5 -mb-10 flex grow flex-col gap-3 bg-[#2b39e0] px-5 pb-10 pt-4">
         <Title>{tr ? "Çiçek albümünde" : "The flower is in your album"}</Title>
         <p>{tr ? `${app} 10 dakika açık.` : `${app} is open for 10 minutes.`}</p>
         <Key bg="#ffc21a" fg="#16164a" className="mt-auto" onClick={() => { setMiss(""); setStep(0); }}>{tr ? "Baştan dene" : "Play again"}</Key>
@@ -96,6 +97,7 @@ function Outdex({ locale, step, setStep }: DemoProps) {
 
 function FakeCall({ locale, step, setStep }: DemoProps) {
   const tr = locale === "tr";
+  const faces = ["mom", "boss", "courier"].map((face) => `/shops/fake-call/${face}.webp`);
   const callers = tr ? ["Anne", "Patron", "Kurye"] : ["Mom", "Boss", "Courier"];
   const lines = tr
     ? ["Eve gelir misin? Hemen lazımsın.", "Ofise dönmen gerekiyor.", "Kapıdayım, paketiniz var."]
@@ -115,9 +117,12 @@ function FakeCall({ locale, step, setStep }: DemoProps) {
     return (
       <Screen bg="#bff0d6" fg="#0c1340">
         <Title>{tr ? "Seni kim arasın?" : "Who should call you?"}</Title>
-        <div className="mt-auto grid gap-2.5">
+        <div className="my-auto grid gap-4">
           {callers.map((name, index) => (
-            <Key key={name} bg="#0c1340" fg="#fff" className="text-left" onClick={() => { setWho(index); setStep(1); }}>{name}</Key>
+            <Key key={name} bg="#0c1340" fg="#fff" className="flex items-center gap-4 text-left text-xl" onClick={() => { setWho(index); setStep(1); }}>
+              <Image src={faces[index]} alt="" width={72} height={72} className="h-[72px] w-[72px]" />
+              {name}
+            </Key>
           ))}
         </div>
       </Screen>
@@ -127,7 +132,9 @@ function FakeCall({ locale, step, setStep }: DemoProps) {
     return (
       <Screen bg="#bff0d6" fg="#0c1340">
         <Title>{tr ? `${callers[who]} ne zaman arasın?` : `When should ${callers[who]} call?`}</Title>
-        {left > 0 ? <p className="my-auto text-center font-display text-8xl font-extrabold" aria-live="polite">{left}</p> : null}
+        <div className="my-auto grid h-40 place-items-center">
+          {left > 0 ? <p className="font-display text-8xl font-extrabold" aria-live="polite">{left}</p> : <Image src={faces[who]} alt="" width={160} height={160} />}
+        </div>
         <div className="mt-auto grid gap-2.5">
           <Key bg="#0c1340" fg="#fff" onClick={() => { setLeft(0); setAnswered(false); setStep(2); }}>{tr ? "Hemen" : "Now"}</Key>
           <Key bg="#fff" fg="#0c1340" onClick={() => setLeft(5)}>{tr ? "5 saniye sonra" : "In 5 seconds"}</Key>
@@ -142,7 +149,7 @@ function FakeCall({ locale, step, setStep }: DemoProps) {
       {answered ? (
         <p className="demo-pop mx-2 my-auto rounded-3xl bg-[#bff0d6] p-5 text-xl font-semibold text-[#0c1340]">{lines[who]}</p>
       ) : (
-        <div className={`mx-auto my-auto grid h-28 w-28 place-items-center rounded-full bg-[#2fd08a] font-display text-5xl font-extrabold text-[#0c1340] demo-ring`}>{callers[who][0]}</div>
+        <Image src={faces[who]} alt="" width={150} height={150} className="demo-ring mx-auto my-auto rounded-full" />
       )}
       {answered ? (
         <Key bg="#e23b3b" fg="#fff" onClick={() => setStep(0)}>{tr ? "Kapat ve kalk" : "Hang up and leave"}</Key>
@@ -172,6 +179,10 @@ function Rollbye({ locale, step, setStep }: DemoProps) {
     return (
       <Screen bg="#3d5afe" fg="#fff">
         <Title>{tr ? "Bir ay seç" : "Open a month"}</Title>
+        <div className="relative my-auto h-48" aria-hidden="true">
+          <Image src="/shops/rollbye/dog.webp" alt="" width={150} height={150} className="absolute left-0 top-0 w-[56%] -rotate-6 border-[6px] border-b-[18px] border-white" />
+          <Image src="/shops/rollbye/cat.webp" alt="" width={150} height={150} className="absolute bottom-0 right-0 w-[56%] rotate-6 border-[6px] border-b-[18px] border-white" />
+        </div>
         <div className="mt-auto grid gap-2.5">
           {(tr ? ["Mart", "Şubat", "Ocak"] : ["March", "February", "January"]).map((month) => (
             <Key key={month} bg="#fff" fg="#101a5c" className="text-left" onClick={start}>{month}</Key>

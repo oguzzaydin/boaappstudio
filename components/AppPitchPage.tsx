@@ -8,10 +8,11 @@ import MotionButton from "@/components/MotionButton";
 import ScreenLoop from "@/components/ScreenLoop";
 import ScreenshotStrip from "@/components/ScreenshotStrip";
 import Shopfront from "@/components/Shopfront";
-import { appTheme } from "@/data/app-themes";
+import YouTubeLite from "@/components/YouTubeLite";
+import { appTheme, appWords } from "@/data/app-themes";
 import type { AppPitch } from "@/data/app-pitch";
 import type { AppData } from "@/data/apps";
-import type { LegalLocale } from "@/data/rollbye-legal";
+import { localeHref, type LegalLocale } from "@/data/rollbye-legal";
 import { inLocale, shopFor } from "@/data/shops";
 
 type AppPitchPageProps = {
@@ -22,9 +23,11 @@ type AppPitchPageProps = {
     allApps: string;
     howItWorks: string;
     screenshots: string;
+    preview: string;
     features: string;
     askUs: string;
     getIt: string;
+    comingToPlay: string;
     status: string;
     version: string;
     questions: string;
@@ -39,6 +42,9 @@ type AppPitchPageProps = {
 export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, legalLinks }: AppPitchPageProps) {
   const theme = appTheme(app.id);
   const shop = shopFor(app.id, app.icon);
+  const { loop } = theme;
+  // Wide enough to reach the floor of the window, which is 77 units down.
+  const phoneWidth = loop ? Math.max(45, (78 * loop.size[0]) / loop.size[1]) : 45;
   const [heroShot, ...moreShots] = app.screenshots;
 
   return (
@@ -46,7 +52,7 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
       <section className="evening">
         <div className="shell">
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <Link href="/apps" className="py-2.5 font-semibold underline underline-offset-4">{labels.allApps}</Link>
+            <Link href={localeHref("/apps", locale)} className="py-2.5 font-semibold underline underline-offset-4">{labels.allApps}</Link>
             <LocaleSwitch path={`/apps/${app.id}`} locale={locale} />
           </div>
           <div className="grid gap-10 pt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
@@ -60,7 +66,7 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
               </h1>
               <p className="mt-6 max-w-[46ch] text-xl leading-normal text-pretty">{pitch.lead}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                {storeBadges}
+                {storeBadges ?? <span className="rounded-[1.25rem] bg-white px-5 py-3.5 text-lg font-semibold text-ink">{labels.comingToPlay}</span>}
                 <a href="#try" className="py-2 text-lg font-semibold underline underline-offset-4">{labels.howItWorks}</a>
               </div>
               <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold sm:grid sm:grid-cols-2 sm:gap-x-8 sm:text-base">
@@ -72,14 +78,15 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
                 ))}
               </ul>
             </div>
-            <Shopfront shop={shop} name={theme.shortName || app.name} locale={locale} className="shop-big w-full max-w-[560px] justify-self-center self-end">
+            <Shopfront shop={shop} name={appWords(app.id, locale).shortName || app.name} locale={locale} className="shop-big w-full max-w-[560px] justify-self-center self-end">
               {shop.stand?.map(({ src, style }) => (
-                <Image key={src} src={inLocale(src, locale)} alt="" width={300} height={300} sizes="180px" className="absolute h-auto" style={style} />
+                <Image key={src} src={inLocale(src, locale)} alt="" width={300} height={300} sizes="180px" unoptimized={src.endsWith(".svg")} className="absolute h-auto" style={style} />
               ))}
-              <div className="absolute left-1/2 top-[5cqw] w-[45cqw] -translate-x-1/2">
-                {theme.loop ? (
+              <div className="absolute left-1/2 top-[5cqw] -translate-x-1/2" style={{ width: `${phoneWidth}cqw` }}>
+                {loop ? (
                   <ScreenLoop
-                    frames={theme.loop.map(({ file, alt, tap }) => ({ src: heroShot.replace(/[^/]+$/, file), alt: alt[locale], tap }))}
+                    size={loop.size}
+                    frames={loop.frames.map(({ alt, tap }, index) => ({ src: `${inLocale(loop.folder, locale)}/loop-${index + 1}.webp`, alt: alt[locale], tap }))}
                   />
                 ) : heroShot ? (
                   <Image src={heroShot} alt={app.screenshotAlts?.[0] ?? app.name} width={800} height={1422} priority sizes="300px" className="rounded-t-3xl" />
@@ -89,7 +96,7 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
           </div>
         </div>
         <div className="street-road">
-          <div className="shell flex justify-end py-3.5">{theme.loop ? <MotionButton pause={labels.pause} play={labels.play} /> : null}</div>
+          <div className="shell flex justify-end py-3.5">{loop ? <MotionButton pause={labels.pause} play={labels.play} /> : null}</div>
         </div>
       </section>
 
@@ -112,6 +119,13 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
           <ScreenshotStrip screenshots={moreShots} alts={app.screenshotAlts?.slice(1)} appName={app.name} offset={1} label={labels.screenshots} />
         </div>
       </section>
+
+      {app.previewVideo ? (
+        <section className="shell pt-20 lg:pt-28">
+          <h2 className="display-md mb-10">{labels.preview}</h2>
+          <YouTubeLite videoId={app.previewVideo.youtubeId} title={app.previewVideo.title} poster={app.previewVideo.poster} posterAlt={app.previewVideo.posterAlt} />
+        </section>
+      ) : null}
 
       <section className="shell section-y">
         <div className="grid gap-12 md:grid-cols-2 md:gap-20">
@@ -166,12 +180,14 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
         </div>
       </section>
 
-      <section style={{ background: theme.bg, color: theme.fg }}>
-        <div className="shell flex flex-col items-start gap-8 py-16 md:flex-row md:items-center md:justify-between lg:py-20">
-          <h2 className="display-md">{labels.getIt}</h2>
-          {storeBadges}
-        </div>
-      </section>
+      {storeBadges ? (
+        <section style={{ background: theme.bg, color: theme.fg }}>
+          <div className="shell flex flex-col items-start gap-8 py-16 md:flex-row md:items-center md:justify-between lg:py-20">
+            <h2 className="display-md">{labels.getIt}</h2>
+            {storeBadges}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

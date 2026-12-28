@@ -181,8 +181,8 @@ Purpose:
 
 Design principles:
 - The home page is Boa Street: every app is a shop (`components/Shopfront.tsx`, windows in `data/shops.ts`). The boa stays in the icon, `components/BoaMark.tsx`, same drawing as `public/icon.svg`
-- Studio colors are tokens in `app/globals.css`: ink, boa green, blush, sun, mint
-- Each app has its own colors, short name and "How it works" steps in `data/app-themes.ts`. **A new app needs an entry there**. Its shop window goes in `data/shops.ts`; without one the shop shows the app icon
+- Studio colors are tokens in `app/globals.css`: ink, boa green, sun, ground. No pink: the owner turned it down
+- Each app has its own colors, short name and "How it works" steps in `data/app-themes.ts`. **A new app needs an entry there**. Its shop window goes in `data/shops.ts`; without one the shop shows the app icon. Its landing page copy goes in `data/pitch/`, listed in `data/app-pitch.ts`
 - Gabarito for headings, Onest for text
 - Legal pages stay plain and easy to read
 

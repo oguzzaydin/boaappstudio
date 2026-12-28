@@ -324,7 +324,7 @@ export const cengelTr: Partial<AppData> = {
     "Bölüm bölüm ilerleyen bulmaca yolu",
     "İpuçlarını okumak için yakınlaştırma; oklar kelimenin yönünü gösterir",
     "El yazısı yazı tipi ve karanlık tema",
-    "İnternetsiz oynama; ilerleme cihazınızda kalır",
+    "İnternetsiz oynama; ilerleme telefonunda kalır",
     "İsteğe bağlı Pro: reklamsız oyun ve sınırsız ipucu",
   ],
   lastUpdated: cengelLastUpdated.tr,
@@ -394,7 +394,7 @@ export const cengelTr: Partial<AppData> = {
     {
       question: "Oyun ücretsiz mi?",
       answer:
-        "Evet. Oyun ücretsizdir. İpucu almak için ödüllü reklam izlemeyi seçebilirsiniz. İsteğe bağlı Pro reklamları kaldırır ve sınırsız ipucu açar.",
+        "Evet. Oyun ücretsizdir. İpucu almak için ödüllü reklam izlemeyi seçebilirsin. İsteğe bağlı Pro reklamları kaldırır ve sınırsız ipucu açar.",
     },
     {
       question: "Pro neleri içerir?",
@@ -404,7 +404,7 @@ export const cengelTr: Partial<AppData> = {
     {
       question: "İlerlemem internette saklanıyor mu?",
       answer:
-        "Hayır. Bulmaca ilerlemeniz, serileriniz ve ayarlarınız cihazınızda kalır. Hesap yoktur.",
+        "Hayır. Bulmaca ilerlemen, serilerin ve ayarların telefonunda kalır. Hesap yoktur.",
     },
     {
       question: "Kaç bulmaca var?",

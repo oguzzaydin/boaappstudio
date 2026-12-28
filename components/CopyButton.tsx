@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function CopyButton({ text }: { text: string }) {
+export default function CopyButton({ text, label, done }: { text: string; label: string; done: string }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -18,7 +18,7 @@ export default function CopyButton({ text }: { text: string }) {
       aria-live="polite"
       className="cursor-pointer rounded-[1.25rem] px-6 py-4 text-lg font-semibold ring-2 ring-inset ring-current"
     >
-      {copied ? "Copied" : "Copy address"}
+      {copied ? done : label}
     </button>
   );
 }

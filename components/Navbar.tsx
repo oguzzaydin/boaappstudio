@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LocaleText, { LocaleLink } from "@/components/LocaleText";
 import BoaMark from "@/components/BoaMark";
 
-/** Top of the sky on the home page and on the app pages with a shop, see .evening in globals.css. */
+/** Top of the sky on the home, apps and support pages, and on the app pages with a shop, see .evening in globals.css. */
 const EVENING = { bg: "#0d2238", fg: "#fff" };
 
 type NavbarProps = {
@@ -15,9 +14,8 @@ type NavbarProps = {
 
 export default function Navbar({ colors }: NavbarProps) {
   const [section, id] = usePathname().split("/").filter(Boolean);
-  const color = section
-    ? (section === "apps" && id && colors[id]) || { bg: "var(--color-ground)", fg: "var(--color-ink)" }
-    : EVENING;
+  const onStreet = !id && [undefined, "apps", "support"].includes(section);
+  const color = onStreet ? EVENING : (section === "apps" && colors[id]) || { bg: "var(--color-ground)", fg: "var(--color-ink)" };
 
   return (
     <header className="transition-colors duration-350" style={{ background: color.bg, color: color.fg }}>
@@ -27,8 +25,8 @@ export default function Navbar({ colors }: NavbarProps) {
           <span className="font-display text-lg font-extrabold leading-none tracking-tight sm:text-[1.4rem]">Boa Apps Studio</span>
         </LocaleLink>
         <nav aria-label="Main" className="flex items-center gap-4 font-semibold sm:gap-8">
-          <Link href="/apps" className="py-3 hover:underline hover:underline-offset-4"><LocaleText en="Apps" tr="Uygulamalar" /></Link>
-          <Link href="/support" className="py-3 hover:underline hover:underline-offset-4"><LocaleText en="Support" tr="Destek" /></Link>
+          <LocaleLink href="/apps" className="py-3 hover:underline hover:underline-offset-4"><LocaleText en="Apps" tr="Uygulamalar" /></LocaleLink>
+          <LocaleLink href="/support" className="py-3 hover:underline hover:underline-offset-4"><LocaleText en="Support" tr="Destek" /></LocaleLink>
         </nav>
       </div>
     </header>

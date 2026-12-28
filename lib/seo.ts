@@ -8,6 +8,7 @@ export const SITE_NAME = "Boa Apps Studio";
 export const TWITTER_SITE = "@boaappstudio";
 export const CONTACT_EMAIL = "support@boaappstudio.com";
 export const OG_IMAGE = "/og-image.jpg";
+const OG_IMAGE_TR = "/og-image-tr.jpg";
 export const CONTENT_UPDATED = "2026-12-28";
 
 export const socialProfiles = [
@@ -54,7 +55,7 @@ export function pageMetadata({
   path,
   absoluteTitle = false,
   locale,
-  image = OG_IMAGE,
+  image = locale === "tr" ? OG_IMAGE_TR : OG_IMAGE,
   imageAlt,
   imageWidth = 1200,
   imageHeight = 630,

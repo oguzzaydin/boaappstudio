@@ -109,8 +109,8 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
         .join(". ")}.`;
     const questionsTitle = t.questions(theme.shortName && locale === "en" ? theme.shortName : app.name.split(":")[0]);
     const breadcrumb = breadcrumbJsonLd([
-        { name: t.home, path: "/" },
-        { name: t.apps, path: "/apps" },
+        { name: t.home, path: localeHref("/", locale) },
+        { name: t.apps, path: localeHref("/apps", locale) },
         { name: app.name, path: localeHref(`/apps/${app.id}`, locale) },
     ]);
 
@@ -139,7 +139,7 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
             <section style={{ background: theme.bg, color: theme.fg }}>
                 <div className="shell">
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
-                        <Link href="/apps" className="py-2.5 font-semibold underline underline-offset-4">
+                        <Link href={localeHref("/apps", locale)} className="py-2.5 font-semibold underline underline-offset-4">
                             {t.allApps}
                         </Link>
                         {showLocaleSwitch ? <LocaleSwitch path={`/apps/${app.id}`} locale={locale} /> : null}

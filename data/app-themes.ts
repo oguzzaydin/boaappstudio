@@ -16,10 +16,14 @@ export interface AppTheme {
   ink: string;
   /** Band behind the screenshots. */
   band: string;
-  /** Screenshot on the tile. */
-  tileShot: string;
-  /** Real screens for the loop at the top of the app page, `tap` is where the finger goes. */
-  loop?: { file: string; alt: Record<LegalLocale, string>; tap?: number }[];
+  /** Real screens for the loop at the top of the app page. */
+  loop?: {
+    /** Folder of loop-1.webp, loop-2.webp and so on. `{locale}` becomes "en" or "tr". */
+    folder: string;
+    size: [width: number, height: number];
+    /** Three or four frames. `tap` is where the finger goes, in percent from the left and the top. */
+    frames: { alt: Record<LegalLocale, string>; tap?: [x: number, y: number] }[];
+  };
   steps: Record<LegalLocale, [Step, Step, Step]>;
 }
 
@@ -31,7 +35,6 @@ const fallback: AppTheme = {
   fg: "#0a2b21",
   ink: "#0a2b21",
   band: "#0b5d43",
-  tileShot: "",
   steps: undefined as never,
 };
 
@@ -44,7 +47,16 @@ export const appThemes: Record<string, AppTheme> = {
     fg: "#0c1340",
     ink: "#0c1340",
     band: "#0c1340",
-    tileShot: "/screenshots/fake-incoming-call/1.webp",
+    loop: {
+      folder: "/screenshots/fake-incoming-call/{locale}",
+      size: [500, 1085],
+      frames: [
+        { alt: { en: "Choose who calls.", tr: "Kimin arayacağını seç." } },
+        { tap: [50, 32], alt: { en: "Tap Call now.", tr: "Şimdi ara düğmesine dokun." } },
+        { tap: [73, 88], alt: { en: "The phone rings, and Mom is calling.", tr: "Telefon çalıyor, annen arıyor." } },
+        { alt: { en: "The call is answered.", tr: "Arama açıldı." } },
+      ],
+    },
     steps: {
       en: [
         { title: "Pick a caller", text: "Mom, Boss, Courier, or any name you type." },
@@ -66,7 +78,16 @@ export const appThemes: Record<string, AppTheme> = {
     fg: "#ffffff",
     ink: "#101a5c",
     band: "#dde3ff",
-    tileShot: "/screenshots/rollbye/2.webp",
+    loop: {
+      folder: "/screenshots/rollbye/{locale}",
+      size: [500, 1000],
+      frames: [
+        { tap: [50, 62], alt: { en: "The library, with a button to continue with March.", tr: "Kitaplık ve marta devam düğmesi." } },
+        { alt: { en: "A photo is swiped left to delete it.", tr: "Bir fotoğraf silmek için sola kaydırılıyor." } },
+        { tap: [50, 51], alt: { en: "The month is done: 7 to keep, 4 to delete.", tr: "Ay bitti: 7 fotoğraf kalıyor, 4 fotoğraf siliniyor." } },
+        { tap: [50, 92], alt: { en: "The Delete Box asks before anything is deleted.", tr: "Silme Kutusu silmeden önce soruyor." } },
+      ],
+    },
     steps: {
       en: [
         { title: "Open a month", text: "Your photos and videos come up one month at a time." },
@@ -88,7 +109,16 @@ export const appThemes: Record<string, AppTheme> = {
     fg: "#ffffff",
     ink: "#0b3a33",
     band: "#f5d76e",
-    tileShot: "/screenshots/cengel-bulmaca/tr/2.webp",
+    loop: {
+      folder: "/screenshots/cengel-bulmaca/tr",
+      size: [500, 1040],
+      frames: [
+        { tap: [27, 49], alt: { en: "The puzzle of the day.", tr: "Günün bulmacası." } },
+        { alt: { en: "A crossword page, half solved.", tr: "Yarısı çözülmüş bir bulmaca sayfası." } },
+        { alt: { en: "Zoomed in, the clues are easy to read.", tr: "Yakınlaşınca sorular rahat okunuyor." } },
+        { alt: { en: "The path from puzzle to puzzle.", tr: "Bulmacadan bulmacaya giden yol." } },
+      ],
+    },
     steps: {
       en: [
         { title: "Pick a page", text: "Easy, Medium, or Hard, at newspaper size." },
@@ -110,7 +140,15 @@ export const appThemes: Record<string, AppTheme> = {
     fg: "#ffffff",
     ink: "#12343d",
     band: "#f7a877",
-    tileShot: "/screenshots/sanayuruyorum/en/1.webp",
+    loop: {
+      folder: "/screenshots/sanayuruyorum/{locale}",
+      size: [560, 995],
+      frames: [
+        { alt: { en: "The letter is on the road, 1,200 steps from the door.", tr: "Mektup yolda, kapıya 1.200 adım kaldı." } },
+        { tap: [50, 89], alt: { en: "The letter is at the door.", tr: "Mektup kapıda." } },
+        { alt: { en: "The door is open and the letter is read.", tr: "Kapı açıldı, mektup okunuyor." } },
+      ],
+    },
     steps: {
       en: [
         { title: "Write a letter", text: "Keep it short, and choose a road of 2,000 or 5,000 steps." },
@@ -132,7 +170,16 @@ export const appThemes: Record<string, AppTheme> = {
     fg: "#ffffff",
     ink: "#3a0f0a",
     band: "#fbe0b8",
-    tileShot: "/screenshots/kasetro/en/1.webp",
+    loop: {
+      folder: "/screenshots/kasetro/{locale}",
+      size: [500, 1118],
+      frames: [
+        { tap: [36, 77], alt: { en: "The home screen as a cassette player, with apps as small tapes.", tr: "Kasetçalar olmuş ana ekran, uygulamalar küçük kasetler." } },
+        { alt: { en: "A mixtape with six apps on it.", tr: "İçinde altı uygulama olan bir karma kaset." } },
+        { alt: { en: "Choosing another cassette.", tr: "Başka bir kaset seçiliyor." } },
+        { alt: { en: "The bedside clock while the phone charges.", tr: "Telefon şarj olurken başucu saati." } },
+      ],
+    },
     steps: {
       en: [
         { title: "Make it your home screen", text: "Your apps line up as small tapes." },
@@ -154,13 +201,16 @@ export const appThemes: Record<string, AppTheme> = {
     fg: "#16164a",
     ink: "#16164a",
     band: "#2b39e0",
-    tileShot: "/screenshots/outdex/en/1.webp",
-    loop: [
-      { file: "loop-1.webp", tap: 91, alt: { en: "The app is locked: it is one sticker away.", tr: "Uygulama kilitli: bir çıkartma uzakta." } },
-      { file: "loop-2.webp", tap: 96, alt: { en: "The quest: find a flower.", tr: "Görev: bir çiçek bul." } },
-      { file: "loop-3.webp", alt: { en: "The flower is found and becomes a sticker.", tr: "Çiçek bulundu ve çıkartma oldu." } },
-      { file: "loop-4.webp", alt: { en: "The sticker is in the album.", tr: "Çıkartma albümde." } },
-    ],
+    loop: {
+      folder: "/screenshots/outdex/{locale}",
+      size: [560, 1088],
+      frames: [
+        { tap: [50, 91], alt: { en: "The app is locked: it is one sticker away.", tr: "Uygulama kilitli: bir çıkartma uzakta." } },
+        { tap: [50, 96], alt: { en: "The quest: find a flower.", tr: "Görev: bir çiçek bul." } },
+        { alt: { en: "The flower is found and becomes a sticker.", tr: "Çiçek bulundu ve çıkartma oldu." } },
+        { alt: { en: "The sticker is in the album.", tr: "Çıkartma albümde." } },
+      ],
+    },
     steps: {
       en: [
         { title: "Lock an app", text: "Choose the app you open without thinking. Outdex comes up first." },
@@ -182,7 +232,16 @@ export const appThemes: Record<string, AppTheme> = {
     fg: "#33224f",
     ink: "#33224f",
     band: "#46367f",
-    tileShot: "/screenshots/lumpalarm/en/2.webp",
+    loop: {
+      folder: "/screenshots/lumpalarm/{locale}",
+      size: [560, 950],
+      frames: [
+        { alt: { en: "Good night: Lump is already asleep.", tr: "İyi geceler: Lump çoktan uyudu." } },
+        { alt: { en: "At 7:30 the alarm rings, and Lump is still asleep.", tr: "Saat 07:30, alarm çalıyor ve Lump hâlâ uyuyor." } },
+        { alt: { en: "Call out, and one ear moves.", tr: "Seslenince bir kulağı kıpırdıyor." } },
+        { alt: { en: "Lump is awake and tells its dream.", tr: "Lump uyandı ve rüyasını anlatıyor." } },
+      ],
+    },
     steps: {
       en: [
         { title: "Set an alarm", text: "As many as you like. They ring when the phone is on silent too." },

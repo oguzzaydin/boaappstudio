@@ -1,4 +1,10 @@
 import type { LegalLocale } from "./rollbye-legal";
+import { cengelPitch } from "./pitch/cengel.ts";
+import { dozelumpPitch } from "./pitch/dozelump.ts";
+import { fakeCallPitch } from "./pitch/fake-call.ts";
+import { kasetroPitch } from "./pitch/kasetro.ts";
+import { rollbyePitch } from "./pitch/rollbye.ts";
+import { walkingPitch } from "./pitch/walking.ts";
 
 type QA = { question: string; answer: string };
 
@@ -23,6 +29,12 @@ export interface AppPitch {
  * when one of those changes, check this file too. An app without an entry gets the older page.
  */
 export const appPitch: Record<string, Record<LegalLocale, AppPitch>> = {
+  fakeincomingcall: fakeCallPitch,
+  rollbye: rollbyePitch,
+  "cengel-bulmaca": cengelPitch,
+  sanayuruyorum: walkingPitch,
+  kasetro: kasetroPitch,
+  lumpalarm: dozelumpPitch,
   outdex: {
     en: {
       headline: "The app lock you open by finding things",
