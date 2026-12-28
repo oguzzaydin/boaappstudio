@@ -5,7 +5,7 @@ export const faqData = [
     },
     {
         question: "Are your apps free to use?",
-        answer: "Yes. All of our apps are free and supported by ads. Some apps may use child-friendly ad settings where required."
+        answer: "Yes. All of our apps are free to download and use. Some show ads, others such as Outdex and Dozelump have none, and optional purchases unlock extras. Some apps may use child-friendly ad settings where required."
     },
     {
         question: "Are the prank apps real or do they affect my device?",
