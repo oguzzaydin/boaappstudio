@@ -73,7 +73,7 @@ Kullanıcı pembeyi ve genel renkleri beğenmedi, uygulama sayfalarının tanıt
 - Uygulama sayfası: `components/AppPitchPage.tsx`, metinler `data/pitch/`, liste `data/app-pitch.ts`. Yedi uygulamanın hepsi bu düzende. Kaydı olmayan yeni uygulama eski düzeni (`AppLanding.tsx`) kullanır
 - Kasetro'nun yayın sürümünde radyo yok: tanıtım metinlerinden ve görsellerden çıkarıldı, yasal metinlere dokunulmadı
 - Kullanıcı Boa Sokağı'nı 28 Aralık 2026'da onayladı ("evet guzel bu skeidle yapalim"). Pembe; ikon, favicon, logo ve paylaşım görsellerinden de kalktı. Paylaşım görseli iki dilde: `og-image.jpg`, `og-image-tr.jpg`
-- Kasetro'nun ikinci görseli artık Raf ekranı. Yeni izin ekranının görseli henüz yok, gelince `public/screenshots/kasetro/` altına eklenecek
+- Kasetro'nun ikinci görseli artık Raf ekranı. İzin ekranı galerinin sonunda. Bir görsel değişince dosyaya yeni ad ver, yoksa önbellek eskisini gösterir
 - Dil seçimi başlıkta, bayraklı açılır menü: `components/LanguageMenu.tsx`. Yalnızca iki dilli sayfalarda görünür (sitenin genel yasal sayfaları İngilizce)
 
 ## Kalan işler
