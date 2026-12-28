@@ -35,6 +35,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
         title: meta[locale].title,
         description: meta[locale].description,
         path: ficLegalPaths.terms,
+        locale,
     });
 }
 
@@ -50,7 +51,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={ficLegalPaths.terms}
             locale={locale}
-            showLocaleSwitch
             lastUpdated={ficLastUpdated[locale]}
             privacyNote={ficTermsPrivacyNote[locale]}
             extraSections={ficTermsSections[locale]}

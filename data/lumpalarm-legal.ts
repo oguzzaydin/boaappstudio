@@ -35,7 +35,7 @@ export const dozelumpPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "Who is responsible",
       "paragraphs": [
-        "The data controller for Dozelump (package / bundle ID com.boaapps.lumpalarm) is Boa Apps Studio. This policy applies to the Android and iPhone apps and to these app pages. For any privacy question or request, write to contact@boaappstudio.com."
+        "The data controller for Dozelump (package / bundle ID com.boaapps.lumpalarm) is Boa Apps Studio. This policy applies to the Android and iPhone apps and to these app pages. For any privacy question or request, write to support@boaappstudio.com."
       ]
     },
     {
@@ -92,7 +92,7 @@ export const dozelumpPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "Sorumlu kim",
       "paragraphs": [
-        "Dozelump (paket / bundle kimliği com.boaapps.lumpalarm) için veri sorumlusu Boa Apps Studio’dur. Bu politika Android ve iPhone uygulamaları ile bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için contact@boaappstudio.com adresine yazabilirsiniz."
+        "Dozelump (paket / bundle kimliği com.boaapps.lumpalarm) için veri sorumlusu Boa Apps Studio’dur. Bu politika Android ve iPhone uygulamaları ile bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için support@boaappstudio.com adresine yazabilirsiniz."
       ]
     },
     {
@@ -269,13 +269,13 @@ export const dozelumpDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         "heading": "4. Purchase records",
         "bullets": [
           "Google Play or Apple manages your purchase history and refunds. Deleting app data does not cancel a subscription. Cancel it in your store account settings.",
-          "RevenueCat keeps a record linked to a random ID, including any Plus purchase. To delete it, email contact@boaappstudio.com with the order number from your store receipt if you have one."
+          "RevenueCat keeps a record linked to a random ID, including any Plus purchase. To delete it, email support@boaappstudio.com with the order number from your store receipt if you have one."
         ]
       },
       {
         "heading": "5. How to contact us",
         "paragraphs": [
-          "Email contact@boaappstudio.com with the subject “Dozelump data deletion”. Tell us whether you use Android or iPhone and what you want deleted. We aim to reply within 30 days."
+          "Email support@boaappstudio.com with the subject “Dozelump data deletion”. Tell us whether you use Android or iPhone and what you want deleted. We aim to reply within 30 days."
         ]
       }
     ]
@@ -311,13 +311,13 @@ export const dozelumpDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         "heading": "4. Satın alma kayıtları",
         "bullets": [
           "Satın alma geçmişinizi ve iadeleri Google Play veya Apple yönetir. Uygulama verilerini silmek aboneliği iptal etmez. Aboneliği mağaza hesabınızın ayarlarından iptal edin.",
-          "RevenueCat, varsa Plus satın alımınız dahil, rastgele bir kimliğe bağlı bir kayıt tutar. Silinmesi için, varsa mağaza makbuzunuzdaki sipariş numarasıyla contact@boaappstudio.com adresine yazın."
+          "RevenueCat, varsa Plus satın alımınız dahil, rastgele bir kimliğe bağlı bir kayıt tutar. Silinmesi için, varsa mağaza makbuzunuzdaki sipariş numarasıyla support@boaappstudio.com adresine yazın."
         ]
       },
       {
         "heading": "5. Bize nasıl ulaşırsınız",
         "paragraphs": [
-          "Konu satırına “Dozelump veri silme” yazarak contact@boaappstudio.com adresine e-posta gönderin. Android mi iPhone mu kullandığınızı ve neyin silinmesini istediğinizi belirtin. 30 gün içinde yanıt vermeyi amaçlarız."
+          "Konu satırına “Dozelump veri silme” yazarak support@boaappstudio.com adresine e-posta gönderin. Android mi iPhone mu kullandığınızı ve neyin silinmesini istediğinizi belirtin. 30 gün içinde yanıt vermeyi amaçlarız."
         ]
       }
     ]

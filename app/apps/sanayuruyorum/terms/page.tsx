@@ -35,6 +35,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
         title: meta[locale].title,
         description: meta[locale].description,
         path: syLegalPaths.terms,
+        locale,
     });
 }
 
@@ -50,7 +51,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={syLegalPaths.terms}
             locale={locale}
-            showLocaleSwitch
             lastUpdated={syLastUpdated[locale]}
             privacyNote={syTermsPrivacyNote[locale]}
             extraSections={syTermsSections[locale]}

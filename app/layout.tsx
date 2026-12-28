@@ -1,66 +1,57 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Gabarito, Onest } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const gabarito = Gabarito({
+  variable: "--font-gabarito",
+  subsets: ["latin", "latin-ext"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const onest = Onest({
+  variable: "--font-onest",
+  subsets: ["latin", "latin-ext"],
 });
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { appPitch } from "@/data/app-pitch";
+import { apps } from "@/data/apps";
+import { appThemes } from "@/data/app-themes";
+import { SITE_NAME, STUDIO_DESCRIPTION, TWITTER_SITE } from "@/lib/seo";
 
+const navColors = Object.fromEntries(Object.entries(appThemes).map(([id, { bg, fg }]) => [id, appPitch[id] ? { bg: "#0d2238", fg: "#fff" } : { bg, fg }]));
+
+// The [slug] pages of other apps are in English only.
+const bilingual = apps.filter(({ privacyPolicy }) => privacyPolicy.startsWith("/apps/")).map(({ id }) => id);
+
+export const viewport: Viewport = {
+  themeColor: "#0d2238",
+};
+
+// Titles, canonicals and social images are set per page with pageMetadata().
 export const metadata: Metadata = {
   metadataBase: new URL("https://boaappstudio.com"),
   title: {
-    default: "Boa Apps Studio – Privacy-Focused Mobile Apps",
-    template: "%s | Boa Apps Studio",
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: "Transparent, privacy-focused mobile apps from Boa Apps Studio, including Fake Call: Prank & Escape.",
-  keywords: ["mobile apps", "privacy focused", "productivity tools", "clean software", "android apps", "prank apps", "Boa Apps Studio"],
-  authors: [{ name: "Boa Apps Studio" }],
-  creator: "Boa Apps Studio",
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://boaappstudio.com",
-    title: "Boa Apps Studio",
-    description: "Transparent, privacy-focused mobile apps from Boa Apps Studio, including Fake Call: Prank & Escape.",
-    siteName: "Boa Apps Studio",
-    images: [{
-      url: "/og-image.jpg",
-      width: 1200,
-      height: 630,
-      alt: "Boa Apps Studio",
-    }],
-  },
+  description: STUDIO_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
   twitter: {
     card: "summary_large_image",
-    site: "@boaappstudio",
-    title: "Boa Apps Studio",
-    description: "Transparent, privacy-focused mobile apps from Boa Apps Studio, including Fake Call: Prank & Escape.",
-    images: ["/og-image.jpg"],
+    site: TWITTER_SITE,
   },
-  manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' }
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -72,9 +63,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-slate-50 text-slate-900`}
+        className={`${gabarito.variable} ${onest.variable} flex min-h-screen flex-col font-sans`}
       >
-        <Navbar />
+        <Navbar colors={navColors} bilingual={bilingual} />
         <main className="flex-grow">
           {children}
         </main>

@@ -23,6 +23,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
         title: doc.title,
         description: doc.summary,
         path: kasetroLegalPaths.deleteData,
+        locale,
     });
 }
 

@@ -60,7 +60,6 @@ export const ui = {
 export const contacts = {
   support: "support@boaappstudio.com",
   legal: "legal@boaappstudio.com",
-  general: "contact@boaappstudio.com",
   site: "https://boaappstudio.com",
 } as const;
 
@@ -75,7 +74,7 @@ export const privacyDocs: Record<LegalLocale, LegalDoc> = {
         heading: "1. Who we are",
         paragraphs: [
           "The controller for Rollbye is Boa Apps Studio. This policy applies only to the Rollbye mobile apps on iOS and Android and to these legal pages. The Boa Apps Studio website has a separate website privacy policy.",
-          "Contact: support@boaappstudio.com (app support and data requests), legal@boaappstudio.com (legal), contact@boaappstudio.com (general).",
+          "Contact: support@boaappstudio.com (general, app support and data requests), legal@boaappstudio.com (legal).",
         ],
       },
       {
@@ -155,7 +154,7 @@ export const privacyDocs: Record<LegalLocale, LegalDoc> = {
         heading: "1. Kim olduğumuz",
         paragraphs: [
           "Rollbye için veri sorumlusu Boa Apps Studio’dur. Bu politika yalnızca iOS ve Android’deki Rollbye uygulamaları ile bu yasal sayfalar için geçerlidir. Boa Apps Studio sitesinin ayrı bir gizlilik politikası vardır.",
-          "İletişim: support@boaappstudio.com (uygulama desteği ve veri talepleri), legal@boaappstudio.com (hukuk), contact@boaappstudio.com (genel).",
+          "İletişim: support@boaappstudio.com (genel, uygulama desteği ve veri talepleri), legal@boaappstudio.com (hukuk).",
         ],
       },
       {

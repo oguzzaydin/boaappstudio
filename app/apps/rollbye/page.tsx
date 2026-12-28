@@ -20,6 +20,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
         title: app.name,
         description: app.description,
         path: rollbyeLegalPaths.app,
+        locale,
         image: app.ogImage,
     });
 }
@@ -34,7 +35,6 @@ export default async function Page({ searchParams }: PageProps) {
         <AppLanding
             app={applyAppLocale(base, locale)}
             locale={locale}
-            showLocaleSwitch
         />
     );
 }

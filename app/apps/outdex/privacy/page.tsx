@@ -33,6 +33,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
         title: meta[locale].title,
         description: meta[locale].description,
         path: outdexLegalPaths.privacy,
+        locale,
     });
 }
 
@@ -48,7 +49,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={outdexLegalPaths.privacy}
             locale={locale}
-            showLocaleSwitch
             extraSections={outdexPrivacySections[locale]}
         />
     );

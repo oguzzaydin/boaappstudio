@@ -26,7 +26,8 @@ export async function generateMetadata({ params }: PageProps) {
     return pageMetadata({
         title: `${app.name} Privacy Policy`,
         description: `Privacy policy for ${app.name}, including ads, analytics, crash information, and how to contact Boa Apps Studio.`,
-        path: `/privacy-policy/${app.id}`,
+        // Points to the page the stores link to, when the app has its own.
+        path: app.privacyPolicy,
     });
 }
 

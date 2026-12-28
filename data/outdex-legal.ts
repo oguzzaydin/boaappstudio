@@ -35,7 +35,7 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "Who is responsible",
       "paragraphs": [
-        "The data controller for Outdex (package / bundle ID com.boaapps.outdex) is Boa Apps Studio. This policy applies to the Android and iPhone apps and to these app pages. For any privacy question or request, write to contact@boaappstudio.com."
+        "The data controller for Outdex (package / bundle ID com.boaapps.outdex) is Boa Apps Studio. This policy applies to the Android and iPhone apps and to these app pages. For any privacy question or request, write to support@boaappstudio.com."
       ]
     },
     {
@@ -105,7 +105,7 @@ export const outdexPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       "heading": "Sorumlu kim",
       "paragraphs": [
-        "Outdex (paket / bundle kimliği com.boaapps.outdex) için veri sorumlusu Boa Apps Studio’dur. Bu politika Android ve iPhone uygulamaları ile bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için contact@boaappstudio.com adresine yazabilirsiniz."
+        "Outdex (paket / bundle kimliği com.boaapps.outdex) için veri sorumlusu Boa Apps Studio’dur. Bu politika Android ve iPhone uygulamaları ile bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için support@boaappstudio.com adresine yazabilirsiniz."
       ]
     },
     {
@@ -283,13 +283,13 @@ export const outdexDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         "heading": "4. Purchase records",
         "bullets": [
           "Google Play or Apple manages your purchase history and refunds. Deleting app data does not cancel a subscription. Cancel it in your store account settings.",
-          "If you bought Plus, RevenueCat keeps a purchase record linked to an anonymous ID. To delete it, email contact@boaappstudio.com with the order number from your store receipt if you can."
+          "If you bought Plus, RevenueCat keeps a purchase record linked to an anonymous ID. To delete it, email support@boaappstudio.com with the order number from your store receipt if you can."
         ]
       },
       {
         "heading": "5. How to contact us",
         "paragraphs": [
-          "Email contact@boaappstudio.com with the subject “Outdex data deletion”. Tell us whether you use Android or iPhone and what you want deleted. We aim to reply within 30 days."
+          "Email support@boaappstudio.com with the subject “Outdex data deletion”. Tell us whether you use Android or iPhone and what you want deleted. We aim to reply within 30 days."
         ]
       }
     ]
@@ -325,13 +325,13 @@ export const outdexDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         "heading": "4. Satın alma kayıtları",
         "bullets": [
           "Satın alma geçmişinizi ve iadeleri Google Play veya Apple yönetir. Uygulama verilerini silmek aboneliği iptal etmez. Aboneliği mağaza hesabınızın ayarlarından iptal edin.",
-          "Plus satın aldıysanız RevenueCat, anonim bir kimliğe bağlı bir satın alma kaydı tutar. Silinmesi için, mümkünse mağaza makbuzunuzdaki sipariş numarasıyla contact@boaappstudio.com adresine yazın."
+          "Plus satın aldıysanız RevenueCat, anonim bir kimliğe bağlı bir satın alma kaydı tutar. Silinmesi için, mümkünse mağaza makbuzunuzdaki sipariş numarasıyla support@boaappstudio.com adresine yazın."
         ]
       },
       {
         "heading": "5. Bize nasıl ulaşırsınız",
         "paragraphs": [
-          "Konu satırına “Outdex veri silme” yazarak contact@boaappstudio.com adresine e-posta gönderin. Android mi iPhone mu kullandığınızı ve neyin silinmesini istediğinizi belirtin. 30 gün içinde yanıt vermeyi amaçlarız."
+          "Konu satırına “Outdex veri silme” yazarak support@boaappstudio.com adresine e-posta gönderin. Android mi iPhone mu kullandığınızı ve neyin silinmesini istediğinizi belirtin. 30 gün içinde yanıt vermeyi amaçlarız."
         ]
       }
     ]

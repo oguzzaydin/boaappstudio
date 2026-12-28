@@ -35,7 +35,7 @@ export const kasetroPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Who is responsible",
       paragraphs: [
-        "The data controller for Kasetro (package com.boaapps.kasetro) is Boa Apps Studio. This policy applies to the Android app and to these app pages. For any privacy question or request, write to contact@boaappstudio.com.",
+        "The data controller for Kasetro (package com.boaapps.kasetro) is Boa Apps Studio. This policy applies to the Android app and to these app pages. For any privacy question or request, write to support@boaappstudio.com.",
       ],
     },
     {
@@ -53,25 +53,19 @@ export const kasetroPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Notification access (optional)",
       paragraphs: [
-        "If you turn on the notification lamp, Android asks you to allow notification access. Kasetro uses it to count waiting notifications and to show and control the song that is playing. Kasetro does not read what your notifications say. The count and the song title are shown on the phone and are not sent anywhere. You can turn the access off in Android settings at any time.",
+        "Kasetro asks for notification access the first time you open it and tells you why. You can refuse and allow it later. Kasetro uses it to count waiting notifications for the notification lamp, and to show the name of the song on the cassette label and control it. Kasetro does not read what your notifications say. The count and the song title are shown on the phone and are not sent anywhere. You can turn the access off in Android settings at any time.",
       ],
     },
     {
       heading: "Calendar (optional)",
       paragraphs: [
-        "If you allow calendar access, the B side of the big cassette shows today’s events. Kasetro reads them on the phone to show them. It does not change your calendar and does not send its entries anywhere. You can refuse and still use the app.",
-      ],
-    },
-    {
-      heading: "Radio",
-      paragraphs: [
-        "When you use the radio, the app gets the list of stations from the public directory radio-browser.info and sends it only your country code. The sound comes straight from the server of the station you play. As with any internet connection, the directory and the station can see your IP address and technical details of the connection. They work under their own privacy rules. The radio does not record your voice or use the microphone.",
+        "Kasetro asks for calendar access the first time you open it and tells you why. If you allow it, the B side of the big cassette shows today’s events. Kasetro reads them on the phone to show them. It does not change your calendar and does not send its entries anywhere. You can refuse and still use the app, or allow it later.",
       ],
     },
     {
       heading: "Data stored only on your phone",
       paragraphs: [
-        "Your colors, tapes, mixtapes, label text, radio keys, hidden apps, and settings are stored on your phone and are excluded from Android cloud backup. If you save a backup file, you choose where it goes, and we do not receive it. Uninstalling the app removes the data stored in it, but not backup files you saved elsewhere.",
+        "Your colors, tapes, mixtapes, label text, hidden apps, and settings are stored on your phone and are excluded from Android cloud backup. If you save a backup file, you choose where it goes, and we do not receive it. Uninstalling the app removes the data stored in it, but not backup files you saved elsewhere.",
       ],
     },
     {
@@ -103,7 +97,7 @@ export const kasetroPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Sorumlu kim",
       paragraphs: [
-        "Kasetro (paket com.boaapps.kasetro) için veri sorumlusu Boa Apps Studio’dur. Bu politika Android uygulaması ve bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için contact@boaappstudio.com adresine yazabilirsiniz.",
+        "Kasetro (paket com.boaapps.kasetro) için veri sorumlusu Boa Apps Studio’dur. Bu politika Android uygulaması ve bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için support@boaappstudio.com adresine yazabilirsiniz.",
       ],
     },
     {
@@ -121,25 +115,19 @@ export const kasetroPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Bildirim erişimi (isteğe bağlı)",
       paragraphs: [
-        "Bildirim lambasını açarsanız Android sizden bildirim erişimi için izin ister. Kasetro bu izni bekleyen bildirimleri saymak ve çalan şarkıyı gösterip yönetmek için kullanır. Bildirimlerinizde ne yazdığını okumaz. Sayı ve şarkı adı telefonda gösterilir, hiçbir yere gönderilmez. İzni Android ayarlarından istediğiniz zaman kapatabilirsiniz.",
+        "Kasetro, uygulamayı ilk açtığınızda nedenini söyleyerek bildirim erişimi ister. İzin vermeyebilir, daha sonra da verebilirsiniz. Kasetro bu izni bildirim lambası için bekleyen bildirimleri saymak, çalan şarkının adını kasetin etiketinde göstermek ve şarkıyı yönetmek için kullanır. Bildirimlerinizde ne yazdığını okumaz. Sayı ve şarkı adı telefonda gösterilir, hiçbir yere gönderilmez. İzni Android ayarlarından istediğiniz zaman kapatabilirsiniz.",
       ],
     },
     {
       heading: "Takvim (isteğe bağlı)",
       paragraphs: [
-        "Takvim izni verirseniz büyük kasetin B yüzünde bugünkü etkinlikleriniz görünür. Kasetro onları göstermek için telefonda okur. Takviminizi değiştirmez ve kayıtlarını hiçbir yere göndermez. İzin vermeden de uygulamayı kullanabilirsiniz.",
-      ],
-    },
-    {
-      heading: "Radyo",
-      paragraphs: [
-        "Radyoyu kullandığınızda uygulama, istasyon listesini herkese açık radio-browser.info dizininden alır ve oraya yalnızca ülke kodunuzu gönderir. Ses, çaldığınız istasyonun sunucusundan doğrudan gelir. Her internet bağlantısında olduğu gibi dizin ve istasyon, IP adresinizi ve bağlantının teknik bilgilerini görebilir. Onlar kendi gizlilik kurallarına göre çalışır. Radyo sesinizi kaydetmez ve mikrofonu kullanmaz.",
+        "Kasetro, uygulamayı ilk açtığınızda nedenini söyleyerek takvim izni ister. İzin verirseniz büyük kasetin B yüzünde bugünkü etkinlikleriniz görünür. Kasetro onları göstermek için telefonda okur. Takviminizi değiştirmez ve kayıtlarını hiçbir yere göndermez. İzin vermeden de uygulamayı kullanabilir, izni daha sonra verebilirsiniz.",
       ],
     },
     {
       heading: "Yalnızca telefonunuzda saklanan veriler",
       paragraphs: [
-        "Renkleriniz, kasetleriniz, karma kasetleriniz, etiket yazınız, radyo tuşlarınız, gizlediğiniz uygulamalar ve ayarlarınız telefonunuzda saklanır ve Android bulut yedeğine dahil edilmez. Yedek dosyası kaydederseniz nereye konacağını siz seçersiniz, dosya bize gelmez. Uygulamayı kaldırmak içindeki verileri siler, ancak başka yere kaydettiğiniz yedek dosyalarını silmez.",
+        "Renkleriniz, kasetleriniz, karma kasetleriniz, etiket yazınız, gizlediğiniz uygulamalar ve ayarlarınız telefonunuzda saklanır ve Android bulut yedeğine dahil edilmez. Yedek dosyası kaydederseniz nereye konacağını siz seçersiniz, dosya bize gelmez. Uygulamayı kaldırmak içindeki verileri siler, ancak başka yere kaydettiğiniz yedek dosyalarını silmez.",
       ],
     },
     {
@@ -178,15 +166,15 @@ export const kasetroTermsSections: Record<LegalLocale, LegalBlock[]> = {
       ],
     },
     {
-      heading: "Radio stations",
+      heading: "The music keys",
       paragraphs: [
-        "The stations are run by other companies and people. We do not own, choose, or record their broadcasts, and we are not responsible for what they play. A station can stop or change without notice. The radio uses the internet, and your mobile operator may charge you for data.",
+        "The three music keys control the music app on your phone, such as Spotify: play, pause, previous, and next. Kasetro has no music of its own. If nothing starts when you press Play, it opens your music app. That app works under its own terms, and it may use the internet.",
       ],
     },
     {
       heading: "Free version and Kasetro Pack",
       paragraphs: [
-        "The free version includes the home screen, the radio, and some colors and cassettes. The Kasetro Pack is a one-time purchase that opens the other colors and cassettes and lets you make your own color. It is not a subscription and does not renew. The price is shown before you confirm.",
+        "The free version includes the home screen, the music keys, and some colors and cassettes. The Kasetro Pack is a one-time purchase that opens the other colors and cassettes and lets you make your own color. It is not a subscription and does not renew. The price is shown before you confirm.",
         "The purchase belongs to your Google Play account and can be brought back with “Restore my purchase”. Google Play handles payments and refunds under its own terms. Nothing here limits your mandatory consumer rights.",
       ],
     },
@@ -211,15 +199,15 @@ export const kasetroTermsSections: Record<LegalLocale, LegalBlock[]> = {
       ],
     },
     {
-      heading: "Radyo istasyonları",
+      heading: "Müzik tuşları",
       paragraphs: [
-        "İstasyonları başka şirketler ve kişiler işletir. Yayınların sahibi değiliz, onları seçmeyiz ve kaydetmeyiz; çaldıklarından sorumlu değiliz. Bir istasyon haber vermeden kapanabilir veya değişebilir. Radyo internet kullanır ve operatörünüz veri için ücret alabilir.",
+        "Üç müzik tuşu, telefonunuzdaki müzik uygulamasını (örneğin Spotify) yönetir: çal, duraklat, önceki, sonraki. Kasetro’nun kendi müziği yoktur. Çal tuşuna bastığınızda bir şey başlamazsa müzik uygulamanızı açar. O uygulama kendi koşullarına göre çalışır ve internet kullanabilir.",
       ],
     },
     {
       heading: "Ücretsiz sürüm ve Kasetro Paketi",
       paragraphs: [
-        "Ücretsiz sürümde ana ekran, radyo ve bazı renkler ile kasetler bulunur. Kasetro Paketi, diğer renkleri ve kasetleri açan ve kendi renginizi yapmanızı sağlayan tek seferlik bir satın almadır. Abonelik değildir ve yenilenmez. Fiyat, onaylamadan önce gösterilir.",
+        "Ücretsiz sürümde ana ekran, müzik tuşları ve bazı renkler ile kasetler bulunur. Kasetro Paketi, diğer renkleri ve kasetleri açan ve kendi renginizi yapmanızı sağlayan tek seferlik bir satın almadır. Abonelik değildir ve yenilenmez. Fiyat, onaylamadan önce gösterilir.",
         "Satın alma Google Play hesabınıza aittir ve “Satın almayı geri yükle” ile geri getirilebilir. Ödeme ve iadeleri Google Play kendi koşullarına göre yürütür. Buradaki hiçbir hüküm zorunlu tüketici haklarınızı sınırlamaz.",
       ],
     },
@@ -286,13 +274,13 @@ export const kasetroDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         heading: "6. Purchase records",
         bullets: [
           "Google Play manages your purchase history and refunds. Deleting app data does not cancel the purchase. You can bring it back with “Restore my purchase”.",
-          "If you bought the Kasetro Pack, RevenueCat keeps a purchase record linked to an anonymous ID. To delete it, email contact@boaappstudio.com with the order number from your Google Play receipt if you can.",
+          "If you bought the Kasetro Pack, RevenueCat keeps a purchase record linked to an anonymous ID. To delete it, email support@boaappstudio.com with the order number from your Google Play receipt if you can.",
         ],
       },
       {
         heading: "7. How to contact us",
         paragraphs: [
-          "Email contact@boaappstudio.com with the subject “Kasetro data deletion” and tell us what you want deleted. We aim to reply within 30 days.",
+          "Email support@boaappstudio.com with the subject “Kasetro data deletion” and tell us what you want deleted. We aim to reply within 30 days.",
         ],
       },
     ],
@@ -339,13 +327,13 @@ export const kasetroDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         heading: "6. Satın alma kayıtları",
         bullets: [
           "Satın alma geçmişinizi ve iadeleri Google Play yönetir. Uygulama verilerini silmek satın almayı iptal etmez. “Satın almayı geri yükle” ile geri getirebilirsiniz.",
-          "Kasetro Paketi satın aldıysanız RevenueCat, anonim bir kimliğe bağlı bir satın alma kaydı tutar. Silinmesi için, mümkünse Google Play makbuzunuzdaki sipariş numarasıyla contact@boaappstudio.com adresine yazın.",
+          "Kasetro Paketi satın aldıysanız RevenueCat, anonim bir kimliğe bağlı bir satın alma kaydı tutar. Silinmesi için, mümkünse Google Play makbuzunuzdaki sipariş numarasıyla support@boaappstudio.com adresine yazın.",
         ],
       },
       {
         heading: "7. Bize nasıl ulaşırsınız",
         paragraphs: [
-          "Konu satırına “Kasetro veri silme” yazarak contact@boaappstudio.com adresine e-posta gönderin ve neyin silinmesini istediğinizi belirtin. 30 gün içinde yanıt vermeyi amaçlarız.",
+          "Konu satırına “Kasetro veri silme” yazarak support@boaappstudio.com adresine e-posta gönderin ve neyin silinmesini istediğinizi belirtin. 30 gün içinde yanıt vermeyi amaçlarız.",
         ],
       },
     ],
@@ -356,11 +344,11 @@ export const kasetroTr: Partial<AppData> = {
   name: "Kasetro: Kasetçalar Ana Ekran",
   tagline: "Telefonunun ana ekranı bir kasetçalar olsun.",
   description:
-    "Kasetro, Android telefonunun ana ekranını bir kasetçalara çevirir. Uygulamaların küçük kasetler olur, çal tuşu radyoyu açar, büyük kasetin etiketinde günün yazar.",
-  screenshots: [1, 2, 3, 4, 5, 6].map((n) => `/screenshots/kasetro/tr/${n}.webp`),
+    "Kasetro, Android telefonunun ana ekranını bir kasetçalara çevirir. Uygulamaların küçük kasetler olur, çal tuşu müzik uygulamanı yönetir, büyük kasetin etiketinde günün yazar.",
+  screenshots: [1, "shelf", 3, 4, 5, 6].map((n) => `/screenshots/kasetro/tr/${n}.webp`),
   screenshotAlts: [
     "Kırmızı kasetçalar ana ekranı: çevirmeli saat, büyük kaset ve uygulama kasetleri.",
-    "Radyo: ışıklı kadran ve altı istasyon tuşu.",
+    "Raf: telefondaki bütün uygulamalar A’dan Z’ye kaset olarak dizili, altta arama kutusu.",
     "Altı kaset tasarımının olduğu görünüm ekranı.",
     "Uygulamaların A ve B yüzünde durduğu karma kaset.",
     "Gece başucu saati: büyük rakamlar ve sönük kaset.",
@@ -372,8 +360,7 @@ export const kasetroTr: Partial<AppData> = {
   adNote: "Reklam kendiliğinden çıkmaz. Yalnızca bir rengi ya da kaseti 24 saat denemek için kendin seçersen izlersin.",
   features: [
     "Uygulamaların küçük kasetler olarak ana ekranında durur",
-    "Çal tuşu radyoyu açar; altı tuşa istasyon kaydedersin",
-    "Müzik uygulaman çalıyorsa aynı tuşlar onu yönetir",
+    "Müzik uygulaman çalarken kasetçaların tuşları onu yönetir",
     "Büyük kasetin etiketinde gün, alarm ya da kendi yazın",
     "Uygulamaları karma kasetlerde toplarsın",
     "Farklı renkler, kasetler ve gece için başucu saati",
@@ -384,7 +371,7 @@ export const kasetroTr: Partial<AppData> = {
   collectionLimits:
     "Uygulamalarınızın adları, aramalarınız, etiket yazınız ve ayarlarınız telefonunuzda kalır ve Boa Apps Studio’ya gönderilmez. Hesap ve sunucu yoktur. Uygulama konum, rehber, mikrofon, kamera veya fotoğraf erişimi istemez. Bildirim erişimi ve takvim isteğe bağlıdır.",
   dataUsageNote:
-    "Uygulamalarının adları ve yazdıkların telefonunda kalır; hesap yoktur. Radyo listesi radio-browser.info’dan gelir. İzlemeyi seçtiğin reklamlar için Google AdMob, evet dersen kullanım sayıları için Google Firebase, paket doğrulaması için RevenueCat kullanılır.",
+    "Uygulamalarının adları ve yazdıkların telefonunda kalır; hesap yoktur. İzlemeyi seçtiğin reklamlar için Google AdMob, evet dersen kullanım sayıları için Google Firebase, paket doğrulaması için RevenueCat kullanılır.",
   advertisingIntro:
     "Reklam yalnızca siz bir video izlemeyi seçerseniz, kullanım sayıları ise yalnızca evet derseniz çalışır. Uygulamalarınızın adları ve yazdıklarınız bu hizmetlere gönderilmez.",
   advertisingServices: [
@@ -426,12 +413,6 @@ export const kasetroTr: Partial<AppData> = {
         "Uygulama listeniz, renkleriniz, kasetleriniz, etiket yazınız ve ayarlarınız yalnızca telefonunuzda saklanır.",
     },
     {
-      icon: "MapPin",
-      title: "Radyo için ülke kodu",
-      description:
-        "Yakındaki istasyonları bulmak için radio-browser.info’ya ülke kodu gönderilir. Dizin ve çaldığınız istasyon IP adresinizi görebilir. Konum izni istenmez.",
-    },
-    {
       icon: "BarChart",
       title: "Kullanım sayıları",
       description:
@@ -456,8 +437,8 @@ export const kasetroTr: Partial<AppData> = {
       answer: "Renk düğmesine dokun, Ayarlar’ı aç. En üstte “Eski ana ekranıma dön” düğmesi var. Uygulamaların yerinde durur.",
     },
     {
-      question: "Radyo için Spotify gerekir mi?",
-      answer: "Hayır. Çal tuşu radyoyu açar, internet yeterli. Müzik uygulaman çalıyorsa aynı tuşlar onu yönetir.",
+      question: "Müzik çalar mı?",
+      answer: "Müziği kendi müzik uygulaman çalar, örneğin Spotify. Kasetçaların üç tuşu çal ve duraklat, önceki ve sonraki tuşlarıdır. Çal’a bastığında bir şey başlamazsa Kasetro müzik uygulamanı açar. Hangi uygulama olacağını seçmek için Çal tuşuna basılı tut.",
     },
     {
       question: "Ana ekranımda reklam çıkar mı?",
@@ -465,7 +446,7 @@ export const kasetroTr: Partial<AppData> = {
     },
     {
       question: "Ücretsiz mi?",
-      answer: "Evet. Ana ekran, radyo, iki renk ve iki kaset ücretsizdir. İsteğe bağlı paket tek ödemedir, abonelik yoktur.",
+      answer: "Evet. Ana ekran, iki renk ve iki kaset ücretsizdir. İsteğe bağlı paket tek ödemedir, abonelik yoktur.",
     },
     {
       question: "iPhone’da var mı?",

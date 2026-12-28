@@ -1,7 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import LocaleSwitch from "@/components/LocaleSwitch";
 import type { AppData } from "@/data/apps";
 import type { LegalBlock, LegalDoc, LegalLocale } from "@/data/rollbye-legal";
 import { localeHref, rollbyeLegalPaths, ui } from "@/data/rollbye-legal";
@@ -31,17 +30,17 @@ function slugify(heading: string) {
 function Section({ block }: { block: LegalBlock }) {
     return (
         <section id={slugify(block.heading)} className="scroll-mt-24">
-            <h2 className="text-2xl font-bold text-slate-900 mb-4">{block.heading}</h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight mb-4">{block.heading}</h2>
             {block.paragraphs?.map((paragraph) => (
-                <p key={paragraph} className="text-slate-600 leading-relaxed mb-4 last:mb-0">
+                <p key={paragraph} className="text-ink/85 leading-relaxed mb-4 last:mb-0">
                     {paragraph}
                 </p>
             ))}
             {block.bullets && block.bullets.length > 0 ? (
                 <ul className="space-y-3 mb-2">
                     {block.bullets.map((item) => (
-                        <li key={item} className="flex items-start text-slate-600 leading-relaxed">
-                            <span className="mr-3 mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+                        <li key={item} className="flex items-start text-ink/85 leading-relaxed">
+                            <span className="mr-3 mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-boa" />
                             {item}
                         </li>
                     ))}
@@ -71,7 +70,7 @@ export default function AppLegalArticle({
     ).filter((item) => item.href !== path);
 
     return (
-        <div className="min-h-screen bg-slate-50 pb-20">
+        <div lang={locale} className="bg-white pb-24">
             <JsonLd
                 data={breadcrumbJsonLd([
                     { name: "Home", path: "/" },
@@ -79,24 +78,23 @@ export default function AppLegalArticle({
                     { name: breadcrumbName, path },
                 ])}
             />
-            <div className="bg-white border-b border-slate-200">
-                <div className="container mx-auto px-4 py-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+            <div className="border-b-2 border-ink/10">
+                <div className="shell py-4 flex items-center justify-between gap-4">
                     <Link
                         href={localeHref(`/apps/${app.id}`, locale)}
-                        className="inline-flex items-center text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+                        className="inline-flex items-center text-sm font-semibold text-ink/75 hover:underline hover:underline-offset-4"
                     >
-                        <ArrowLeft className="mr-2 h-4 w-4" /> {backLabel ?? labels.backToApp}
+                        <ArrowLeft className="mr-2 h-4 w-4 shrink-0" /> {backLabel ?? labels.backToApp}
                     </Link>
-                    <LocaleSwitch path={path} locale={locale} />
                 </div>
             </div>
 
-            <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
+            <div className="shell py-12">
                 <div className="mb-12">
-                    <h1 className="text-4xl font-extrabold text-slate-900 mb-4">{doc.title}</h1>
-                    <p className="text-lg text-slate-600 max-w-3xl leading-relaxed">{doc.summary}</p>
-                    <div className="mt-4 flex items-center text-sm text-slate-500">
-                        <span className="inline-block w-4 h-[1px] bg-slate-400 mr-2"></span>
+                    <h1 className="display-md mb-4">{doc.title}</h1>
+                    <p className="text-lg text-ink/85 max-w-3xl leading-relaxed">{doc.summary}</p>
+                    <div className="mt-4 flex items-center text-sm text-ink/75">
+                        <span className="inline-block w-4 h-[1px] bg-ink mr-2"></span>
                         {doc.updatedLabel}
                     </div>
                 </div>
@@ -105,7 +103,7 @@ export default function AppLegalArticle({
                     <div className="hidden lg:block lg:col-span-3">
                         <div className="sticky top-12 space-y-8">
                             <div>
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 ml-3">
+                                <h3 className="font-display text-lg font-bold mb-4 ml-3">
                                     {labels.relatedPages === "Related pages" ? "Contents" : "İçindekiler"}
                                 </h3>
                                 <nav className="space-y-1">
@@ -113,7 +111,7 @@ export default function AppLegalArticle({
                                         <a
                                             key={block.heading}
                                             href={`#${slugify(block.heading)}`}
-                                            className="block px-3 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-white rounded-lg transition-colors"
+                                            className="block px-3 py-2 text-sm font-medium text-ink/85 hover:bg-ground rounded-lg transition-colors"
                                         >
                                             {block.heading}
                                         </a>
@@ -121,7 +119,7 @@ export default function AppLegalArticle({
                                 </nav>
                             </div>
                             <div>
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 ml-3">
+                                <h3 className="font-display text-lg font-bold mb-4 ml-3">
                                     {labels.relatedPages}
                                 </h3>
                                 <nav className="space-y-1">
@@ -129,7 +127,7 @@ export default function AppLegalArticle({
                                         <Link
                                             key={item.href}
                                             href={localeHref(item.href, locale)}
-                                            className="block px-3 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-white rounded-lg transition-colors"
+                                            className="block px-3 py-2 text-sm font-medium text-ink/85 hover:bg-ground rounded-lg transition-colors"
                                         >
                                             {item.label}
                                         </Link>

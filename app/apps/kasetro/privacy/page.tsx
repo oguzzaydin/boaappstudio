@@ -18,12 +18,12 @@ const meta = {
     en: {
         title: "Privacy Policy: Kasetro",
         description:
-            "How Kasetro handles data: no account, no ads, photos and app names stay on your phone, usage statistics you can turn off, and optional Plus purchases.",
+            "How Kasetro handles data: no account, what stays only on your phone, notification and calendar access, usage statistics only if you say yes, ads you choose to watch, and the optional Kasetro Pack.",
     },
     tr: {
         title: "Gizlilik Politikası: Kasetro",
         description:
-            "Kasetro verileri nasıl işler: hesap ve reklam yok, fotoğraflar ve uygulama adları telefonda kalır, kapatılabilen kullanım istatistikleri ve isteğe bağlı Plus.",
+            "Kasetro verileri nasıl işler: hesap yok, yalnızca telefonda kalanlar, bildirim ve takvim izni, yalnızca evet dersen kullanım sayıları, kendi seçtiğin reklamlar ve isteğe bağlı Kasetro Paketi.",
     },
 };
 
@@ -33,6 +33,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
         title: meta[locale].title,
         description: meta[locale].description,
         path: kasetroLegalPaths.privacy,
+        locale,
     });
 }
 
@@ -48,7 +49,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={kasetroLegalPaths.privacy}
             locale={locale}
-            showLocaleSwitch
             extraSections={kasetroPrivacySections[locale]}
         />
     );

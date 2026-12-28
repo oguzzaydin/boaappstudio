@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { hasLink } from "@/data/app-themes";
 import type { AppData } from "@/data/apps";
+import { localeHref, type LegalLocale } from "@/data/rollbye-legal";
 
 export const SITE_URL = "https://boaappstudio.com";
 export const SITE_NAME = "Boa Apps Studio";
 export const TWITTER_SITE = "@boaappstudio";
-export const CONTACT_EMAIL = "contact@boaappstudio.com";
+export const CONTACT_EMAIL = "support@boaappstudio.com";
 export const OG_IMAGE = "/og-image.jpg";
-export const CONTENT_UPDATED = "2026-11-16";
+const OG_IMAGE_TR = "/og-image-tr.jpg";
+export const CONTENT_UPDATED = "2026-12-28";
 
 export const socialProfiles = [
   { name: "YouTube", href: "https://www.youtube.com/@boaappsstudio" },
@@ -17,11 +20,29 @@ export const socialProfiles = [
 
 export const sameAs = socialProfiles.map((profile) => profile.href);
 
+export const STUDIO_DESCRIPTION =
+  "Boa Apps Studio is a mobile app studio. It makes small Android apps, each with its own character: an alarm clock with a sleepy creature, letters you deliver on foot, and a home screen that looks like a cassette player.";
+
+export function absoluteUrl(path: string) {
+  return path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+}
+
+/** Search engines need every language version to list all versions, itself included. */
+export function languageAlternates(path: string) {
+  return {
+    en: absoluteUrl(path),
+    tr: `${SITE_URL}${localeHref(path, "tr")}`,
+    "x-default": absoluteUrl(path),
+  };
+}
+
 type PageMetadataInput = {
   title: string;
   description: string;
   path: string;
   absoluteTitle?: boolean;
+  /** Set on pages that exist in English and Turkish: `path` and `path?lang=tr`. */
+  locale?: LegalLocale;
   image?: string;
   imageAlt?: string;
   imageWidth?: number;
@@ -33,12 +54,13 @@ export function pageMetadata({
   description,
   path,
   absoluteTitle = false,
-  image = OG_IMAGE,
+  locale,
+  image = locale === "tr" ? OG_IMAGE_TR : OG_IMAGE,
   imageAlt,
   imageWidth = 1200,
   imageHeight = 630,
 }: PageMetadataInput): Metadata {
-  const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+  const url = absoluteUrl(locale ? localeHref(path, locale) : path);
   const socialTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
 
   return {
@@ -46,10 +68,12 @@ export function pageMetadata({
     description,
     alternates: {
       canonical: url,
+      ...(locale ? { languages: languageAlternates(path) } : {}),
     },
     openGraph: {
       type: "website",
-      locale: "en_US",
+      locale: locale === "tr" ? "tr_TR" : "en_US",
+      ...(locale ? { alternateLocale: locale === "tr" ? "en_US" : "tr_TR" } : {}),
       url,
       title: socialTitle,
       description,
@@ -81,7 +105,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: item.path === "/" ? SITE_URL : `${SITE_URL}${item.path}`,
+      item: absoluteUrl(item.path),
     })),
   };
 }
@@ -92,7 +116,14 @@ export function organizationJsonLd() {
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
+    description: STUDIO_DESCRIPTION,
     email: CONTACT_EMAIL,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: "support@boaappstudio.com",
+      availableLanguage: ["English", "Turkish"],
+    },
     logo: {
       "@type": "ImageObject",
       url: `${SITE_URL}/logo.png`,
@@ -140,23 +171,45 @@ function absoluteAsset(path: string) {
   return `${SITE_URL}${path}`;
 }
 
-export function appJsonLd(app: AppData) {
+/** The apps in order, for the home page and /apps. */
+export function appListJsonLd(apps: AppData[]) {
+  return {
+    "@type": "ItemList",
+    name: "Apps by Boa Apps Studio",
+    numberOfItems: apps.length,
+    itemListElement: apps.map((app, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: app.name,
+      url: absoluteUrl(`/apps/${app.id}`),
+    })),
+  };
+}
+
+export function appJsonLd(app: AppData, locale: LegalLocale = "en") {
   const playUrl = app.storeLinks.googlePlay;
-  if (!playUrl || playUrl === "#" || !app.applicationCategory || !app.operatingSystem) {
+  if (!hasLink(playUrl) || !app.applicationCategory) {
     return null;
   }
 
-  const isFree = app.monetization.toLowerCase().startsWith("free");
+  // Only Google Play is live, so iOS is not claimed until there is an App Store link.
+  const onAppStore = hasLink(app.storeLinks.appStore);
+  const isFree = /^(free|ücretsiz)/i.test(app.monetization);
+  const path = `/apps/${app.id}`;
 
   return {
     "@context": "https://schema.org",
-    "@type": ["SoftwareApplication", "MobileApplication"],
+    "@type": "MobileApplication",
+    "@id": `${absoluteUrl(path)}#app`,
     name: app.name,
     description: app.description,
-    url: `${SITE_URL}/apps/${app.id}`,
+    url: absoluteUrl(localeHref(path, locale)),
+    inLanguage: locale,
     image: absoluteAsset(app.icon),
-    operatingSystem: app.operatingSystem,
+    operatingSystem: onAppStore ? "Android, iOS" : "Android",
     applicationCategory: app.applicationCategory,
+    softwareVersion: app.version,
+    featureList: app.features,
     ...(isFree
       ? {
           offers: {
@@ -168,12 +221,8 @@ export function appJsonLd(app: AppData) {
       : {}),
     installUrl: playUrl,
     downloadUrl: playUrl,
+    sameAs: [playUrl, ...(onAppStore ? [app.storeLinks.appStore] : [])],
     screenshot: app.screenshots.map(absoluteAsset),
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}/logo.png`,
-    },
+    publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
   };
 }

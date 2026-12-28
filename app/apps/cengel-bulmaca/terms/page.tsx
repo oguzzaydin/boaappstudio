@@ -35,6 +35,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
         title: meta[locale].title,
         description: meta[locale].description,
         path: cengelLegalPaths.terms,
+        locale,
     });
 }
 
@@ -50,7 +51,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={cengelLegalPaths.terms}
             locale={locale}
-            showLocaleSwitch
             lastUpdated={cengelLastUpdated[locale]}
             privacyNote={cengelTermsPrivacyNote[locale]}
             extraSections={cengelTermsSections[locale]}

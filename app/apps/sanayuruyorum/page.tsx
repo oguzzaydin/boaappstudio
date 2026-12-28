@@ -21,6 +21,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
         title: app.name,
         description: app.description,
         path: syLegalPaths.app,
+        locale,
         image: app.ogImage,
         imageAlt: app.ogImageAlt,
         imageWidth: app.ogImageWidth,
@@ -38,7 +39,6 @@ export default async function Page({ searchParams }: PageProps) {
         <AppLanding
             app={applyAppLocale(base, locale)}
             locale={locale}
-            showLocaleSwitch
         />
     );
 }

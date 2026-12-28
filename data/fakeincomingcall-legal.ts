@@ -49,7 +49,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Who is responsible",
       paragraphs: [
-        "The data controller for Fake Call: Prank & Escape (formerly listed as Fake Call: Prank & Escape; package com.boaapps.fakeincomingcall) is Boa Apps Studio. This policy applies to the Android app and to these app pages. You can reach us at contact@boaappstudio.com for any privacy question or request.",
+        "The data controller for Fake Call: Prank & Escape (formerly listed as Fake Call: Prank & Escape; package com.boaapps.fakeincomingcall) is Boa Apps Studio. This policy applies to the Android app and to these app pages. You can reach us at support@boaappstudio.com for any privacy question or request.",
       ],
     },
     {
@@ -151,7 +151,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Your rights",
       paragraphs: [
-        "Depending on where you live, you may have the right to access, correct, or delete your personal data, to restrict or object to processing, to data portability, and to withdraw consent. Users in Türkiye have the rights listed in Article 11 of the KVKK. Email contact@boaappstudio.com and we will reply within 30 days. Because the app has no account, please include details that help us find the data, such as your Google Play order number (GPA.xxxx) for purchase records.",
+        "Depending on where you live, you may have the right to access, correct, or delete your personal data, to restrict or object to processing, to data portability, and to withdraw consent. Users in Türkiye have the rights listed in Article 11 of the KVKK. Email support@boaappstudio.com and we will reply within 30 days. Because the app has no account, please include details that help us find the data, such as your Google Play order number (GPA.xxxx) for purchase records.",
         "You also have the right to lodge a complaint with your local data protection authority (in Türkiye, the Personal Data Protection Authority, KVKK).",
       ],
     },
@@ -166,7 +166,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Sorumlu kim",
       paragraphs: [
-        "Sahte Arama: Şaka ve Kaçış (eski adıyla Fake Incoming Call - Prank; paket com.boaapps.fakeincomingcall) için veri sorumlusu Boa Apps Studio'dur. Bu politika Android uygulamasını ve bu uygulama sayfalarını kapsar. Her türlü gizlilik sorusu veya talebi için contact@boaappstudio.com adresinden bize ulaşabilirsiniz.",
+        "Sahte Arama: Şaka ve Kaçış (eski adıyla Fake Incoming Call - Prank; paket com.boaapps.fakeincomingcall) için veri sorumlusu Boa Apps Studio'dur. Bu politika Android uygulamasını ve bu uygulama sayfalarını kapsar. Her türlü gizlilik sorusu veya talebi için support@boaappstudio.com adresinden bize ulaşabilirsiniz.",
       ],
     },
     {
@@ -268,7 +268,7 @@ export const ficPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Haklarınız",
       paragraphs: [
-        "Bulunduğunuz yere göre kişisel verilerinize erişme, düzeltilmesini veya silinmesini isteme, işlemenin kısıtlanmasını isteme veya itiraz etme, veri taşınabilirliği ve onayı geri çekme haklarına sahip olabilirsiniz. Türkiye'deki kullanıcılar KVKK'nın 11. maddesinde sayılan haklara sahiptir. contact@boaappstudio.com adresine yazın; 30 gün içinde yanıt veririz. Uygulamada hesap olmadığı için, verileri bulmamıza yardımcı olacak bilgileri ekleyin; örneğin satın alma kayıtları için Google Play sipariş numaranızı (GPA.xxxx).",
+        "Bulunduğunuz yere göre kişisel verilerinize erişme, düzeltilmesini veya silinmesini isteme, işlemenin kısıtlanmasını isteme veya itiraz etme, veri taşınabilirliği ve onayı geri çekme haklarına sahip olabilirsiniz. Türkiye'deki kullanıcılar KVKK'nın 11. maddesinde sayılan haklara sahiptir. support@boaappstudio.com adresine yazın; 30 gün içinde yanıt veririz. Uygulamada hesap olmadığı için, verileri bulmamıza yardımcı olacak bilgileri ekleyin; örneğin satın alma kayıtları için Google Play sipariş numaranızı (GPA.xxxx).",
         "Ayrıca bulunduğunuz yerdeki veri koruma otoritesine şikâyette bulunma hakkınız vardır (Türkiye'de Kişisel Verileri Koruma Kurumu).",
       ],
     },
@@ -377,7 +377,7 @@ export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         heading: "3. Purchase records",
         bullets: [
           "Your Google Play purchase and order history is managed by Google. You can view it in the Play Store app under Payments & subscriptions > Budget & history, or at pay.google.com. Refunds are handled by Google Play.",
-          "If you bought \"Remove ads forever\", RevenueCat (Venice Labs Inc.) keeps a purchase record linked to an anonymous app user ID. To delete it, email contact@boaappstudio.com and include, if possible, the order number from your Google Play receipt (GPA.xxxx). We will delete the related customer record in RevenueCat.",
+          "If you bought \"Remove ads forever\", RevenueCat (Venice Labs Inc.) keeps a purchase record linked to an anonymous app user ID. To delete it, email support@boaappstudio.com and include, if possible, the order number from your Google Play receipt (GPA.xxxx). We will delete the related customer record in RevenueCat.",
           "Deleting the RevenueCat record does not cancel or refund the purchase in Google Play. If you still own the purchase, you can restore it again later with \"Restore purchases\".",
           "Some purchase records may need to be kept where tax or accounting law requires it; we will tell you if this applies.",
         ],
@@ -393,7 +393,7 @@ export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
       {
         heading: "5. How to contact us",
         paragraphs: [
-          "Email contact@boaappstudio.com with the subject \"Data deletion — Fake Call\". Tell us what you would like deleted and, for purchase records, your Google Play order number. We reply within 30 days. We will never ask for your Google password or your card details.",
+          "Email support@boaappstudio.com with the subject \"Data deletion — Fake Call\". Tell us what you would like deleted and, for purchase records, your Google Play order number. We reply within 30 days. We will never ask for your Google password or your card details.",
         ],
       },
     ],
@@ -425,7 +425,7 @@ export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         heading: "3. Satın alma kayıtları",
         bullets: [
           "Google Play satın alma ve sipariş geçmişiniz Google tarafından yönetilir. Play Store uygulamasında Ödemeler ve abonelikler > Bütçe ve geçmiş bölümünden veya pay.google.com adresinden görebilirsiniz. İadeler Google Play tarafından yürütülür.",
-          "\"Reklamları kaldır (ömür boyu)\" ürününü satın aldıysanız RevenueCat (Venice Labs Inc.), anonim bir uygulama kullanıcı kimliğine bağlı bir satın alma kaydı tutar. Silinmesi için contact@boaappstudio.com adresine yazın ve mümkünse Google Play makbuzunuzdaki sipariş numarasını (GPA.xxxx) ekleyin. İlgili müşteri kaydını RevenueCat'ten sileriz.",
+          "\"Reklamları kaldır (ömür boyu)\" ürününü satın aldıysanız RevenueCat (Venice Labs Inc.), anonim bir uygulama kullanıcı kimliğine bağlı bir satın alma kaydı tutar. Silinmesi için support@boaappstudio.com adresine yazın ve mümkünse Google Play makbuzunuzdaki sipariş numarasını (GPA.xxxx) ekleyin. İlgili müşteri kaydını RevenueCat'ten sileriz.",
           "RevenueCat kaydının silinmesi Google Play'deki satın alımı iptal etmez veya iade etmez. Ürüne hâlâ sahipseniz daha sonra \"Satın alımları geri yükle\" ile yeniden geri yükleyebilirsiniz.",
           "Vergi veya muhasebe mevzuatının gerektirdiği durumlarda bazı satın alma kayıtlarının saklanması gerekebilir; böyle bir durum varsa size bildiririz.",
         ],
@@ -441,7 +441,7 @@ export const ficDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
       {
         heading: "5. Bize nasıl ulaşırsınız",
         paragraphs: [
-          "contact@boaappstudio.com adresine \"Veri silme — Fake Call\" konusuyla yazın. Neyin silinmesini istediğinizi ve satın alma kayıtları için Google Play sipariş numaranızı belirtin. 30 gün içinde yanıt veririz. Google şifrenizi veya kart bilgilerinizi asla istemeyiz.",
+          "support@boaappstudio.com adresine \"Veri silme — Fake Call\" konusuyla yazın. Neyin silinmesini istediğinizi ve satın alma kayıtları için Google Play sipariş numaranızı belirtin. 30 gün içinde yanıt veririz. Google şifrenizi veya kart bilgilerinizi asla istemeyiz.",
         ],
       },
     ],

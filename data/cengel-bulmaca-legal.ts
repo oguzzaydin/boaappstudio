@@ -49,7 +49,7 @@ export const cengelPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Who is responsible",
       paragraphs: [
-        "The data controller for Çengel Bulmaca: Günlük Kelime (package / bundle ID com.boaapps.cengel) is Boa Apps Studio. This policy applies to the iOS and Android apps and to these app pages. You can reach us at contact@boaappstudio.com for any privacy question or request.",
+        "The data controller for Çengel Bulmaca: Günlük Kelime (package / bundle ID com.boaapps.cengel) is Boa Apps Studio. This policy applies to the iOS and Android apps and to these app pages. You can reach us at support@boaappstudio.com for any privacy question or request.",
       ],
     },
     {
@@ -99,7 +99,7 @@ export const cengelPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Sorumlu kim",
       paragraphs: [
-        "Çengel Bulmaca: Günlük Kelime (paket / bundle kimliği com.boaapps.cengel) için veri sorumlusu Boa Apps Studio’dur. Bu politika iOS ve Android uygulamaları ile bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için bize contact@boaappstudio.com adresinden ulaşabilirsiniz.",
+        "Çengel Bulmaca: Günlük Kelime (paket / bundle kimliği com.boaapps.cengel) için veri sorumlusu Boa Apps Studio’dur. Bu politika iOS ve Android uygulamaları ile bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için bize support@boaappstudio.com adresinden ulaşabilirsiniz.",
       ],
     },
     {
@@ -234,7 +234,7 @@ export const cengelDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         heading: "3. Purchase records",
         bullets: [
           "Your App Store or Google Play purchase history is managed by Apple or Google. Refunds are handled by the store. Deleting app data does not cancel a subscription; cancel it in your store account settings.",
-          "If you bought Pro, RevenueCat keeps a purchase record linked to an anonymous app user ID. To delete it, email contact@boaappstudio.com and include, if possible, the order number from your store receipt. We will delete the related customer record in RevenueCat where RevenueCat allows it.",
+          "If you bought Pro, RevenueCat keeps a purchase record linked to an anonymous app user ID. To delete it, email support@boaappstudio.com and include, if possible, the order number from your store receipt. We will delete the related customer record in RevenueCat where RevenueCat allows it.",
           "Deleting the RevenueCat record does not cancel or refund the purchase in the store. If you still own the purchase, you can restore it later with “Restore purchases”.",
         ],
       },
@@ -247,7 +247,7 @@ export const cengelDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
       {
         heading: "5. How to contact us",
         paragraphs: [
-          "Email contact@boaappstudio.com or support@boaappstudio.com with the subject “Çengel Bulmaca data deletion”. Tell us the platform (iOS or Android) and what you want deleted. We aim to respond within 30 days.",
+          "Email support@boaappstudio.com with the subject “Çengel Bulmaca data deletion”. Tell us the platform (iOS or Android) and what you want deleted. We aim to respond within 30 days.",
         ],
       },
     ],
@@ -278,7 +278,7 @@ export const cengelDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         heading: "3. Satın alma kayıtları",
         bullets: [
           "App Store veya Google Play satın alma geçmişiniz Apple veya Google tarafından yönetilir. İadeler mağaza tarafından yapılır. Uygulama verilerini silmek aboneliği iptal etmez; aboneliği mağaza hesabınızın ayarlarından iptal edin.",
-          "Pro satın aldıysanız RevenueCat, anonim bir uygulama kullanıcı kimliğine bağlı bir satın alma kaydı tutar. Silmek için mağaza makbuzunuzdaki sipariş numarasını mümkünse ekleyerek contact@boaappstudio.com adresine e-posta gönderin. RevenueCat’in izin verdiği ölçüde ilgili müşteri kaydını RevenueCat’te sileriz.",
+          "Pro satın aldıysanız RevenueCat, anonim bir uygulama kullanıcı kimliğine bağlı bir satın alma kaydı tutar. Silmek için mağaza makbuzunuzdaki sipariş numarasını mümkünse ekleyerek support@boaappstudio.com adresine e-posta gönderin. RevenueCat’in izin verdiği ölçüde ilgili müşteri kaydını RevenueCat’te sileriz.",
           "RevenueCat kaydını silmek mağazadaki satın almayı iptal etmez veya iade etmez. Satın alma hâlâ size aitse daha sonra “Satın Almaları Geri Yükle” ile geri yükleyebilirsiniz.",
         ],
       },
@@ -291,7 +291,7 @@ export const cengelDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
       {
         heading: "5. Bize nasıl ulaşırsınız",
         paragraphs: [
-          "Konu satırına «Çengel Bulmaca veri silme» yazarak contact@boaappstudio.com veya support@boaappstudio.com adresine e-posta gönderin. Platformu (iOS veya Android) ve silinmesini istediğiniz veriyi belirtin. 30 gün içinde yanıt vermeyi amaçlarız.",
+          "Konu satırına «Çengel Bulmaca veri silme» yazarak support@boaappstudio.com adresine e-posta gönderin. Platformu (iOS veya Android) ve silinmesini istediğiniz veriyi belirtin. 30 gün içinde yanıt vermeyi amaçlarız.",
         ],
       },
     ],
@@ -324,7 +324,7 @@ export const cengelTr: Partial<AppData> = {
     "Bölüm bölüm ilerleyen bulmaca yolu",
     "İpuçlarını okumak için yakınlaştırma; oklar kelimenin yönünü gösterir",
     "El yazısı yazı tipi ve karanlık tema",
-    "İnternetsiz oynama; ilerleme cihazınızda kalır",
+    "İnternetsiz oynama; ilerleme telefonunda kalır",
     "İsteğe bağlı Pro: reklamsız oyun ve sınırsız ipucu",
   ],
   lastUpdated: cengelLastUpdated.tr,
@@ -394,7 +394,7 @@ export const cengelTr: Partial<AppData> = {
     {
       question: "Oyun ücretsiz mi?",
       answer:
-        "Evet. Oyun ücretsizdir. İpucu almak için ödüllü reklam izlemeyi seçebilirsiniz. İsteğe bağlı Pro reklamları kaldırır ve sınırsız ipucu açar.",
+        "Evet. Oyun ücretsizdir. İpucu almak için ödüllü reklam izlemeyi seçebilirsin. İsteğe bağlı Pro reklamları kaldırır ve sınırsız ipucu açar.",
     },
     {
       question: "Pro neleri içerir?",
@@ -404,7 +404,7 @@ export const cengelTr: Partial<AppData> = {
     {
       question: "İlerlemem internette saklanıyor mu?",
       answer:
-        "Hayır. Bulmaca ilerlemeniz, serileriniz ve ayarlarınız cihazınızda kalır. Hesap yoktur.",
+        "Hayır. Bulmaca ilerlemen, serilerin ve ayarların telefonunda kalır. Hesap yoktur.",
     },
     {
       question: "Kaç bulmaca var?",

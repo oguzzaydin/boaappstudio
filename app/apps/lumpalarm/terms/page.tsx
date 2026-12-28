@@ -35,6 +35,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
         title: meta[locale].title,
         description: meta[locale].description,
         path: dozelumpLegalPaths.terms,
+        locale,
     });
 }
 
@@ -50,7 +51,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={dozelumpLegalPaths.terms}
             locale={locale}
-            showLocaleSwitch
             lastUpdated={dozelumpLastUpdated[locale]}
             privacyNote={dozelumpTermsPrivacyNote[locale]}
             extraSections={dozelumpTermsSections[locale]}

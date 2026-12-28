@@ -60,6 +60,7 @@ Rules:
 - Each app **must** have its own detail page
 - Each app **must** have its own privacy policy page
 - Slugs must be lowercase and kebab-case
+- **Published URLs never change.** Google Play and the App Store link to the privacy, terms, delete-data and support pages, with and without `?lang=tr`. If a page has to move, add a permanent redirect in `next.config.ts` and keep the old URL working.
 - No query-based routing
 
 ---
@@ -92,7 +93,7 @@ Each app entry must include:
 ## 05. Homepage Rules (Apps Listing)
 
 Homepage purpose:
-> List applications. Nothing else.
+> Show the apps and answer the common questions about them.
 
 Mandatory elements:
 - Studio name
@@ -179,10 +180,11 @@ Purpose:
 ## 09. Visual & UX Rules
 
 Design principles:
-- Neutral colors
-- White or light background
-- System or modern sans-serif fonts
-- Predictable layout
+- The home page is Boa Street: every app is a shop (`components/Shopfront.tsx`, windows in `data/shops.ts`). The boa stays in the icon, `components/BoaMark.tsx`, same drawing as `public/icon.svg`
+- Studio colors are tokens in `app/globals.css`: ink, boa green, sun, ground. No pink: the owner turned it down
+- Each app has its own colors, short name and "How it works" steps in `data/app-themes.ts`. **A new app needs an entry there**. Its shop window goes in `data/shops.ts`; without one the shop shows the app icon. Its landing page copy goes in `data/pitch/`, listed in `data/app-pitch.ts`
+- Gabarito for headings, Onest for text
+- Legal pages stay plain and easy to read
 
 Explicitly forbidden:
 - Dark patterns
@@ -198,6 +200,10 @@ Each page must include:
 - Title
 - Meta description
 - Canonical URL
+
+Pages in two languages (`?lang=tr`) pass `locale` to `pageMetadata()`, which sets the canonical URL and the `hreflang` links.
+
+`/llms.txt`, `/sitemap.xml` and the JSON-LD are built from `data/`. Answers in `data/faq.ts` must be true for every app, because search engines and AI assistants quote them.
 
 Allowed:
 - Basic OpenGraph metadata

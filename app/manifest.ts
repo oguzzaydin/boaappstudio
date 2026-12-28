@@ -4,11 +4,11 @@ export default function manifest(): MetadataRoute.Manifest {
     return {
         name: "Boa Apps Studio",
         short_name: "Boa Apps",
-        description: "Transparent, privacy-focused tools designed for everyday productivity.",
+        description: "Small mobile apps with a character of their own.",
         start_url: "/",
         display: "standalone",
         background_color: "#ffffff",
-        theme_color: "#2563eb", // Blue-600
+        theme_color: "#0d2238",
         icons: [
             {
                 src: "/android-chrome-192x192.png",
