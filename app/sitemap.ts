@@ -3,6 +3,7 @@ import { apps } from "@/data/apps";
 import { CENGEL_APP_ID, CENGEL_UPDATED } from "@/data/cengel-bulmaca-legal";
 import { FIC_APP_ID, FIC_UPDATED } from "@/data/fakeincomingcall-legal";
 import { KASETRO_APP_ID, KASETRO_UPDATED } from "@/data/kasetro-legal";
+import { CILTARA_UPDATED, ciltaraLegalPaths } from "@/data/ciltara-legal";
 import { DOZELUMP_APP_ID, DOZELUMP_UPDATED } from "@/data/lumpalarm-legal";
 import { OUTDEX_APP_ID, OUTDEX_UPDATED } from "@/data/outdex-legal";
 import { SY_APP_ID, SY_UPDATED } from "@/data/sanayuruyorum-legal";
@@ -46,5 +47,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ];
     });
 
-    return [...["/", "/apps", "/support"].flatMap((path) => bothLanguages(path, CONTENT_UPDATED)), ...sitePages, ...appPages];
+    // Ciltara has no app page yet.
+    const ciltaraPages = Object.values(ciltaraLegalPaths).flatMap((path) => bothLanguages(path, CILTARA_UPDATED));
+
+    return [...["/", "/apps", "/support"].flatMap((path) => bothLanguages(path, CONTENT_UPDATED)), ...sitePages, ...appPages, ...ciltaraPages];
 }

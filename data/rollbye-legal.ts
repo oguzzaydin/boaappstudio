@@ -21,6 +21,8 @@ export type LegalBlock = {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  /** Paragraphs and lists in any order. **Bold**, `code` and the support address are marked up. */
+  body?: (string | string[])[];
 };
 
 export type LegalDoc = {
