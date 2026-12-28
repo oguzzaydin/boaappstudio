@@ -7,7 +7,7 @@ import { localeHref, rollbyeLegalPaths, ui } from "@/data/rollbye-legal";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 type AppLegalArticleProps = {
-    app: AppData;
+    app: Pick<AppData, "id" | "name">;
     locale: LegalLocale;
     path: string;
     doc: LegalDoc;
@@ -16,6 +16,8 @@ type AppLegalArticleProps = {
     links?: { href: string; label: string }[];
     /** Label for the back link. Defaults to the Rollbye label. */
     backLabel?: string;
+    /** Target of the back link. Defaults to the page of the app. */
+    backHref?: string;
 };
 
 function slugify(heading: string) {
@@ -25,6 +27,15 @@ function slugify(heading: string) {
         .replace(/&/g, "and")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/(^-|-$)/g, "");
+}
+
+function Marked({ text }: { text: string }) {
+    return text.split(/(\*\*[^*]+\*\*|`[^`]+`|support@boaappstudio\.com)/).map((part, index) => {
+        if (part.startsWith("**")) return <strong key={index} className="text-ink">{part.slice(2, -2)}</strong>;
+        if (part.startsWith("`")) return <span key={index} className="break-words font-semibold">{part.slice(1, -1)}</span>;
+        if (part.includes("@")) return <a key={index} href={`mailto:${part}`} className="font-semibold text-boa underline underline-offset-4">{part}</a>;
+        return part;
+    });
 }
 
 function Section({ block }: { block: LegalBlock }) {
@@ -46,6 +57,20 @@ function Section({ block }: { block: LegalBlock }) {
                     ))}
                 </ul>
             ) : null}
+            {block.body?.map((part, index) =>
+                Array.isArray(part) ? (
+                    <ul key={index} className="space-y-3 mb-4 last:mb-0">
+                        {part.map((item) => (
+                            <li key={item} className="flex items-start text-ink/85 leading-relaxed">
+                                <span className="mr-3 mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-boa" />
+                                <span className="min-w-0"><Marked text={item} /></span>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p key={index} className="text-ink/85 leading-relaxed mb-4 last:mb-0"><Marked text={part} /></p>
+                )
+            )}
         </section>
     );
 }
@@ -58,6 +83,7 @@ export default function AppLegalArticle({
     breadcrumbName,
     links,
     backLabel,
+    backHref = `/apps/${app.id}`,
 }: AppLegalArticleProps) {
     const labels = ui[locale];
     const related = (
@@ -74,14 +100,14 @@ export default function AppLegalArticle({
             <JsonLd
                 data={breadcrumbJsonLd([
                     { name: "Home", path: "/" },
-                    { name: app.name, path: `/apps/${app.id}` },
+                    { name: backHref === "/apps" ? "Apps" : app.name, path: backHref },
                     { name: breadcrumbName, path },
                 ])}
             />
             <div className="border-b-2 border-ink/10">
                 <div className="shell py-4 flex items-center justify-between gap-4">
                     <Link
-                        href={localeHref(`/apps/${app.id}`, locale)}
+                        href={localeHref(backHref, locale)}
                         className="inline-flex items-center text-sm font-semibold text-ink/75 hover:underline hover:underline-offset-4"
                     >
                         <ArrowLeft className="mr-2 h-4 w-4 shrink-0" /> {backLabel ?? labels.backToApp}
