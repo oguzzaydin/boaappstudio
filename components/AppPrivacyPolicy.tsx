@@ -3,7 +3,6 @@ import { Bug, CheckCircle, Eye, Smartphone, XCircle, MapPin, FileText } from "lu
 import Link from "next/link";
 import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
-import LocaleSwitch from "@/components/LocaleSwitch";
 import type { AppData } from "@/data/apps";
 import type { LegalBlock, LegalLocale } from "@/data/rollbye-legal";
 import { localeHref } from "@/data/rollbye-legal";
@@ -154,7 +153,6 @@ type AppPrivacyPolicyProps = {
     app: AppData;
     canonicalPath: string;
     locale?: LegalLocale;
-    showLocaleSwitch?: boolean;
     /** App-specific sections rendered after "Advertising & Analytics". */
     extraSections?: LegalBlock[];
 };
@@ -165,7 +163,6 @@ export default function AppPrivacyPolicy({
     app,
     canonicalPath,
     locale = "en",
-    showLocaleSwitch = false,
     extraSections = [],
 }: AppPrivacyPolicyProps) {
     const t = chrome[locale];
@@ -179,7 +176,7 @@ export default function AppPrivacyPolicy({
         0,
         ...extraSections.map((block, index) => ({ id: extraIds[index], label: block.heading }))
     );
-    const appHref = showLocaleSwitch ? localeHref(`/apps/${app.id}`, locale) : `/apps/${app.id}`;
+    const appHref = localeHref(`/apps/${app.id}`, locale);
     const advertisingServices = app.advertisingServices ?? [defaultAdmob];
     const advertisingIntro = app.advertisingIntro ?? t.advertisingIntroDefault;
 
@@ -194,11 +191,10 @@ export default function AppPrivacyPolicy({
             />
             {/* Top Navigation */}
             <div className="border-b-2 border-ink/10">
-                <div className={"shell py-4" + (showLocaleSwitch ? " flex items-center justify-between gap-4" : "")}>
+                <div className="shell py-4">
                     <Link href={appHref} className="inline-flex items-center text-sm font-semibold text-ink/75 hover:underline hover:underline-offset-4">
                         <ArrowLeft className="mr-2 h-4 w-4 shrink-0" /> {t.back(app.name)}
                     </Link>
-                    {showLocaleSwitch ? <LocaleSwitch path={canonicalPath} locale={locale} /> : null}
                 </div>
             </div>
 
@@ -423,7 +419,7 @@ export default function AppPrivacyPolicy({
                             {app.deleteDataUrl ? (
                                 <p className="text-ink/85 leading-relaxed mt-4">
                                     {t.deletePage}{" "}
-                                    <Link href={showLocaleSwitch ? localeHref(app.deleteDataUrl, locale) : app.deleteDataUrl} className="font-bold text-boa underline underline-offset-4">
+                                    <Link href={localeHref(app.deleteDataUrl, locale)} className="font-bold text-boa underline underline-offset-4">
                                         {t.deletePageLink}
                                     </Link>
                                     {locale === "tr" ? " inceleyebilirsiniz." : "."}

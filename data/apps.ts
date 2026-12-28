@@ -725,6 +725,7 @@ export const apps: AppData[] = [
     icon: "/icons/kasetro.png",
     screenshots: [
       "/screenshots/kasetro/en/1.webp",
+      "/screenshots/kasetro/en/shelf.webp",
       "/screenshots/kasetro/en/3.webp",
       "/screenshots/kasetro/en/4.webp",
       "/screenshots/kasetro/en/5.webp",
@@ -747,6 +748,7 @@ export const apps: AppData[] = [
     description: "Kasetro turns the home screen of your Android phone into a cassette player. Your apps become small tapes, the play key controls your music app, and the big cassette’s label shows your day.",
     screenshotAlts: [
       "Red cassette player home screen with a flip clock, a big cassette, and app tapes.",
+      "The Shelf: every app on the phone as a tape, from A to Z, with a search box.",
       "Look screen with six cassette designs.",
       "A mixtape with apps on side A and side B.",
       "Bedside clock for the night, with big digits and a dim cassette.",

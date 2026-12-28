@@ -36,7 +36,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={rollbyeLegalPaths.privacy}
             locale={locale}
-            showLocaleSwitch
         />
     );
 }

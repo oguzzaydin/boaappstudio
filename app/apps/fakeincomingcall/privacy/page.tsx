@@ -49,7 +49,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={ficLegalPaths.privacy}
             locale={locale}
-            showLocaleSwitch
             extraSections={ficPrivacySections[locale]}
         />
     );

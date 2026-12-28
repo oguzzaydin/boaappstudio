@@ -3,7 +3,6 @@ import Link from "next/link";
 import AppPitchPage from "@/components/AppPitchPage";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
-import LocaleSwitch from "@/components/LocaleSwitch";
 import ScreenshotStrip from "@/components/ScreenshotStrip";
 import StoreBadge from "@/components/StoreBadge";
 import YouTubeLite from "@/components/YouTubeLite";
@@ -70,10 +69,9 @@ const landingCopy = {
 type AppLandingProps = {
     app: AppData;
     locale?: LegalLocale;
-    showLocaleSwitch?: boolean;
 };
 
-export default function AppLanding({ app, locale = "en", showLocaleSwitch = false }: AppLandingProps) {
+export default function AppLanding({ app, locale = "en" }: AppLandingProps) {
     const t = landingCopy[locale];
     const theme = appTheme(app.id);
     const { googlePlay, appStore } = app.storeLinks;
@@ -142,7 +140,6 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
                         <Link href={localeHref("/apps", locale)} className="py-2.5 font-semibold underline underline-offset-4">
                             {t.allApps}
                         </Link>
-                        {showLocaleSwitch ? <LocaleSwitch path={`/apps/${app.id}`} locale={locale} /> : null}
                     </div>
 
                     <div className="grid gap-10 pt-6 md:grid-cols-2 md:gap-16">

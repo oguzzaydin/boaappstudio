@@ -49,7 +49,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={outdexLegalPaths.privacy}
             locale={locale}
-            showLocaleSwitch
             extraSections={outdexPrivacySections[locale]}
         />
     );

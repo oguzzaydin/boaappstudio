@@ -1,6 +1,5 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import LocaleSwitch from "@/components/LocaleSwitch";
 import Shopfront from "@/components/Shopfront";
 import StoreBadge from "@/components/StoreBadge";
 import { appPitch } from "@/data/app-pitch";
@@ -59,7 +58,6 @@ export default async function AppsPage({ searchParams }: PageProps) {
     <div lang={locale}>
       <section className="evening">
         <div className="shell pb-14 pt-1 lg:pb-20">
-          <div className="flex justify-end sm:-ml-3 sm:justify-start"><LocaleSwitch path="/apps" locale={locale} /></div>
           <h1 className="display-lg mt-3 max-w-[12em]">{t.headline}</h1>
           <p className="mt-4 max-w-[52ch] text-xl leading-normal lg:text-[1.4rem]">{t.lead}</p>
           <nav aria-label={t.needs} className="mt-9">

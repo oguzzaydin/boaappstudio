@@ -2,7 +2,6 @@ import Link from "next/link";
 import CopyButton from "@/components/CopyButton";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
-import LocaleSwitch from "@/components/LocaleSwitch";
 import Shopfront from "@/components/Shopfront";
 import { appWords } from "@/data/app-themes";
 import { apps } from "@/data/apps";
@@ -75,7 +74,6 @@ export default async function SupportPage({ searchParams }: PageProps) {
       <section className="evening">
         <div className="shell grid gap-10 pt-1 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-16">
           <div className="md:pb-20">
-            <div className="flex justify-end sm:-ml-3 sm:justify-start"><LocaleSwitch path="/support" locale={locale} /></div>
             <h1 className="display-lg mt-3">{t.headline}</h1>
             <p className="mt-4 max-w-[50ch] text-xl leading-normal lg:text-[1.4rem]">{t.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">

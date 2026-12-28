@@ -1,7 +1,6 @@
 import { ArrowLeft, Info, Mail } from "lucide-react";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import LocaleSwitch from "@/components/LocaleSwitch";
 import type { AppData } from "@/data/apps";
 import type { LegalBlock, LegalLocale } from "@/data/rollbye-legal";
 import { localeHref } from "@/data/rollbye-legal";
@@ -143,7 +142,6 @@ type AppTermsOfServiceProps = {
     app: AppData;
     canonicalPath: string;
     locale?: LegalLocale;
-    showLocaleSwitch?: boolean;
     lastUpdated?: string;
     privacyNote?: string;
     /** App-specific sections rendered after "Use License"; numbering shifts. */
@@ -160,7 +158,6 @@ export default function AppTermsOfService({
     app,
     canonicalPath,
     locale = "en",
-    showLocaleSwitch = false,
     lastUpdated,
     privacyNote,
     extraSections = [],
@@ -181,7 +178,7 @@ export default function AppTermsOfService({
         0,
         ...extraSections.map((block, index) => ({ id: extraIds[index], label: block.heading }))
     );
-    const appHref = showLocaleSwitch ? localeHref(`/apps/${app.id}`, locale) : `/apps/${app.id}`;
+    const appHref = localeHref(`/apps/${app.id}`, locale);
 
     return (
         <div lang={locale} className="bg-white pb-24">
@@ -194,11 +191,10 @@ export default function AppTermsOfService({
             />
             {/* Top Navigation */}
             <div className="border-b-2 border-ink/10">
-                <div className={"shell py-4" + (showLocaleSwitch ? " flex items-center justify-between gap-4" : "")}>
+                <div className="shell py-4">
                     <Link href={appHref} className="inline-flex items-center text-sm font-semibold text-ink/75 hover:underline hover:underline-offset-4">
                         <ArrowLeft className="mr-2 h-4 w-4 shrink-0" /> {t.back(app.name)}
                     </Link>
-                    {showLocaleSwitch ? <LocaleSwitch path={canonicalPath} locale={locale} /> : null}
                 </div>
             </div>
 

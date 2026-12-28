@@ -35,7 +35,6 @@ export default async function Page({ searchParams }: PageProps) {
         <AppLanding
             app={applyAppLocale(base, locale)}
             locale={locale}
-            showLocaleSwitch
         />
     );
 }

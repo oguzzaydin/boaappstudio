@@ -51,7 +51,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={cengelLegalPaths.terms}
             locale={locale}
-            showLocaleSwitch
             lastUpdated={cengelLastUpdated[locale]}
             privacyNote={cengelTermsPrivacyNote[locale]}
             extraSections={cengelTermsSections[locale]}

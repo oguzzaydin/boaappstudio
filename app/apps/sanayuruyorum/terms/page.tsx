@@ -51,7 +51,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={syLegalPaths.terms}
             locale={locale}
-            showLocaleSwitch
             lastUpdated={syLastUpdated[locale]}
             privacyNote={syTermsPrivacyNote[locale]}
             extraSections={syTermsSections[locale]}

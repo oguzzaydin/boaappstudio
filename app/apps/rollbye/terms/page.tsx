@@ -41,7 +41,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={rollbyeLegalPaths.terms}
             locale={locale}
-            showLocaleSwitch
             lastUpdated={locale === "tr" ? "20 Kasım 2026" : "November 20, 2026"}
             privacyNote={privacyNote[locale]}
         />

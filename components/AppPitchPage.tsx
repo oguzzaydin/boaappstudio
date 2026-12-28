@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import FAQ from "@/components/FAQ";
 import HowItWorks from "@/components/HowItWorks";
-import LocaleSwitch from "@/components/LocaleSwitch";
 import MotionButton from "@/components/MotionButton";
 import ScreenLoop from "@/components/ScreenLoop";
 import ScreenshotStrip from "@/components/ScreenshotStrip";
@@ -12,7 +11,7 @@ import YouTubeLite from "@/components/YouTubeLite";
 import { appTheme, appWords } from "@/data/app-themes";
 import type { AppPitch } from "@/data/app-pitch";
 import type { AppData } from "@/data/apps";
-import { localeHref, type LegalLocale } from "@/data/rollbye-legal";
+import type { LegalLocale } from "@/data/rollbye-legal";
 import { inLocale, shopFor } from "@/data/shops";
 
 type AppPitchPageProps = {
@@ -20,7 +19,6 @@ type AppPitchPageProps = {
   pitch: AppPitch;
   locale: LegalLocale;
   labels: {
-    allApps: string;
     howItWorks: string;
     screenshots: string;
     preview: string;
@@ -51,10 +49,6 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
     <div lang={locale} style={{ color: theme.ink }}>
       <section className="evening">
         <div className="shell">
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <Link href={localeHref("/apps", locale)} className="py-2.5 font-semibold underline underline-offset-4">{labels.allApps}</Link>
-            <LocaleSwitch path={`/apps/${app.id}`} locale={locale} />
-          </div>
           <div className="grid gap-10 pt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
             <div className="flex flex-col items-start self-center lg:pb-16">
               <h1>

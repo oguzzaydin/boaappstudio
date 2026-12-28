@@ -17,10 +17,14 @@ const onest = Onest({
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { appPitch } from "@/data/app-pitch";
+import { apps } from "@/data/apps";
 import { appThemes } from "@/data/app-themes";
 import { SITE_NAME, STUDIO_DESCRIPTION, TWITTER_SITE } from "@/lib/seo";
 
 const navColors = Object.fromEntries(Object.entries(appThemes).map(([id, { bg, fg }]) => [id, appPitch[id] ? { bg: "#0d2238", fg: "#fff" } : { bg, fg }]));
+
+// The [slug] pages of other apps are in English only.
+const bilingual = apps.filter(({ privacyPolicy }) => privacyPolicy.startsWith("/apps/")).map(({ id }) => id);
 
 export const viewport: Viewport = {
   themeColor: "#0d2238",
@@ -61,7 +65,7 @@ export default function RootLayout({
       <body
         className={`${gabarito.variable} ${onest.variable} flex min-h-screen flex-col font-sans`}
       >
-        <Navbar colors={navColors} />
+        <Navbar colors={navColors} bilingual={bilingual} />
         <main className="flex-grow">
           {children}
         </main>

@@ -51,7 +51,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={ficLegalPaths.terms}
             locale={locale}
-            showLocaleSwitch
             lastUpdated={ficLastUpdated[locale]}
             privacyNote={ficTermsPrivacyNote[locale]}
             extraSections={ficTermsSections[locale]}

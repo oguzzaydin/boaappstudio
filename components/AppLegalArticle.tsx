@@ -1,7 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import LocaleSwitch from "@/components/LocaleSwitch";
 import type { AppData } from "@/data/apps";
 import type { LegalBlock, LegalDoc, LegalLocale } from "@/data/rollbye-legal";
 import { localeHref, rollbyeLegalPaths, ui } from "@/data/rollbye-legal";
@@ -87,7 +86,6 @@ export default function AppLegalArticle({
                     >
                         <ArrowLeft className="mr-2 h-4 w-4 shrink-0" /> {backLabel ?? labels.backToApp}
                     </Link>
-                    <LocaleSwitch path={path} locale={locale} />
                 </div>
             </div>
 

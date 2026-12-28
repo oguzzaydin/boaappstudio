@@ -1,7 +1,6 @@
 import Link from "next/link";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
-import LocaleSwitch from "@/components/LocaleSwitch";
 import ShopGrid, { type ShopItem } from "@/components/ShopGrid";
 import Shopfront from "@/components/Shopfront";
 import Street from "@/components/Street";
@@ -52,7 +51,6 @@ export default async function Home({ searchParams }: PageProps) {
     <div lang={locale}>
       <section className="evening overflow-hidden">
         <div className="shell relative pb-6 pt-1">
-          <div className="flex justify-end sm:-ml-3 sm:justify-start"><LocaleSwitch path="/" locale={locale} /></div>
           <h1 className="display-lg mt-3 max-w-[12em]">{copy.headline}</h1>
           <p className="mt-4 max-w-[62ch] text-xl leading-normal lg:text-[1.4rem]">{copy.lead}</p>
           <div className="moon" aria-hidden="true" />

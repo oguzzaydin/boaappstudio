@@ -51,7 +51,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={kasetroLegalPaths.terms}
             locale={locale}
-            showLocaleSwitch
             lastUpdated={kasetroLastUpdated[locale]}
             privacyNote={kasetroTermsPrivacyNote[locale]}
             extraSections={kasetroTermsSections[locale]}

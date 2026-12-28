@@ -345,9 +345,10 @@ export const kasetroTr: Partial<AppData> = {
   tagline: "Telefonunun ana ekranı bir kasetçalar olsun.",
   description:
     "Kasetro, Android telefonunun ana ekranını bir kasetçalara çevirir. Uygulamaların küçük kasetler olur, çal tuşu müzik uygulamanı yönetir, büyük kasetin etiketinde günün yazar.",
-  screenshots: [1, 3, 4, 5, 6].map((n) => `/screenshots/kasetro/tr/${n}.webp`),
+  screenshots: [1, "shelf", 3, 4, 5, 6].map((n) => `/screenshots/kasetro/tr/${n}.webp`),
   screenshotAlts: [
     "Kırmızı kasetçalar ana ekranı: çevirmeli saat, büyük kaset ve uygulama kasetleri.",
+    "Raf: telefondaki bütün uygulamalar A’dan Z’ye kaset olarak dizili, altta arama kutusu.",
     "Altı kaset tasarımının olduğu görünüm ekranı.",
     "Uygulamaların A ve B yüzünde durduğu karma kaset.",
     "Gece başucu saati: büyük rakamlar ve sönük kaset.",

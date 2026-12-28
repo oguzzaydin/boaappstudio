@@ -49,7 +49,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={syLegalPaths.privacy}
             locale={locale}
-            showLocaleSwitch
             extraSections={syPrivacySections[locale]}
         />
     );

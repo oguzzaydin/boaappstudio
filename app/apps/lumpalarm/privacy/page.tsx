@@ -49,7 +49,6 @@ export default async function Page({ searchParams }: PageProps) {
             app={app}
             canonicalPath={dozelumpLegalPaths.privacy}
             locale={locale}
-            showLocaleSwitch
             extraSections={dozelumpPrivacySections[locale]}
         />
     );
