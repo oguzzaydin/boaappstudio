@@ -224,7 +224,7 @@ export default function AppTermsOfService({
                                     <a
                                         key={item.id}
                                         href={`#${item.id}`}
-                                        className="block px-3 py-2 text-sm font-medium text-ink/85 hover:bg-mint rounded-lg transition-colors"
+                                        className="block px-3 py-2 text-sm font-medium text-ink/85 hover:bg-ground rounded-lg transition-colors"
                                     >
                                         {item.label}
                                     </a>
@@ -261,7 +261,7 @@ export default function AppTermsOfService({
                                 ))}
                             </ul>
 
-                            <div className="rounded-3xl bg-mint p-6 flex gap-4">
+                            <div className="rounded-3xl bg-ground p-6 flex gap-4">
                                 <Info className="h-5 w-5 text-boa shrink-0 mt-0.5" />
                                 <p className="text-sm leading-relaxed">
                                     {t.openSource}

@@ -61,6 +61,16 @@ node docs/devir/karsilastir.mjs docs/devir/eski-site-92-adres.json yeni.json
 Derleme, tip kontrolü ve lint temiz, `npm test` 8/8 geçti, adres karşılaştırması `BAD 0`.
 70 sayfa 320 ve 360 piksel genişlikte denendi, yana taşan yok.
 
+## İkinci tasarım turu (28 Aralık 2026)
+
+Kullanıcı pembeyi ve genel renkleri beğenmedi, uygulama sayfalarının tanıtım sayfası gibi olmasını ve "Nasıl çalışır?" bölümünün denenebilmesini istedi. Yukarıdaki "Seven apps. One hungry boa." fikri bırakıldı.
+
+- Ana sayfa: `components/HomePhone.tsx` (denenebilir telefon, sayfa açılan uygulamanın rengini alır) ve `components/NeedList.tsx`
+- Denemeler: `components/AppDemo.tsx`, yedi uygulama, EN/TR, her biri `data/app-themes.ts` içindeki üç adımla aynı
+- Yeni uygulama sayfası: `components/AppPitchPage.tsx`, metni `data/app-pitch.ts`. Şimdilik yalnızca Outdex. Kaydı olmayan uygulama eski düzeni (`AppLanding.tsx`) kullanır
+- Kasetro'nun yayın sürümünde radyo yok: tanıtım metinlerinden ve görsellerden çıkarıldı, yasal metinlere dokunulmadı
+- Kullanıcı yönü onaylarsa: öbür altı uygulamanın `app-pitch.ts` metinleri, `/apps` sayfası, `public/icon.svg` ile favicon ve paylaşım görsellerindeki pembe
+
 ## Kalan işler
 
 `main` alındı, çakışma yok. Yılan küçüldü, destek adresi her yerde support@boaappstudio.com oldu. Bu yüzden karşılaştırmada e-posta satırları da değişmiş görünür.

@@ -126,12 +126,12 @@ export const appThemes: Record<string, AppTheme> = {
     steps: {
       en: [
         { title: "Make it your home screen", text: "Your apps line up as small tapes." },
-        { title: "Press play", text: "The radio starts, and six keys save your stations." },
+        { title: "Press play", text: "The keys on the player control your music app." },
         { title: "Change the look", text: "Switch colors and cassettes. One button brings your old home screen back." },
       ],
       tr: [
         { title: "Ana ekranın yap", text: "Uygulamaların küçük kasetler olarak dizilir." },
-        { title: "Oynat tuşuna bas", text: "Radyo başlar, altı tuş istasyonlarını saklar." },
+        { title: "Oynat tuşuna bas", text: "Kasetçaların tuşları müzik uygulamanı yönetir." },
         { title: "Görünümü değiştir", text: "Rengi ve kaseti değiştir. Tek tuşla eski ana ekranına dönersin." },
       ],
     },

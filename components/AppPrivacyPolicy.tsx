@@ -213,14 +213,14 @@ export default function AppPrivacyPolicy({
                                     <a
                                         key={item.id}
                                         href={`#${item.id}`}
-                                        className="block px-3 py-2 text-sm font-medium text-ink/85 hover:bg-mint rounded-lg transition-colors"
+                                        className="block px-3 py-2 text-sm font-medium text-ink/85 hover:bg-ground rounded-lg transition-colors"
                                     >
                                         {item.label}
                                     </a>
                                 ))}
                             </nav>
 
-                            <div className="rounded-3xl bg-mint p-6">
+                            <div className="rounded-3xl bg-ground p-6">
                                 <h4 className="font-bold mb-2">{t.haveQuestion}</h4>
                                 <p className="text-sm text-ink/75 mb-4">{t.privacyTeam}</p>
                                 <a href="mailto:support@boaappstudio.com" className="text-sm font-bold text-boa underline underline-offset-4">
@@ -235,7 +235,7 @@ export default function AppPrivacyPolicy({
 
                         {/* Header Section */}
                         <div id="introduction" className="flex flex-col sm:flex-row sm:items-center gap-6">
-                            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-3xl bg-mint">
+                            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-3xl bg-ground">
                                 {app.icon && app.icon.startsWith("/") ? (
                                     <Image src={app.icon} alt={app.name} fill className="object-cover" />
                                 ) : (
@@ -260,7 +260,7 @@ export default function AppPrivacyPolicy({
                                 <h3 className="font-display text-3xl font-bold tracking-tight mb-6">{t.policyHighlights}</h3>
                                 <div className="grid gap-6 md:grid-cols-3">
                                     {app.privacyHighlights.map((highlight, idx) => (
-                                        <div key={idx} className="rounded-3xl bg-mint p-6">
+                                        <div key={idx} className="rounded-3xl bg-ground p-6">
                                             <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-boa">
                                                 <IconRenderer name={highlight.icon} className="h-5 w-5" />
                                             </div>
@@ -296,7 +296,7 @@ export default function AppPrivacyPolicy({
                             <div className="space-y-4">
                                 {app.dataCollection && app.dataCollection.length > 0 ? (
                                     app.dataCollection.map((item, idx) => (
-                                        <div key={idx} className="flex gap-4 rounded-3xl bg-mint p-6">
+                                        <div key={idx} className="flex gap-4 rounded-3xl bg-ground p-6">
                                             <div className="mt-1 shrink-0 text-ink/75">
                                                 <IconRenderer name={item.icon} className="h-6 w-6" />
                                             </div>
@@ -307,7 +307,7 @@ export default function AppPrivacyPolicy({
                                         </div>
                                     ))
                                 ) : (
-                                    <div className="rounded-3xl bg-mint p-6">
+                                    <div className="rounded-3xl bg-ground p-6">
                                         <p className=" font-medium">{t.noData}</p>
                                     </div>
                                 )}
@@ -324,14 +324,14 @@ export default function AppPrivacyPolicy({
 
                             <div className="grid gap-4">
                                 {advertisingServices.map((service) => (
-                                    <div key={service.name} className="rounded-3xl bg-mint p-6">
+                                    <div key={service.name} className="rounded-3xl bg-ground p-6">
                                         <h4 className="font-bold mb-2">{service.name}</h4>
                                         <p className="text-sm text-ink/85 mb-3">{service.description}</p>
                                         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-boa underline underline-offset-4">{t.googlePrivacy}</a>
                                     </div>
                                 ))}
                                 {app.analyticsServices?.map((service) => (
-                                    <div key={service.name} className="rounded-3xl bg-mint p-6">
+                                    <div key={service.name} className="rounded-3xl bg-ground p-6">
                                         <h4 className="font-bold mb-2">{service.name}</h4>
                                         <p className="text-sm text-ink/85 mb-3">{service.description}</p>
                                         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-boa underline underline-offset-4">{t.googlePrivacy}</a>
@@ -432,7 +432,7 @@ export default function AppPrivacyPolicy({
                         </div>
 
                         {/* Contact */}
-                        <div id="contact-us" className="rounded-[2.5rem] bg-blush px-4 py-8 text-center sm:p-12">
+                        <div id="contact-us" className="rounded-[2.5rem] bg-ground px-4 py-8 text-center sm:p-12">
                             <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-boa mb-6">
                                 <Mail className="h-7 w-7" />
                             </div>

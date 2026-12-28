@@ -15,7 +15,7 @@ const resources = [
 export default function SupportPage() {
     return (
         <>
-            <section className="bg-blush">
+            <section className="bg-ground">
                 <div className="shell pb-16 pt-8 lg:pb-24 lg:pt-12">
                     <h1 className="display-lg">We are here to help.</h1>
                     <p className="mt-5 max-w-[52ch] text-lg leading-normal lg:text-xl">
@@ -58,7 +58,7 @@ export default function SupportPage() {
                 </ul>
             </section>
 
-            <section id="faqs" className="bg-mint">
+            <section id="faqs" className="bg-ground">
                 <div className="shell section-y grid gap-10 md:grid-cols-3">
                     {resources.map(({ title, text, href }) => (
                         <div key={href}>

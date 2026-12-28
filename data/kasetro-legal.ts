@@ -356,11 +356,10 @@ export const kasetroTr: Partial<AppData> = {
   name: "Kasetro: Kasetçalar Ana Ekran",
   tagline: "Telefonunun ana ekranı bir kasetçalar olsun.",
   description:
-    "Kasetro, Android telefonunun ana ekranını bir kasetçalara çevirir. Uygulamaların küçük kasetler olur, çal tuşu radyoyu açar, büyük kasetin etiketinde günün yazar.",
-  screenshots: [1, 2, 3, 4, 5, 6].map((n) => `/screenshots/kasetro/tr/${n}.webp`),
+    "Kasetro, Android telefonunun ana ekranını bir kasetçalara çevirir. Uygulamaların küçük kasetler olur, çal tuşu müzik uygulamanı yönetir, büyük kasetin etiketinde günün yazar.",
+  screenshots: [1, 3, 4, 5, 6].map((n) => `/screenshots/kasetro/tr/${n}.webp`),
   screenshotAlts: [
     "Kırmızı kasetçalar ana ekranı: çevirmeli saat, büyük kaset ve uygulama kasetleri.",
-    "Radyo: ışıklı kadran ve altı istasyon tuşu.",
     "Altı kaset tasarımının olduğu görünüm ekranı.",
     "Uygulamaların A ve B yüzünde durduğu karma kaset.",
     "Gece başucu saati: büyük rakamlar ve sönük kaset.",
@@ -372,8 +371,7 @@ export const kasetroTr: Partial<AppData> = {
   adNote: "Reklam kendiliğinden çıkmaz. Yalnızca bir rengi ya da kaseti 24 saat denemek için kendin seçersen izlersin.",
   features: [
     "Uygulamaların küçük kasetler olarak ana ekranında durur",
-    "Çal tuşu radyoyu açar; altı tuşa istasyon kaydedersin",
-    "Müzik uygulaman çalıyorsa aynı tuşlar onu yönetir",
+    "Müzik uygulaman çalarken kasetçaların tuşları onu yönetir",
     "Büyük kasetin etiketinde gün, alarm ya da kendi yazın",
     "Uygulamaları karma kasetlerde toplarsın",
     "Farklı renkler, kasetler ve gece için başucu saati",
@@ -384,7 +382,7 @@ export const kasetroTr: Partial<AppData> = {
   collectionLimits:
     "Uygulamalarınızın adları, aramalarınız, etiket yazınız ve ayarlarınız telefonunuzda kalır ve Boa Apps Studio’ya gönderilmez. Hesap ve sunucu yoktur. Uygulama konum, rehber, mikrofon, kamera veya fotoğraf erişimi istemez. Bildirim erişimi ve takvim isteğe bağlıdır.",
   dataUsageNote:
-    "Uygulamalarının adları ve yazdıkların telefonunda kalır; hesap yoktur. Radyo listesi radio-browser.info’dan gelir. İzlemeyi seçtiğin reklamlar için Google AdMob, evet dersen kullanım sayıları için Google Firebase, paket doğrulaması için RevenueCat kullanılır.",
+    "Uygulamalarının adları ve yazdıkların telefonunda kalır; hesap yoktur. İzlemeyi seçtiğin reklamlar için Google AdMob, evet dersen kullanım sayıları için Google Firebase, paket doğrulaması için RevenueCat kullanılır.",
   advertisingIntro:
     "Reklam yalnızca siz bir video izlemeyi seçerseniz, kullanım sayıları ise yalnızca evet derseniz çalışır. Uygulamalarınızın adları ve yazdıklarınız bu hizmetlere gönderilmez.",
   advertisingServices: [
@@ -456,8 +454,8 @@ export const kasetroTr: Partial<AppData> = {
       answer: "Renk düğmesine dokun, Ayarlar’ı aç. En üstte “Eski ana ekranıma dön” düğmesi var. Uygulamaların yerinde durur.",
     },
     {
-      question: "Radyo için Spotify gerekir mi?",
-      answer: "Hayır. Çal tuşu radyoyu açar, internet yeterli. Müzik uygulaman çalıyorsa aynı tuşlar onu yönetir.",
+      question: "Müzik çalar mı?",
+      answer: "Müziği kendi müzik uygulaman çalar. O çalarken kasetçaların tuşları onu yönetir.",
     },
     {
       question: "Ana ekranımda reklam çıkar mı?",
@@ -465,7 +463,7 @@ export const kasetroTr: Partial<AppData> = {
     },
     {
       question: "Ücretsiz mi?",
-      answer: "Evet. Ana ekran, radyo, iki renk ve iki kaset ücretsizdir. İsteğe bağlı paket tek ödemedir, abonelik yoktur.",
+      answer: "Evet. Ana ekran, iki renk ve iki kaset ücretsizdir. İsteğe bağlı paket tek ödemedir, abonelik yoktur.",
     },
     {
       question: "iPhone’da var mı?",

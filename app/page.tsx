@@ -1,8 +1,8 @@
-import AppList from "@/components/AppList";
-import BoaHero from "@/components/BoaHero";
 import FAQ from "@/components/FAQ";
+import HomePhone from "@/components/HomePhone";
 import JsonLd from "@/components/JsonLd";
-import { hasLink } from "@/data/app-themes";
+import NeedList from "@/components/NeedList";
+import { appTheme, hasLink } from "@/data/app-themes";
 import { apps } from "@/data/apps";
 import { faqData } from "@/data/faq";
 import { appListJsonLd, faqNode, organizationJsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
@@ -12,6 +12,11 @@ const inWords = (count: number) => numbers[count] ?? String(count);
 
 const published = apps.filter((app) => hasLink(app.storeLinks.googlePlay));
 const upcoming = apps.filter((app) => !hasLink(app.storeLinks.googlePlay));
+
+const phoneApps = apps.map(({ id, icon, storeLinks }) => {
+  const { shortName, line, bg, fg } = appTheme(id);
+  return { id, icon, line, bg, fg, name: shortName, playUrl: hasLink(storeLinks.googlePlay) ? storeLinks.googlePlay : undefined };
+});
 
 export const metadata = pageMetadata({
   title: "Boa Apps Studio – Small Android Apps with Character",
@@ -24,27 +29,14 @@ export const metadata = pageMetadata({
 export default function Home() {
   return (
     <>
-      <section className="bg-blush pb-6 lg:pb-12">
-        <div className="shell grid items-end gap-6 pb-6 pt-8 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14 lg:pb-9 lg:pt-12">
-          <h1 className="display-xl md:whitespace-nowrap">
-            {inWords(apps.length)} apps.{" "}
-            <br />
-            One hungry boa.
-          </h1>
-          <p className="mb-2 max-w-[36ch] md:justify-self-end text-lg leading-normal text-pretty lg:text-[1.35rem]">
-            Boa Apps Studio makes small mobile apps: an alarm with a sleepy creature, letters you deliver on foot, a phone that
-            becomes a cassette player.
-          </p>
-        </div>
-        <BoaHero />
-      </section>
+      <HomePhone apps={phoneApps} />
 
       <section className="shell section-y">
-        <h2 className="display-md mb-9 lg:mb-14">What’s inside</h2>
-        <AppList />
+        <h2 className="display-md mb-9 lg:mb-14">What do you need today?</h2>
+        <NeedList />
       </section>
 
-      <section id="faq" className="bg-mint">
+      <section id="faq" className="bg-ground">
         <div className="shell section-y grid items-start gap-12 md:grid-cols-2 md:gap-20">
           <div>
             <h2 className="display-md">Questions people ask</h2>

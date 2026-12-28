@@ -113,7 +113,7 @@ export default function AppLegalArticle({
                                         <a
                                             key={block.heading}
                                             href={`#${slugify(block.heading)}`}
-                                            className="block px-3 py-2 text-sm font-medium text-ink/85 hover:bg-mint rounded-lg transition-colors"
+                                            className="block px-3 py-2 text-sm font-medium text-ink/85 hover:bg-ground rounded-lg transition-colors"
                                         >
                                             {block.heading}
                                         </a>
@@ -129,7 +129,7 @@ export default function AppLegalArticle({
                                         <Link
                                             key={item.href}
                                             href={localeHref(item.href, locale)}
-                                            className="block px-3 py-2 text-sm font-medium text-ink/85 hover:bg-mint rounded-lg transition-colors"
+                                            className="block px-3 py-2 text-sm font-medium text-ink/85 hover:bg-ground rounded-lg transition-colors"
                                         >
                                             {item.label}
                                         </Link>

@@ -8,7 +8,7 @@ type FooterLink = { label: string; href: string };
 function Column({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div>
-      <h2 className="mb-2 font-display text-xl font-bold text-blush">{title}</h2>
+      <h2 className="mb-2 font-display text-xl font-bold text-boa-light">{title}</h2>
       <ul>
         {links.map(({ label, href }) => (
           <li key={href}>
@@ -37,10 +37,10 @@ export default function Footer() {
   const half = Math.ceil(appLinks.length / 2);
 
   return (
-    <footer className="bg-boa text-white">
+    <footer className="bg-ink text-white">
       <div className="shell pb-10 pt-22">
         <div className="grid items-end gap-10 md:grid-cols-2">
-          <p className="display-md text-blush">Something wrong? Write to us.</p>
+          <p className="display-md text-boa-light">Something wrong? Write to us.</p>
           <div className="flex flex-col items-start gap-3.5">
             <a
               href="mailto:support@boaappstudio.com"
@@ -68,7 +68,7 @@ export default function Footer() {
           <Column title="Follow" links={socialProfiles.map(({ name, href }) => ({ label: name, href }))} />
         </nav>
 
-        <p className="mt-16 text-[15px] text-[#cfe9db]">© {new Date().getFullYear()} Boa Apps Studio. All rights reserved.</p>
+        <p className="mt-16 text-[15px] text-[#c3cbe0]">© {new Date().getFullYear()} Boa Apps Studio. All rights reserved.</p>
       </div>
     </footer>
   );

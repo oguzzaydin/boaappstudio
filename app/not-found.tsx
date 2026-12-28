@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <section className="bg-blush">
+    <section className="bg-ground">
       <div className="shell pb-24 pt-8 lg:pb-32 lg:pt-12">
         <h1 className="display-lg">The boa did not eat this page.</h1>
         <p className="mt-5 max-w-[46ch] text-lg leading-normal lg:text-xl">

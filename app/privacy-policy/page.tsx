@@ -20,7 +20,7 @@ export default function GeneralPrivacyPolicy() {
                 ])}
             />
             {/* Header */}
-            <div className="bg-mint">
+            <div className="bg-ground">
                 <div className="shell py-16 sm:py-24">
                     <div className="max-w-3xl mx-auto text-center">
                         <div className="inline-flex items-center justify-center p-3 mb-6 rounded-2xl bg-white text-boa">
@@ -166,7 +166,7 @@ export default function GeneralPrivacyPolicy() {
                         <p>
                             If you have any questions about this Privacy Policy, please contact us at:
                         </p>
-                        <div className="mt-4 p-6 bg-mint rounded-2xl border border-ink/15">
+                        <div className="mt-4 p-6 bg-ground rounded-2xl border border-ink/15">
                             <p className="font-medium mb-2">
                                 Email: <a href="mailto:support@boaappstudio.com" className="text-boa underline underline-offset-4">support@boaappstudio.com</a>
                             </p>

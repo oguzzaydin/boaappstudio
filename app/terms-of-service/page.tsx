@@ -19,7 +19,7 @@ export default function GeneralTermsOfService() {
                 ])}
             />
             {/* Header */}
-            <div className="bg-mint">
+            <div className="bg-ground">
                 <div className="shell py-16 sm:py-24">
                     <div className="max-w-3xl mx-auto text-center">
                         <div className="inline-flex items-center justify-center p-3 mb-6 bg-white rounded-2xl text-boa">

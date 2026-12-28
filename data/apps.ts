@@ -725,7 +725,6 @@ export const apps: AppData[] = [
     icon: "/icons/kasetro.png",
     screenshots: [
       "/screenshots/kasetro/en/1.webp",
-      "/screenshots/kasetro/en/2.webp",
       "/screenshots/kasetro/en/3.webp",
       "/screenshots/kasetro/en/4.webp",
       "/screenshots/kasetro/en/5.webp",
@@ -745,10 +744,9 @@ export const apps: AppData[] = [
     ogImageHeight: 500,
     locales: ["en", "tr"],
     tagline: "Turn your phone’s home screen into a cassette player.",
-    description: "Kasetro turns the home screen of your Android phone into a cassette player. Your apps become small tapes, the play key starts the radio, and the big cassette’s label shows your day.",
+    description: "Kasetro turns the home screen of your Android phone into a cassette player. Your apps become small tapes, the play key controls your music app, and the big cassette’s label shows your day.",
     screenshotAlts: [
       "Red cassette player home screen with a flip clock, a big cassette, and app tapes.",
-      "Radio with a lit dial and six station keys.",
       "Look screen with six cassette designs.",
       "A mixtape with apps on side A and side B.",
       "Bedside clock for the night, with big digits and a dim cassette.",
@@ -759,8 +757,7 @@ export const apps: AppData[] = [
     adNote: "No ad appears by itself. You watch one only if you choose to, to try a color or cassette for 24 hours.",
     features: [
       "Your apps sit on the home screen as small tapes",
-      "The play key starts the radio, and six keys save your stations",
-      "When your music app is playing, the same keys control it",
+      "When your music app is playing, the keys on the player control it",
       "The big cassette’s label shows the day, your alarm, or your own words",
       "Mixtapes that keep apps together",
       "Different colors and cassettes, and a bedside clock for the night",
@@ -769,7 +766,7 @@ export const apps: AppData[] = [
     ],
     lastUpdated: "December 28, 2026",
     collectionLimits: "The names of your apps, your searches, your label text, and your settings stay on your phone and are not sent to Boa Apps Studio. There is no account and no server. The app does not request access to your location, contacts, microphone, camera, or photos. Notification access and the calendar are optional.",
-    dataUsageNote: "The names of your apps and what you write stay on your phone, and there is no account. The radio list comes from radio-browser.info. Google AdMob is used for ads you choose to watch, Google Firebase for usage counts if you say yes, and RevenueCat to validate the pack.",
+    dataUsageNote: "The names of your apps and what you write stay on your phone, and there is no account. Google AdMob is used for ads you choose to watch, Google Firebase for usage counts if you say yes, and RevenueCat to validate the pack.",
     advertisingIntro: "Ads run only if you choose to watch a video, and usage counts only if you say yes. The names of your apps and what you write are not sent to these services.",
     advertisingServices: [
       {
@@ -838,8 +835,8 @@ export const apps: AppData[] = [
         answer: "Tap the Color button and open Settings. The button to go back is at the top. Your apps stay where they are."
       },
       {
-        question: "Do I need Spotify for the radio?",
-        answer: "No. The play key starts the radio, and an internet connection is enough. When your music app is playing, the same keys control it."
+        question: "Does it play music?",
+        answer: "Your own music app plays it. While it is playing, the keys on the cassette player control it."
       },
       {
         question: "Will I see ads on my home screen?",
@@ -847,7 +844,7 @@ export const apps: AppData[] = [
       },
       {
         question: "Is it free?",
-        answer: "Yes. The home screen, the radio, two colors, and two cassettes are free. The optional pack is one payment, with no subscription."
+        answer: "Yes. The home screen, two colors, and two cassettes are free. The optional pack is one payment, with no subscription."
       },
       {
         question: "Is there an iPhone version?",

@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import AppPitchPage from "@/components/AppPitchPage";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
 import LocaleSwitch from "@/components/LocaleSwitch";
 import ScreenshotStrip from "@/components/ScreenshotStrip";
 import StoreBadge from "@/components/StoreBadge";
 import YouTubeLite from "@/components/YouTubeLite";
+import { appPitch } from "@/data/app-pitch";
 import { appTheme, hasLink, priceLine } from "@/data/app-themes";
 import type { AppData } from "@/data/apps";
 import type { LegalLocale } from "@/data/rollbye-legal";
@@ -94,6 +96,40 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
             </div>
         ) : null;
 
+    const status = `${[
+        priceLine(app.monetization),
+        hasLink(googlePlay) ? null : t.comingToPlay,
+        appStore === "#" ? t.comingToIphone : null,
+    ]
+        .filter(Boolean)
+        .join(". ")}.`;
+    const questionsTitle = t.questions(theme.shortName && locale === "en" ? theme.shortName : app.name.split(":")[0]);
+    const breadcrumb = breadcrumbJsonLd([
+        { name: t.home, path: "/" },
+        { name: t.apps, path: "/apps" },
+        { name: app.name, path: localeHref(`/apps/${app.id}`, locale) },
+    ]);
+
+    const pitch = appPitch[app.id]?.[locale];
+    if (pitch) {
+        const questions = pitch.questions.flatMap(({ known, more }) => [...known.flatMap((index) => app.faqs?.[index] ?? []), ...more]);
+        return (
+            <>
+                <AppPitchPage
+                    app={app}
+                    pitch={pitch}
+                    locale={locale}
+                    labels={{ ...t, status, version: t.version(app.version, app.lastUpdated), questions: questionsTitle }}
+                    storeBadges={storeBadges}
+                    legalLinks={legalLinks.map(({ label, path }) => ({ label, href: localeHref(path, locale) }))}
+                />
+                <JsonLd data={breadcrumb} />
+                {softwareApp ? <JsonLd data={softwareApp} /> : null}
+                <JsonLd data={faqPageJsonLd(questions)} />
+            </>
+        );
+    }
+
     return (
         <div lang={locale} style={{ color: theme.ink }}>
             <section style={{ background: theme.bg, color: theme.fg }}>
@@ -119,16 +155,7 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
                             <h1 className="display-lg">{app.name}</h1>
                             <p className="max-w-[40ch] text-xl leading-normal text-pretty lg:text-[1.4rem]">{app.description}</p>
                             {storeBadges}
-                            <p className="font-semibold">
-                                {[
-                                    priceLine(app.monetization),
-                                    hasLink(googlePlay) ? null : t.comingToPlay,
-                                    appStore === "#" ? t.comingToIphone : null,
-                                ]
-                                    .filter(Boolean)
-                                    .join(". ")}
-                                .
-                            </p>
+                            <p className="font-semibold">{status}</p>
                         </div>
 
                         {heroShot ? (
@@ -231,7 +258,7 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
             {app.faqs && app.faqs.length > 0 ? (
                 <section id="faq" className="shell section-y grid items-start gap-12 md:grid-cols-2 md:gap-20">
                     <div>
-                        <h2 className="display-md">{t.questions(theme.shortName && locale === "en" ? theme.shortName : app.name.split(":")[0])}</h2>
+                        <h2 className="display-md">{questionsTitle}</h2>
                         <p className="mt-6 text-lg leading-relaxed">
                             {t.askUs}{" "}
                             <a
@@ -255,13 +282,7 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
                 </section>
             ) : null}
 
-            <JsonLd
-                data={breadcrumbJsonLd([
-                    { name: t.home, path: "/" },
-                    { name: t.apps, path: "/apps" },
-                    { name: app.name, path: localeHref(`/apps/${app.id}`, locale) },
-                ])}
-            />
+            <JsonLd data={breadcrumb} />
             {softwareApp ? <JsonLd data={softwareApp} /> : null}
             {app.faqs && app.faqs.length > 0 ? <JsonLd data={faqPageJsonLd(app.faqs)} /> : null}
         </div>

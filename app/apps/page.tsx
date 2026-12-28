@@ -20,7 +20,7 @@ export default function AppsPage() {
         ])}
       />
       <JsonLd data={{ "@context": "https://schema.org", ...appListJsonLd(apps) }} />
-      <section className="bg-blush">
+      <section className="bg-ground">
         <div className="shell pb-14 pt-8 lg:pb-20 lg:pt-12">
           <h1 className="display-lg">All our apps</h1>
           <p className="mt-5 max-w-[46ch] text-lg leading-normal lg:text-xl">

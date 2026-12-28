@@ -22,7 +22,7 @@ import { SITE_NAME, STUDIO_DESCRIPTION, TWITTER_SITE } from "@/lib/seo";
 const navColors = Object.fromEntries(Object.entries(appThemes).map(([id, { bg, fg }]) => [id, { bg, fg }]));
 
 export const viewport: Viewport = {
-  themeColor: "#f9b9d0",
+  themeColor: "#e6ecf7",
 };
 
 // Titles, canonicals and social images are set per page with pageMetadata().
