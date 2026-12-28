@@ -13,7 +13,7 @@ Apps are free and ad-supported. They do not require an account. Prank apps simul
 - [Rollbye terms of use](https://boaappstudio.com/apps/rollbye/terms)
 - [Rollbye delete data](https://boaappstudio.com/apps/rollbye/delete-data)
 - [Rollbye support](https://boaappstudio.com/apps/rollbye/support)
-- [Çengel Bulmaca: Günlük Kelime](https://boaappstudio.com/apps/cengel-bulmaca): Turkish daily crossword (çengel bulmaca) and newspaper puzzle game with 123 handcrafted puzzles, a puzzle of the day, and a daily streak. It works offline, progress stays on the device, and there is no account. It is free with optional rewarded hint ads. Optional Pro (yearly subscription or lifetime unlock) removes ads and unlocks unlimited hints.
+- [Çengel Bulmaca: Günlük Kelime](https://boaappstudio.com/apps/cengel-bulmaca): Turkish daily crossword (çengel bulmaca) and newspaper puzzle game with 123 handcrafted puzzles, a puzzle of the day, and a daily streak. It works offline, progress stays on the device, and there is no account. It is free with optional rewarded hint ads. Optional Pro (yearly subscription or lifetime unlock) removes ads and unlocks unlimited hints. Install: https://play.google.com/store/apps/details?id=com.boaapps.cengel
 - [Çengel Bulmaca privacy policy](https://boaappstudio.com/apps/cengel-bulmaca/privacy)
 - [Çengel Bulmaca terms of use](https://boaappstudio.com/apps/cengel-bulmaca/terms)
 - [Çengel Bulmaca delete data](https://boaappstudio.com/apps/cengel-bulmaca/delete-data)
@@ -22,7 +22,7 @@ Apps are free and ad-supported. They do not require an account. Prank apps simul
 - [Walking to You terms of use](https://boaappstudio.com/apps/sanayuruyorum/terms)
 - [Walking to You delete data](https://boaappstudio.com/apps/sanayuruyorum/delete-data)
 - [Walking to You support](https://boaappstudio.com/apps/sanayuruyorum/support)
-- [Outdex: App Blocker Quests](https://boaappstudio.com/apps/outdex): Locks a chosen app until you find a small real thing and take a photo of it. The find becomes a sticker in an album. Photos and app names stay on the phone, and there is no account and no ads. It is free, with an optional Plus. It is not yet available in the stores.
+- [Outdex: App Blocker Quests](https://boaappstudio.com/apps/outdex): Locks a chosen app until you find a small real thing and take a photo of it. The find becomes a sticker in an album. Photos and app names stay on the phone, and there is no account and no ads. It is free, with an optional Plus. Install: https://play.google.com/store/apps/details?id=com.boaapps.outdex
 - [Outdex privacy policy](https://boaappstudio.com/apps/outdex/privacy)
 - [Outdex terms of use](https://boaappstudio.com/apps/outdex/terms)
 - [Outdex delete data](https://boaappstudio.com/apps/outdex/delete-data)
@@ -30,7 +30,7 @@ Apps are free and ad-supported. They do not require an account. Prank apps simul
 - [Kasetro privacy policy](https://boaappstudio.com/apps/kasetro/privacy)
 - [Kasetro terms of use](https://boaappstudio.com/apps/kasetro/terms)
 - [Kasetro delete data](https://boaappstudio.com/apps/kasetro/delete-data)
-- [Dozelump: Wake Up Alarm Clock](https://boaappstudio.com/apps/lumpalarm): An alarm clock where you wake a sleepy creature every morning and keep the dream it tells you. Alarms and dreams stay on the phone, and there is no account and no ads. It is free, with an optional Plus. It is not yet available in the stores.
+- [Dozelump: Cute Alarm Clock](https://boaappstudio.com/apps/lumpalarm): An alarm clock where you wake a sleepy creature every morning and keep the dream it tells you. Alarms and dreams stay on the phone, and there is no account and no ads. It is free, with an optional Plus. Install: https://play.google.com/store/apps/details?id=com.boaapps.lumpalarm
 - [Dozelump privacy policy](https://boaappstudio.com/apps/lumpalarm/privacy)
 - [Dozelump terms of use](https://boaappstudio.com/apps/lumpalarm/terms)
 - [Dozelump delete data](https://boaappstudio.com/apps/lumpalarm/delete-data)

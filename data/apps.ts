@@ -72,7 +72,7 @@ export const apps: AppData[] = [
     tagline: "For entertainment and personal use.",
     description:
       "Stuck in a boring meeting? On a bad date? Let your phone ring, then get up and leave. Pick a caller, set the time and see a realistic incoming call screen. The app does not place real calls and is not an emergency service.",
-    version: "1.7.6",
+    version: "1.7.11",
     icon: "/icons/fake-incoming-call.png",
     screenshots: [
       "/screenshots/fake-incoming-call/1.webp",
@@ -257,7 +257,7 @@ export const apps: AppData[] = [
     tagline: "Swipe Photo Cleaner",
     description:
       "Rollbye helps you review your photo and video library month by month. Swipe right to keep, left to add to Delete Box. Photos stay on your device — no account, no upload.",
-    version: "1.0.0",
+    version: "1.0.2",
     icon: "/icons/rollbye.png",
     screenshots: [
       "/screenshots/rollbye/1.webp",
@@ -441,7 +441,7 @@ export const apps: AppData[] = [
       "Handwriting and dark theme. Choose what you like in Settings."
     ],
     storeLinks: {
-      googlePlay: "#",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.boaapps.cengel",
       appStore: "#"
     },
     monetization: "Free • optional Pro",
@@ -563,7 +563,7 @@ export const apps: AppData[] = [
     tagline: "Deliver letters by walking.",
     description:
       "Write a short letter to someone you love. It moves towards their door as you walk. When you arrive, you send a link; they open the door in their browser and read your letter, no app needed. Known as Sana Yürüyorum in Turkish.",
-    version: "1.0.0",
+    version: "1.1.0",
     icon: "/icons/sanayuruyorum.png",
     screenshots: [
       "/screenshots/sanayuruyorum/en/1.webp",
@@ -858,7 +858,7 @@ export const apps: AppData[] = [
   {
     id: "outdex",
     name: "Outdex: App Blocker Quests",
-    version: "1.0.0",
+    version: "1.0.1",
     icon: "/icons/outdex.png",
     screenshots: [
       "/screenshots/outdex/en/1.webp",
@@ -868,7 +868,7 @@ export const apps: AppData[] = [
       "/screenshots/outdex/en/5.webp"
     ],
     storeLinks: {
-      googlePlay: "#",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.boaapps.outdex",
       appStore: "#"
     },
     privacyPolicy: "/apps/outdex/privacy",
@@ -1005,7 +1005,7 @@ export const apps: AppData[] = [
       "/screenshots/lumpalarm/en/5.webp"
     ],
     storeLinks: {
-      googlePlay: "#",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.boaapps.lumpalarm",
       appStore: "#"
     },
     privacyPolicy: "/apps/lumpalarm/privacy",
