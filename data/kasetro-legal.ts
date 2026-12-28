@@ -53,25 +53,19 @@ export const kasetroPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Notification access (optional)",
       paragraphs: [
-        "If you turn on the notification lamp, Android asks you to allow notification access. Kasetro uses it to count waiting notifications and to show and control the song that is playing. Kasetro does not read what your notifications say. The count and the song title are shown on the phone and are not sent anywhere. You can turn the access off in Android settings at any time.",
+        "Kasetro asks for notification access the first time you open it and tells you why. You can refuse and allow it later. Kasetro uses it to count waiting notifications for the notification lamp, and to show the name of the song on the cassette label and control it. Kasetro does not read what your notifications say. The count and the song title are shown on the phone and are not sent anywhere. You can turn the access off in Android settings at any time.",
       ],
     },
     {
       heading: "Calendar (optional)",
       paragraphs: [
-        "If you allow calendar access, the B side of the big cassette shows today’s events. Kasetro reads them on the phone to show them. It does not change your calendar and does not send its entries anywhere. You can refuse and still use the app.",
-      ],
-    },
-    {
-      heading: "Radio",
-      paragraphs: [
-        "When you use the radio, the app gets the list of stations from the public directory radio-browser.info and sends it only your country code. The sound comes straight from the server of the station you play. As with any internet connection, the directory and the station can see your IP address and technical details of the connection. They work under their own privacy rules. The radio does not record your voice or use the microphone.",
+        "Kasetro asks for calendar access the first time you open it and tells you why. If you allow it, the B side of the big cassette shows today’s events. Kasetro reads them on the phone to show them. It does not change your calendar and does not send its entries anywhere. You can refuse and still use the app, or allow it later.",
       ],
     },
     {
       heading: "Data stored only on your phone",
       paragraphs: [
-        "Your colors, tapes, mixtapes, label text, radio keys, hidden apps, and settings are stored on your phone and are excluded from Android cloud backup. If you save a backup file, you choose where it goes, and we do not receive it. Uninstalling the app removes the data stored in it, but not backup files you saved elsewhere.",
+        "Your colors, tapes, mixtapes, label text, hidden apps, and settings are stored on your phone and are excluded from Android cloud backup. If you save a backup file, you choose where it goes, and we do not receive it. Uninstalling the app removes the data stored in it, but not backup files you saved elsewhere.",
       ],
     },
     {
@@ -121,25 +115,19 @@ export const kasetroPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Bildirim erişimi (isteğe bağlı)",
       paragraphs: [
-        "Bildirim lambasını açarsanız Android sizden bildirim erişimi için izin ister. Kasetro bu izni bekleyen bildirimleri saymak ve çalan şarkıyı gösterip yönetmek için kullanır. Bildirimlerinizde ne yazdığını okumaz. Sayı ve şarkı adı telefonda gösterilir, hiçbir yere gönderilmez. İzni Android ayarlarından istediğiniz zaman kapatabilirsiniz.",
+        "Kasetro, uygulamayı ilk açtığınızda nedenini söyleyerek bildirim erişimi ister. İzin vermeyebilir, daha sonra da verebilirsiniz. Kasetro bu izni bildirim lambası için bekleyen bildirimleri saymak, çalan şarkının adını kasetin etiketinde göstermek ve şarkıyı yönetmek için kullanır. Bildirimlerinizde ne yazdığını okumaz. Sayı ve şarkı adı telefonda gösterilir, hiçbir yere gönderilmez. İzni Android ayarlarından istediğiniz zaman kapatabilirsiniz.",
       ],
     },
     {
       heading: "Takvim (isteğe bağlı)",
       paragraphs: [
-        "Takvim izni verirseniz büyük kasetin B yüzünde bugünkü etkinlikleriniz görünür. Kasetro onları göstermek için telefonda okur. Takviminizi değiştirmez ve kayıtlarını hiçbir yere göndermez. İzin vermeden de uygulamayı kullanabilirsiniz.",
-      ],
-    },
-    {
-      heading: "Radyo",
-      paragraphs: [
-        "Radyoyu kullandığınızda uygulama, istasyon listesini herkese açık radio-browser.info dizininden alır ve oraya yalnızca ülke kodunuzu gönderir. Ses, çaldığınız istasyonun sunucusundan doğrudan gelir. Her internet bağlantısında olduğu gibi dizin ve istasyon, IP adresinizi ve bağlantının teknik bilgilerini görebilir. Onlar kendi gizlilik kurallarına göre çalışır. Radyo sesinizi kaydetmez ve mikrofonu kullanmaz.",
+        "Kasetro, uygulamayı ilk açtığınızda nedenini söyleyerek takvim izni ister. İzin verirseniz büyük kasetin B yüzünde bugünkü etkinlikleriniz görünür. Kasetro onları göstermek için telefonda okur. Takviminizi değiştirmez ve kayıtlarını hiçbir yere göndermez. İzin vermeden de uygulamayı kullanabilir, izni daha sonra verebilirsiniz.",
       ],
     },
     {
       heading: "Yalnızca telefonunuzda saklanan veriler",
       paragraphs: [
-        "Renkleriniz, kasetleriniz, karma kasetleriniz, etiket yazınız, radyo tuşlarınız, gizlediğiniz uygulamalar ve ayarlarınız telefonunuzda saklanır ve Android bulut yedeğine dahil edilmez. Yedek dosyası kaydederseniz nereye konacağını siz seçersiniz, dosya bize gelmez. Uygulamayı kaldırmak içindeki verileri siler, ancak başka yere kaydettiğiniz yedek dosyalarını silmez.",
+        "Renkleriniz, kasetleriniz, karma kasetleriniz, etiket yazınız, gizlediğiniz uygulamalar ve ayarlarınız telefonunuzda saklanır ve Android bulut yedeğine dahil edilmez. Yedek dosyası kaydederseniz nereye konacağını siz seçersiniz, dosya bize gelmez. Uygulamayı kaldırmak içindeki verileri siler, ancak başka yere kaydettiğiniz yedek dosyalarını silmez.",
       ],
     },
     {
@@ -178,15 +166,15 @@ export const kasetroTermsSections: Record<LegalLocale, LegalBlock[]> = {
       ],
     },
     {
-      heading: "Radio stations",
+      heading: "The music keys",
       paragraphs: [
-        "The stations are run by other companies and people. We do not own, choose, or record their broadcasts, and we are not responsible for what they play. A station can stop or change without notice. The radio uses the internet, and your mobile operator may charge you for data.",
+        "The three music keys control the music app on your phone, such as Spotify: play, pause, previous, and next. Kasetro has no music of its own. If nothing starts when you press Play, it opens your music app. That app works under its own terms, and it may use the internet.",
       ],
     },
     {
       heading: "Free version and Kasetro Pack",
       paragraphs: [
-        "The free version includes the home screen, the radio, and some colors and cassettes. The Kasetro Pack is a one-time purchase that opens the other colors and cassettes and lets you make your own color. It is not a subscription and does not renew. The price is shown before you confirm.",
+        "The free version includes the home screen, the music keys, and some colors and cassettes. The Kasetro Pack is a one-time purchase that opens the other colors and cassettes and lets you make your own color. It is not a subscription and does not renew. The price is shown before you confirm.",
         "The purchase belongs to your Google Play account and can be brought back with “Restore my purchase”. Google Play handles payments and refunds under its own terms. Nothing here limits your mandatory consumer rights.",
       ],
     },
@@ -211,15 +199,15 @@ export const kasetroTermsSections: Record<LegalLocale, LegalBlock[]> = {
       ],
     },
     {
-      heading: "Radyo istasyonları",
+      heading: "Müzik tuşları",
       paragraphs: [
-        "İstasyonları başka şirketler ve kişiler işletir. Yayınların sahibi değiliz, onları seçmeyiz ve kaydetmeyiz; çaldıklarından sorumlu değiliz. Bir istasyon haber vermeden kapanabilir veya değişebilir. Radyo internet kullanır ve operatörünüz veri için ücret alabilir.",
+        "Üç müzik tuşu, telefonunuzdaki müzik uygulamasını (örneğin Spotify) yönetir: çal, duraklat, önceki, sonraki. Kasetro’nun kendi müziği yoktur. Çal tuşuna bastığınızda bir şey başlamazsa müzik uygulamanızı açar. O uygulama kendi koşullarına göre çalışır ve internet kullanabilir.",
       ],
     },
     {
       heading: "Ücretsiz sürüm ve Kasetro Paketi",
       paragraphs: [
-        "Ücretsiz sürümde ana ekran, radyo ve bazı renkler ile kasetler bulunur. Kasetro Paketi, diğer renkleri ve kasetleri açan ve kendi renginizi yapmanızı sağlayan tek seferlik bir satın almadır. Abonelik değildir ve yenilenmez. Fiyat, onaylamadan önce gösterilir.",
+        "Ücretsiz sürümde ana ekran, müzik tuşları ve bazı renkler ile kasetler bulunur. Kasetro Paketi, diğer renkleri ve kasetleri açan ve kendi renginizi yapmanızı sağlayan tek seferlik bir satın almadır. Abonelik değildir ve yenilenmez. Fiyat, onaylamadan önce gösterilir.",
         "Satın alma Google Play hesabınıza aittir ve “Satın almayı geri yükle” ile geri getirilebilir. Ödeme ve iadeleri Google Play kendi koşullarına göre yürütür. Buradaki hiçbir hüküm zorunlu tüketici haklarınızı sınırlamaz.",
       ],
     },
@@ -424,12 +412,6 @@ export const kasetroTr: Partial<AppData> = {
         "Uygulama listeniz, renkleriniz, kasetleriniz, etiket yazınız ve ayarlarınız yalnızca telefonunuzda saklanır.",
     },
     {
-      icon: "MapPin",
-      title: "Radyo için ülke kodu",
-      description:
-        "Yakındaki istasyonları bulmak için radio-browser.info’ya ülke kodu gönderilir. Dizin ve çaldığınız istasyon IP adresinizi görebilir. Konum izni istenmez.",
-    },
-    {
       icon: "BarChart",
       title: "Kullanım sayıları",
       description:
@@ -455,7 +437,7 @@ export const kasetroTr: Partial<AppData> = {
     },
     {
       question: "Müzik çalar mı?",
-      answer: "Müziği kendi müzik uygulaman çalar. O çalarken kasetçaların tuşları onu yönetir.",
+      answer: "Müziği kendi müzik uygulaman çalar, örneğin Spotify. Kasetçaların üç tuşu çal ve duraklat, önceki ve sonraki tuşlarıdır. Çal’a bastığında bir şey başlamazsa Kasetro müzik uygulamanı açar. Hangi uygulama olacağını seçmek için Çal tuşuna basılı tut.",
     },
     {
       question: "Ana ekranımda reklam çıkar mı?",

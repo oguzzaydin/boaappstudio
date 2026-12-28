@@ -808,11 +808,6 @@ export const apps: AppData[] = [
         description: "Your app list, colors, tapes, label text, and settings are stored only on your phone."
       },
       {
-        icon: "MapPin",
-        title: "Country code for the radio",
-        description: "A country code is sent to radio-browser.info to find stations near you. The directory and the station you play can see your IP address. No location permission is requested."
-      },
-      {
         icon: "BarChart",
         title: "Usage counts",
         description: "If you say yes, Google Firebase Analytics processes feature usage and an installation ID. You can turn it off in Settings."
@@ -836,7 +831,7 @@ export const apps: AppData[] = [
       },
       {
         question: "Does it play music?",
-        answer: "Your own music app plays it. While it is playing, the keys on the cassette player control it."
+        answer: "Your own music app plays it, for example Spotify. The three keys on the player are play and pause, previous, and next. If nothing starts when you press Play, Kasetro opens your music app. Hold Play to choose which app."
       },
       {
         question: "Will I see ads on my home screen?",

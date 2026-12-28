@@ -78,11 +78,52 @@
   text-wrap: balance;
 }
 
-/* Home page stage: takes the colour of the app that is open on the phone. */
+/* Home page stage: takes the colour of the app that the boa swallowed. */
 .stage {
-  background: var(--stage-bg, var(--color-ground));
-  color: var(--stage-fg, var(--color-ink));
+  background: var(--stage-bg, var(--color-boa));
+  color: var(--stage-fg, #fff);
   transition: background-color 0.35s, color 0.35s;
+}
+
+.need[open] {
+  background: var(--need-bg);
+  color: var(--need-fg);
+  border-color: transparent;
+}
+
+.need:not([open]) summary:hover {
+  background: var(--color-ground);
+}
+
+.boa-look {
+  transform: var(--look, translate(0, 14px));
+  transition: transform 0.12s ease-out;
+}
+
+.boa-blink {
+  animation: boa-blink 5s infinite;
+}
+
+/* App page: real screens, one after another. The first picture stays when motion is off. */
+.loop-frame {
+  opacity: 0;
+  animation: loop-frame ease-out infinite both;
+}
+
+.loop-tap {
+  position: absolute;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px;
+  border-radius: 50%;
+  background: #ffffffb0;
+  opacity: 0;
+  animation: loop-tap linear infinite both;
+}
+
+.loop-paused * {
+  animation-play-state: paused;
 }
 
 @media (max-width: 359px) {
@@ -97,17 +138,6 @@
   }
 }
 
-.boa-body {
-  stroke-dasharray: 1 1;
-  animation: boa-body 3.2s ease-in-out both;
-}
-
-.boa-head {
-  offset-rotate: auto;
-  offset-distance: 100%;
-  animation: boa-head 3.2s ease-in-out both;
-}
-
 .demo-pop {
   animation: demo-pop 0.28s ease-out;
 }
@@ -120,14 +150,22 @@
   animation: demo-ring 1.1s ease-in-out infinite;
 }
 
-@keyframes boa-body {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
+@keyframes boa-blink {
+  0%, 94%, 100% { transform: none; }
+  97% { transform: scaleY(0.08); }
 }
 
-@keyframes boa-head {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
+@keyframes loop-frame {
+  0% { opacity: 1; transform: translateX(100%); z-index: 2; }
+  4% { opacity: 1; transform: none; z-index: 2; }
+  25%, 29.9% { opacity: 1; transform: none; z-index: 1; }
+  30%, 100% { opacity: 0; transform: none; z-index: 0; }
+}
+
+@keyframes loop-tap {
+  0%, 15% { opacity: 0; transform: scale(1.6); }
+  19% { opacity: 1; transform: scale(1); }
+  24%, 100% { opacity: 0; transform: scale(0.7); }
 }
 
 @keyframes demo-pop {
@@ -143,11 +181,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .boa-body,
-  .boa-head,
+  .boa-blink,
+  .loop-frame,
+  .loop-tap,
   .demo-pop,
   .demo-spin,
   .demo-ring {
     animation: none;
+  }
+
+  .loop-frame:first-child {
+    opacity: 1;
+  }
+
+  .loop-button {
+    display: none;
   }
 }

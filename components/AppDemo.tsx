@@ -84,11 +84,12 @@ function Outdex({ locale, step, setStep }: DemoProps) {
     );
   }
   return (
-    <Screen bg="#2b39e0" fg="#fff">
-      <Title>{tr ? "Çiçek albümünde" : "The flower is in your album"}</Title>
-      <p>{tr ? `${app} 10 dakika açık.` : `${app} is open for 10 minutes.`}</p>
-      <div className="demo-pop mx-auto my-auto rounded-[2rem] bg-white p-4 shadow-[0_10px_0_#1a249e]"><Flower size={150} /></div>
-      <Key bg="#ffc21a" fg="#16164a" onClick={() => { setMiss(""); setStep(0); }}>{tr ? "Baştan dene" : "Play again"}</Key>
+    <Screen bg="#2b39e0" fg="#fff" style={{ backgroundImage: "url(/screenshots/outdex/en/loop-3.webp)", backgroundSize: "150% auto", backgroundPosition: "50% 0", paddingTop: 318 }}>
+      <div className="-mx-5 flex grow flex-col gap-3 bg-[#2b39e0] px-5 pt-4">
+        <Title>{tr ? "Çiçek albümünde" : "The flower is in your album"}</Title>
+        <p>{tr ? `${app} 10 dakika açık.` : `${app} is open for 10 minutes.`}</p>
+        <Key bg="#ffc21a" fg="#16164a" className="mt-auto" onClick={() => { setMiss(""); setStep(0); }}>{tr ? "Baştan dene" : "Play again"}</Key>
+      </div>
     </Screen>
   );
 }

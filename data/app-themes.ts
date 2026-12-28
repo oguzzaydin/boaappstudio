@@ -7,6 +7,8 @@ export interface AppTheme {
   shortName: string;
   /** One sentence for the tile on the home page. */
   line: string;
+  /** The same two in Turkish. */
+  tr: { shortName: string; line: string };
   /** Tile and app page hero. */
   bg: string;
   fg: string;
@@ -16,12 +18,15 @@ export interface AppTheme {
   band: string;
   /** Screenshot on the tile. */
   tileShot: string;
+  /** Real screens for the loop at the top of the app page, `tap` is where the finger goes. */
+  loop?: { file: string; alt: Record<LegalLocale, string>; tap?: number }[];
   steps: Record<LegalLocale, [Step, Step, Step]>;
 }
 
 const fallback: AppTheme = {
   shortName: "",
   line: "",
+  tr: { shortName: "", line: "" },
   bg: "#e3f5ea",
   fg: "#0a2b21",
   ink: "#0a2b21",
@@ -34,6 +39,7 @@ export const appThemes: Record<string, AppTheme> = {
   fakeincomingcall: {
     shortName: "Fake Call",
     line: "Pick a caller, set the time, and let your phone ring. Then get up and leave.",
+    tr: { shortName: "Sahte Arama", line: "Arayanı seç, zamanı ayarla, telefonun çalsın. Sonra kalk ve git." },
     bg: "#bff0d6",
     fg: "#0c1340",
     ink: "#0c1340",
@@ -55,6 +61,7 @@ export const appThemes: Record<string, AppTheme> = {
   rollbye: {
     shortName: "Rollbye",
     line: "Clean up your photos month by month. Swipe right to keep, left for the Delete Box.",
+    tr: { shortName: "Rollbye", line: "Fotoğraflarını ay ay temizle. Sağa kaydırınca kalır, sola kaydırınca Silme Kutusu’na girer." },
     bg: "#3d5afe",
     fg: "#ffffff",
     ink: "#101a5c",
@@ -76,6 +83,7 @@ export const appThemes: Record<string, AppTheme> = {
   "cengel-bulmaca": {
     shortName: "Çengel Bulmaca",
     line: "The Turkish newspaper crossword on your phone. 123 puzzles made by hand.",
+    tr: { shortName: "Çengel Bulmaca", line: "Gazetedeki çengel bulmaca telefonunda. Elle hazırlanmış 123 bulmaca." },
     bg: "#0f6b5c",
     fg: "#ffffff",
     ink: "#0b3a33",
@@ -97,6 +105,7 @@ export const appThemes: Record<string, AppTheme> = {
   sanayuruyorum: {
     shortName: "Walking to You",
     line: "Write a short letter to someone you love. It moves towards their door as you walk.",
+    tr: { shortName: "Sana Yürüyorum", line: "Sevdiğin birine kısa bir mektup yaz. Sen yürüdükçe onun kapısına yaklaşır." },
     bg: "#1d5663",
     fg: "#ffffff",
     ink: "#12343d",
@@ -118,6 +127,7 @@ export const appThemes: Record<string, AppTheme> = {
   kasetro: {
     shortName: "Kasetro",
     line: "Turns your Android home screen into a cassette player. Your apps become small tapes.",
+    tr: { shortName: "Kasetro", line: "Android telefonunun ana ekranını kasetçalara çevirir. Uygulamaların küçük kasetler olur." },
     bg: "#ce3427",
     fg: "#ffffff",
     ink: "#3a0f0a",
@@ -139,11 +149,18 @@ export const appThemes: Record<string, AppTheme> = {
   outdex: {
     shortName: "Outdex",
     line: "Locks the app that swallows your time. To open it, find something small around you and snap it.",
+    tr: { shortName: "Outdex", line: "Zamanını yiyen uygulamayı kilitler. Açmak için çevrende küçük bir şey bulup fotoğrafını çekersin." },
     bg: "#ffc21a",
     fg: "#16164a",
     ink: "#16164a",
     band: "#2b39e0",
     tileShot: "/screenshots/outdex/en/1.webp",
+    loop: [
+      { file: "loop-1.webp", tap: 91, alt: { en: "The app is locked: it is one sticker away.", tr: "Uygulama kilitli: bir çıkartma uzakta." } },
+      { file: "loop-2.webp", tap: 96, alt: { en: "The quest: find a flower.", tr: "Görev: bir çiçek bul." } },
+      { file: "loop-3.webp", alt: { en: "The flower is found and becomes a sticker.", tr: "Çiçek bulundu ve çıkartma oldu." } },
+      { file: "loop-4.webp", alt: { en: "The sticker is in the album.", tr: "Çıkartma albümde." } },
+    ],
     steps: {
       en: [
         { title: "Lock an app", text: "Choose the app you open without thinking. Outdex comes up first." },
@@ -160,6 +177,7 @@ export const appThemes: Record<string, AppTheme> = {
   lumpalarm: {
     shortName: "Dozelump",
     line: "An alarm clock with a sleepy creature in it. Wake it in the morning and it tells you what it dreamed.",
+    tr: { shortName: "Dozelump", line: "İçinde uykucu bir yaratık yaşayan çalar saat. Sabah onu uyandırırsın, sana rüyasını anlatır." },
     bg: "#ffdf80",
     fg: "#33224f",
     ink: "#33224f",
@@ -186,7 +204,13 @@ export function appTheme(id: string): AppTheme {
 
 /** "Free • optional Plus" reads as "Free, optional Plus". */
 export function priceLine(monetization: string): string {
-  return monetization.replace(/\s*•\s*/g, ", ").replace(", Ad-", ", ad-");
+  return monetization.replace(/\s*•\s*/g, ", ").replace(", Ad-", ", ad-").replace(", Reklam", ", reklam");
+}
+
+/** Short name and line in the language of the page. */
+export function appWords(id: string, locale: LegalLocale): { shortName: string; line: string } {
+  const theme = appTheme(id);
+  return locale === "tr" ? theme.tr : theme;
 }
 
 export function hasLink(url?: string): url is string {

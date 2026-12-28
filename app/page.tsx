@@ -1,61 +1,71 @@
 import FAQ from "@/components/FAQ";
-import HomePhone from "@/components/HomePhone";
+import HomeStage from "@/components/HomeStage";
 import JsonLd from "@/components/JsonLd";
 import NeedList from "@/components/NeedList";
-import { appTheme, hasLink } from "@/data/app-themes";
+import { appTheme, appWords, hasLink, priceLine } from "@/data/app-themes";
 import { apps } from "@/data/apps";
-import { faqData } from "@/data/faq";
+import { faqData, faqDataTr } from "@/data/faq";
+import { homeCopy, needs } from "@/data/home-copy";
+import { applyAppLocale } from "@/data/rollbye-i18n";
+import { localeHref, parseLegalLocale } from "@/data/rollbye-legal";
 import { appListJsonLd, faqNode, organizationJsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
 
-const numbers = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
-const inWords = (count: number) => numbers[count] ?? String(count);
+type PageProps = {
+  searchParams: Promise<{ lang?: string | string[] }>;
+};
 
-const published = apps.filter((app) => hasLink(app.storeLinks.googlePlay));
-const upcoming = apps.filter((app) => !hasLink(app.storeLinks.googlePlay));
+export async function generateMetadata({ searchParams }: PageProps) {
+  const locale = parseLegalLocale((await searchParams).lang);
+  const { title, description } = homeCopy[locale];
+  return pageMetadata({ title, description, path: "/", locale, absoluteTitle: true });
+}
 
-const phoneApps = apps.map(({ id, icon, storeLinks }) => {
-  const { shortName, line, bg, fg } = appTheme(id);
-  return { id, icon, line, bg, fg, name: shortName, playUrl: hasLink(storeLinks.googlePlay) ? storeLinks.googlePlay : undefined };
-});
+export default async function Home({ searchParams }: PageProps) {
+  const locale = parseLegalLocale((await searchParams).lang);
+  // `about` is a function, and only plain data can go to the client component.
+  const { about, ...copy } = homeCopy[locale];
+  const faqs = locale === "tr" ? faqDataTr : faqData;
 
-export const metadata = pageMetadata({
-  title: "Boa Apps Studio – Small Android Apps with Character",
-  description:
-    "Boa Apps Studio makes small mobile apps: Fake Call, Rollbye, Çengel Bulmaca, Walking to You, Outdex, Dozelump and Kasetro. Free to download, no account needed.",
-  path: "/",
-  absoluteTitle: true,
-});
+  const stageApps = apps.map(({ id, icon, storeLinks }) => {
+    const { shortName: name, line } = appWords(id, locale);
+    const { bg, fg } = appTheme(id);
+    return { id, icon, name, line, bg, fg, href: localeHref(`/apps/${id}`, locale), playUrl: hasLink(storeLinks.googlePlay) ? storeLinks.googlePlay : undefined };
+  });
+  const needItems = needs.flatMap((need) => {
+    const base = apps.find(({ id }) => id === need.id);
+    const stageApp = stageApps.find(({ id }) => id === need.id);
+    if (!base || !stageApp) return [];
+    const app = applyAppLocale(base, locale);
+    // The tile picture is English, and its position is the same in the Turkish list.
+    const position = Math.max(0, base.screenshots.indexOf(appTheme(need.id).tileShot));
+    return [{ ...stageApp, need: need[locale], price: priceLine(app.monetization), shot: app.screenshots[position] ?? app.screenshots[0] }];
+  });
 
-export default function Home() {
   return (
-    <>
-      <HomePhone apps={phoneApps} />
+    <div lang={locale}>
+      <HomeStage key={locale} apps={stageApps} locale={locale} copy={copy} />
 
-      <section className="shell section-y">
-        <h2 className="display-md mb-9 lg:mb-14">What do you need today?</h2>
-        <NeedList />
+      <section id="apps" className="pt-18 lg:pt-28">
+        <h2 className="shell display-md pb-9 lg:pb-12">{copy.needsTitle}</h2>
+        <NeedList items={needItems} more={copy.more} coming={copy.coming} locale={locale} />
       </section>
 
       <section id="faq" className="bg-ground">
         <div className="shell section-y grid items-start gap-12 md:grid-cols-2 md:gap-20">
           <div>
-            <h2 className="display-md">Questions people ask</h2>
-            <p className="mt-6 max-w-[40ch] text-[1.2rem] leading-relaxed">
-              Boa Apps Studio is a mobile app studio. It makes {inWords(apps.length).toLowerCase()} apps.{" "}
-              {inWords(published.length)} are on Google Play today
-              {upcoming.length > 0 ? `, and ${upcoming.map((app) => app.name.split(":")[0]).join(" and ")} is coming soon` : ""}.
-            </p>
+            <h2 className="display-md">{copy.questionsTitle}</h2>
+            <p className="mt-6 max-w-[40ch] text-[1.2rem] leading-relaxed">{about(apps.length, stageApps.filter(({ playUrl }) => playUrl).length)}</p>
           </div>
-          <FAQ items={faqData} />
+          <FAQ items={faqs} />
         </div>
       </section>
 
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@graph": [organizationJsonLd(), websiteJsonLd(), appListJsonLd(apps), faqNode(faqData)],
+          "@graph": [organizationJsonLd(), websiteJsonLd(), appListJsonLd(apps), faqNode(faqs)],
         }}
       />
-    </>
+    </div>
   );
 }

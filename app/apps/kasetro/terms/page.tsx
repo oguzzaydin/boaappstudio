@@ -20,12 +20,12 @@ const meta = {
     en: {
         title: "Terms of Use: Kasetro",
         description:
-            "Terms of use for Kasetro: using it as your home screen, internet radio, the free version, and the optional one-time Kasetro Pack.",
+            "Terms of use for Kasetro: using it as your home screen, the music keys, the free version, and the optional one-time Kasetro Pack.",
     },
     tr: {
         title: "Kullanım Koşulları: Kasetro",
         description:
-            "Kasetro kullanım koşulları: ana ekran olarak kullanma, internet radyosu, ücretsiz sürüm ve isteğe bağlı tek seferlik Kasetro Paketi.",
+            "Kasetro kullanım koşulları: ana ekran olarak kullanma, müzik tuşları, ücretsiz sürüm ve isteğe bağlı tek seferlik Kasetro Paketi.",
     },
 };
 

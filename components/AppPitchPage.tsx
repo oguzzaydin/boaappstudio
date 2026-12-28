@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import FAQ from "@/components/FAQ";
 import HowItWorks from "@/components/HowItWorks";
 import LocaleSwitch from "@/components/LocaleSwitch";
+import ScreenLoop from "@/components/ScreenLoop";
 import ScreenshotStrip from "@/components/ScreenshotStrip";
 import { appTheme } from "@/data/app-themes";
 import type { AppPitch } from "@/data/app-pitch";
@@ -24,6 +25,8 @@ type AppPitchPageProps = {
     status: string;
     version: string;
     questions: string;
+    pause: string;
+    play: string;
   };
   storeBadges: ReactNode;
   legalLinks: { label: string; href: string }[];
@@ -56,10 +59,25 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
                 {storeBadges}
                 <a href="#try" className="py-2 text-lg font-semibold underline underline-offset-4">{labels.howItWorks}</a>
               </div>
-              <p className="mt-4 font-semibold">{labels.status}</p>
+              <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold sm:grid sm:grid-cols-2 sm:gap-x-8 sm:text-base">
+                {pitch.facts.map((fact) => (
+                  <li key={fact} className="flex items-start gap-2.5">
+                    <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true"><path d="M4 13L10 19L20 6" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    {fact}
+                  </li>
+                ))}
+              </ul>
             </div>
-            {heroShot ? (
-              <div className="mx-auto w-[78%] max-w-[380px] self-end overflow-hidden rounded-t-[2.25rem]">
+            {theme.loop ? (
+              <div className="w-[82%] max-w-[330px] justify-self-center self-end lg:w-full">
+                <ScreenLoop
+                  frames={theme.loop.map(({ file, alt, tap }) => ({ src: heroShot.replace(/[^/]+$/, file), alt: alt[locale], tap }))}
+                  pause={labels.pause}
+                  play={labels.play}
+                />
+              </div>
+            ) : heroShot ? (
+              <div className="mx-auto w-[82%] max-w-[330px] self-end overflow-hidden rounded-t-[2.25rem]">
                 <Image src={heroShot} alt={app.screenshotAlts?.[0] ?? app.name} width={800} height={1422} priority sizes="(min-width: 1024px) 380px, 78vw" className="block aspect-[1/1.55] w-full object-cover object-top" />
               </div>
             ) : null}
@@ -67,15 +85,9 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
         </div>
       </section>
 
-      <ul className="grid grid-cols-2 text-center text-lg font-semibold text-white lg:grid-cols-4" style={{ background: theme.ink }}>
-        {pitch.facts.map((fact) => (
-          <li key={fact} className="grid place-items-center px-4 py-5 text-balance">{fact}</li>
-        ))}
-      </ul>
-
       <HowItWorks id={app.id} locale={locale} title={labels.howItWorks} hint={pitch.tryIt} phoneLabel={labels.howItWorks} steps={theme.steps[locale]} bg={theme.bg} fg={theme.fg} />
 
-      <section style={{ background: theme.band, color: "#fff" }} className="overflow-hidden">
+      <section style={{ background: theme.ink, color: "#fff" }} className="overflow-hidden">
         <div className="shell pb-14 pt-20 lg:pt-28">
           <h2 className="display-md">{pitch.why}</h2>
           <ul className="mt-12 grid gap-x-20 gap-y-11 md:grid-cols-2">
@@ -115,21 +127,19 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
             </div>
           ))}
         </div>
-        <details className="mt-16 text-lg">
-          <summary className="inline-block py-2 font-semibold underline underline-offset-4">{labels.features}</summary>
-          <ul className="mt-4 grid list-disc gap-x-20 gap-y-2 pl-6 md:grid-cols-2">
-            {app.features.map((feature) => <li key={feature}>{feature}</li>)}
-          </ul>
-        </details>
+        <h2 className="mt-20 font-display text-[2rem] font-extrabold tracking-tight">{labels.features}</h2>
+        <ul className="mt-5 grid gap-x-20 md:grid-cols-2">
+          {app.features.map((feature) => <li key={feature} className="border-t border-current/25 py-3.5 text-lg">{feature}</li>)}
+        </ul>
       </section>
 
       <section id="faq" className="bg-ground">
         <div className="shell section-y">
           <h2 className="display-md">{labels.questions}</h2>
-          <div className="mt-12 grid gap-14 lg:grid-cols-3 lg:gap-12">
+          <div className="mt-12 grid gap-14">
             {pitch.questions.map(({ title, known, more }) => (
-              <div key={title}>
-                <p className="mb-5 font-display text-[1.75rem] font-extrabold tracking-tight">{title}</p>
+              <div key={title} className="grid gap-x-12 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]">
+                <p className="font-display text-[1.75rem] font-extrabold tracking-tight">{title}</p>
                 <FAQ items={[...known.flatMap((index) => app.faqs?.[index] ?? []), ...more]} />
               </div>
             ))}
@@ -143,6 +153,7 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
               <li key={href}><Link href={href} className="inline-block py-2 font-semibold underline underline-offset-4">{label}</Link></li>
             ))}
             <li className="py-2">{labels.version}</li>
+            <li className="py-2">{labels.status}</li>
           </ul>
         </div>
       </section>

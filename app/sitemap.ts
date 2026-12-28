@@ -25,7 +25,7 @@ function bothLanguages(path: string, lastModified: string): MetadataRoute.Sitema
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const sitePages = ["/", "/apps", "/support", "/privacy-policy", "/terms-of-service", "/cookie-policy"].map((path) => ({
+    const sitePages = ["/apps", "/support", "/privacy-policy", "/terms-of-service", "/cookie-policy"].map((path) => ({
         url: absoluteUrl(path),
         lastModified: CONTENT_UPDATED,
     }));
@@ -46,5 +46,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ];
     });
 
-    return [...sitePages, ...appPages];
+    return [...bothLanguages("/", CONTENT_UPDATED), ...sitePages, ...appPages];
 }

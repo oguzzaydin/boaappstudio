@@ -65,7 +65,9 @@ Derleme, tip kontrolü ve lint temiz, `npm test` 8/8 geçti, adres karşılaşt�
 
 Kullanıcı pembeyi ve genel renkleri beğenmedi, uygulama sayfalarının tanıtım sayfası gibi olmasını ve "Nasıl çalışır?" bölümünün denenebilmesini istedi. Yukarıdaki "Seven apps. One hungry boa." fikri bırakıldı.
 
-- Ana sayfa: `components/HomePhone.tsx` (denenebilir telefon, sayfa açılan uygulamanın rengini alır) ve `components/NeedList.tsx`
+- Ana sayfa: `components/HomeStage.tsx` ve `components/BoaBoard.tsx`. Dokunulan uygulamaya boa gidip yutuyor, uygulama telefonda açılıyor, sayfa onun rengini alıyor. Metinler `data/home-copy.ts` (EN/TR, `/?lang=tr`). Alttaki ihtiyaç listesi `components/NeedList.tsx`
+- Menü ve sayfa altı `?lang=tr` olan sayfalarda Türkçe (`components/LocaleText.tsx`). `/apps`, `/support` ve sitenin genel yasal sayfaları hâlâ yalnızca İngilizce
+- Uygulama sayfasının üstündeki animasyon: `components/ScreenLoop.tsx`, kareler `data/app-themes.ts` içindeki `loop` alanında, dosyalar `public/screenshots/<uygulama>/<dil>/loop-N.webp` (gerçek mağaza ekranlarından kesildi)
 - Denemeler: `components/AppDemo.tsx`, yedi uygulama, EN/TR, her biri `data/app-themes.ts` içindeki üç adımla aynı
 - Yeni uygulama sayfası: `components/AppPitchPage.tsx`, metni `data/app-pitch.ts`. Şimdilik yalnızca Outdex. Kaydı olmayan uygulama eski düzeni (`AppLanding.tsx`) kullanır
 - Kasetro'nun yayın sürümünde radyo yok: tanıtım metinlerinden ve görsellerden çıkarıldı, yasal metinlere dokunulmadı

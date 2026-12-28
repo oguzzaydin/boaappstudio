@@ -180,7 +180,7 @@ Purpose:
 ## 09. Visual & UX Rules
 
 Design principles:
-- The boa is the brand: it swallowed the apps. It is drawn in `components/BoaHero.tsx` (home page) and `components/BoaMark.tsx` (icon, same drawing as `public/icon.svg`)
+- The boa is the brand: it swallowed the apps. It is drawn in `components/HomeStage.tsx` (home page) and `components/BoaMark.tsx` (icon, same drawing as `public/icon.svg`)
 - Studio colors are tokens in `app/globals.css`: ink, boa green, blush, sun, mint
 - Each app has its own colors, short name and "How it works" steps in `data/app-themes.ts`. **A new app needs an entry there**
 - Gabarito for headings, Onest for text

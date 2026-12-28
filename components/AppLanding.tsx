@@ -37,6 +37,8 @@ const landingCopy = {
         questions: (name: string) => `Questions about ${name}`,
         askUs: "Not answered here? Write to us:",
         getIt: "Get it on your phone",
+        pause: "Pause the animation",
+        play: "Play the animation",
     },
     tr: {
         home: "Ana sayfa",
@@ -60,6 +62,8 @@ const landingCopy = {
         questions: (name: string) => `${name} hakkında sorular`,
         askUs: "Yanıtı burada yok mu? Bize yaz:",
         getIt: "Telefonuna indir",
+        pause: "Animasyonu durdur",
+        play: "Animasyonu oynat",
     },
 };
 

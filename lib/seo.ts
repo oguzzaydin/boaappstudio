@@ -30,7 +30,7 @@ export function absoluteUrl(path: string) {
 export function languageAlternates(path: string) {
   return {
     en: absoluteUrl(path),
-    tr: absoluteUrl(localeHref(path, "tr")),
+    tr: `${SITE_URL}${localeHref(path, "tr")}`,
     "x-default": absoluteUrl(path),
   };
 }

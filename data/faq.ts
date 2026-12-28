@@ -21,3 +21,27 @@ export const faqData = [
         answer: "Not yet. The apps are on Google Play today, and iPhone versions of most of them are planned."
     }
 ];
+
+/** The same answers in Turkish, for the home page. */
+export const faqDataTr: typeof faqData = [
+    {
+        question: "Uygulamalar ücretsiz mi?",
+        answer: "Evet, hepsini ücretsiz indirebilirsin. Bazılarında reklam, bazılarında isteğe bağlı bir ücretli sürüm var. Hangisinde ne olduğu uygulamanın sayfasında yazar."
+    },
+    {
+        question: "Hesap açmam gerekir mi?",
+        answer: "Hayır. Hiçbir uygulamamız üyelik istemez."
+    },
+    {
+        question: "Uygulamalar kişisel veri topluyor mu?",
+        answer: "Uygulamaya göre değişir, bu yüzden her birinin kendi gizlilik politikası var. Bazıları kullanım istatistikleri, çökme kayıtları veya reklam için Google hizmetlerini kullanır. Politika her hizmeti ve neyi işlediğini yazar."
+    },
+    {
+        question: "Sahte Arama gerçekten birini arar mı?",
+        answer: "Hayır. Yalnızca kendi telefonunda bir arama ekranı gösterir. Kimse aranmaz ve acil durum hizmeti değildir."
+    },
+    {
+        question: "Uygulamalar iPhone’da var mı?",
+        answer: "Henüz yok. Uygulamalar bugün Google Play’de. Çoğu için iPhone sürümü planlanıyor."
+    }
+];
