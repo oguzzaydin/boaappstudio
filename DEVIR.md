@@ -63,10 +63,11 @@ Derleme, tip kontrolü ve lint temiz, `npm test` 8/8 geçti, adres karşılaşt�
 
 ## Kalan işler
 
-1. `main`'i dala al, iki çakışmayı çöz, kontrolleri ve adres karşılaştırmasını yeniden çalıştır
-2. Kullanıcı "How it works / Nasıl çalışır?" adımlarını okusun (`data/app-themes.ts`). Uygulama verisinden yazıldı, kullanıcı henüz onaylamadı
-3. Kullanıcının onayıyla birleştir ve yayınla
-4. Yayından sonra mağazalardaki linkleri canlıda dene ve site haritasını Search Console'da kontrol et
+`main` alındı, çakışma yok. Yılan küçüldü, destek adresi her yerde support@boaappstudio.com oldu. Bu yüzden karşılaştırmada e-posta satırları da değişmiş görünür.
+
+1. Kullanıcı "How it works / Nasıl çalışır?" adımlarını okusun (`data/app-themes.ts`). Uygulama verisinden yazıldı, kullanıcı henüz onaylamadı
+2. Kullanıcının onayıyla birleştir ve yayınla
+3. Yayından sonra mağazalardaki linkleri canlıda dene ve site haritasını Search Console'da kontrol et
 
 ## Bilinen eksikler
 

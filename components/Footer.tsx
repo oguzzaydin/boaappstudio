@@ -59,7 +59,7 @@ export default function Footer() {
             title="Studio"
             links={[
               { label: "Support", href: "/support" },
-              { label: "Contact", href: "mailto:contact@boaappstudio.com" },
+              { label: "Contact", href: "mailto:support@boaappstudio.com" },
               { label: "Privacy policy", href: "/privacy-policy" },
               { label: "Terms of service", href: "/terms-of-service" },
               { label: "Cookie policy", href: "/cookie-policy" },

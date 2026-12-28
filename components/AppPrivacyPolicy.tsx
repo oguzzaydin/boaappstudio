@@ -223,8 +223,8 @@ export default function AppPrivacyPolicy({
                             <div className="rounded-3xl bg-mint p-6">
                                 <h4 className="font-bold mb-2">{t.haveQuestion}</h4>
                                 <p className="text-sm text-ink/75 mb-4">{t.privacyTeam}</p>
-                                <a href="mailto:contact@boaappstudio.com" className="text-sm font-bold text-boa underline underline-offset-4">
-                                    contact@boaappstudio.com
+                                <a href="mailto:support@boaappstudio.com" className="text-sm font-bold text-boa underline underline-offset-4">
+                                    support@boaappstudio.com
                                 </a>
                             </div>
                         </div>
@@ -402,8 +402,8 @@ export default function AppPrivacyPolicy({
                                 )}
                                 <p>
                                     {t.childrenContact}{" "}
-                                    <a href="mailto:contact@boaappstudio.com" className="font-bold text-boa underline underline-offset-4">
-                                        contact@boaappstudio.com
+                                    <a href="mailto:support@boaappstudio.com" className="font-bold text-boa underline underline-offset-4">
+                                        support@boaappstudio.com
                                     </a>.
                                 </p>
                             </div>
@@ -416,8 +416,8 @@ export default function AppPrivacyPolicy({
                             </div>
                             <p className="text-ink/85 leading-relaxed">
                                 {t.rightsBody}{" "}
-                                <a href="mailto:contact@boaappstudio.com" className="font-bold text-boa underline underline-offset-4">
-                                    contact@boaappstudio.com
+                                <a href="mailto:support@boaappstudio.com" className="font-bold text-boa underline underline-offset-4">
+                                    support@boaappstudio.com
                                 </a>.
                             </p>
                             {app.deleteDataUrl ? (
@@ -441,10 +441,10 @@ export default function AppPrivacyPolicy({
                                 {t.contactBody}
                             </p>
                             <a
-                                href="mailto:contact@boaappstudio.com"
+                                href="mailto:support@boaappstudio.com"
                                 className="inline-flex h-12 items-center justify-center rounded-2xl bg-ink px-4 font-semibold sm:px-8 text-white"
                             >
-                                contact@boaappstudio.com
+                                support@boaappstudio.com
                             </a>
                         </div>
 

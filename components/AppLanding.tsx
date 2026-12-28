@@ -34,6 +34,7 @@ const landingCopy = {
         version: (version: string, date: string) => `Version ${version}, updated ${date}`,
         questions: (name: string) => `Questions about ${name}`,
         askUs: "Not answered here? Write to us:",
+        getIt: "Get it on your phone",
     },
     tr: {
         home: "Ana sayfa",
@@ -56,6 +57,7 @@ const landingCopy = {
         version: (version: string, date: string) => `Sürüm ${version}, güncelleme: ${date}`,
         questions: (name: string) => `${name} hakkında sorular`,
         askUs: "Yanıtı burada yok mu? Bize yaz:",
+        getIt: "Telefonuna indir",
     },
 };
 
@@ -79,6 +81,18 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
         { label: t.deleteData, path: app.deleteDataUrl },
         { label: t.support, path: app.supportPageUrl },
     ].filter((link): link is { label: string; path: string } => Boolean(link.path));
+
+    const storeBadges =
+        hasLink(googlePlay) || hasLink(appStore) ? (
+            <div className="flex flex-wrap gap-3">
+                {hasLink(googlePlay) ? (
+                    <StoreBadge store="googlePlay" href={googlePlay} appName={app.name} locale={locale} className="h-[3.75rem]" />
+                ) : null}
+                {hasLink(appStore) ? (
+                    <StoreBadge store="appStore" href={appStore} appName={app.name} locale={locale} className="h-[3.75rem]" />
+                ) : null}
+            </div>
+        ) : null;
 
     return (
         <div lang={locale} style={{ color: theme.ink }}>
@@ -104,16 +118,7 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
                             />
                             <h1 className="display-lg">{app.name}</h1>
                             <p className="max-w-[40ch] text-xl leading-normal text-pretty lg:text-[1.4rem]">{app.description}</p>
-                            {hasLink(googlePlay) || hasLink(appStore) ? (
-                                <div className="flex flex-wrap gap-3">
-                                    {hasLink(googlePlay) ? (
-                                        <StoreBadge store="googlePlay" href={googlePlay} appName={app.name} locale={locale} className="h-[3.75rem]" />
-                                    ) : null}
-                                    {hasLink(appStore) ? (
-                                        <StoreBadge store="appStore" href={appStore} appName={app.name} locale={locale} className="h-[3.75rem]" />
-                                    ) : null}
-                                </div>
-                            ) : null}
+                            {storeBadges}
                             <p className="font-semibold">
                                 {[
                                     priceLine(app.monetization),
@@ -238,6 +243,15 @@ export default function AppLanding({ app, locale = "en", showLocaleSwitch = fals
                         </p>
                     </div>
                     <FAQ items={app.faqs} />
+                </section>
+            ) : null}
+
+            {storeBadges ? (
+                <section style={{ background: theme.bg, color: theme.fg }}>
+                    <div className="shell flex flex-col items-start gap-8 py-16 md:flex-row md:items-center md:justify-between lg:py-20">
+                        <h2 className="display-md">{t.getIt}</h2>
+                        {storeBadges}
+                    </div>
                 </section>
             ) : null}
 

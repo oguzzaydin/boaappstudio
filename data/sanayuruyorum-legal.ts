@@ -53,7 +53,7 @@ export const syPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Who is responsible",
       paragraphs: [
-        "The data controller for Walking to You (Turkish name: Sana Yürüyorum, package / bundle ID com.boaapps.sanayuruyorum) is Boa Apps Studio. This policy applies to the iOS and Android apps, to these app pages, and to the page that opens a letter link. For any privacy question or request, write to contact@boaappstudio.com.",
+        "The data controller for Walking to You (Turkish name: Sana Yürüyorum, package / bundle ID com.boaapps.sanayuruyorum) is Boa Apps Studio. This policy applies to the iOS and Android apps, to these app pages, and to the page that opens a letter link. For any privacy question or request, write to support@boaappstudio.com.",
       ],
     },
     {
@@ -148,7 +148,7 @@ export const syPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Sorumlu kim",
       paragraphs: [
-        "Sana Yürüyorum (İngilizce adı: Walking to You, paket / bundle kimliği com.boaapps.sanayuruyorum) için veri sorumlusu Boa Apps Studio’dur. Bu politika iOS ve Android uygulamaları, bu uygulama sayfaları ve mektup linkini açan sayfa için geçerlidir. Gizlilikle ilgili her soru veya talep için contact@boaappstudio.com adresine yazabilirsiniz.",
+        "Sana Yürüyorum (İngilizce adı: Walking to You, paket / bundle kimliği com.boaapps.sanayuruyorum) için veri sorumlusu Boa Apps Studio’dur. Bu politika iOS ve Android uygulamaları, bu uygulama sayfaları ve mektup linkini açan sayfa için geçerlidir. Gizlilikle ilgili her soru veya talep için support@boaappstudio.com adresine yazabilirsiniz.",
       ],
     },
     {

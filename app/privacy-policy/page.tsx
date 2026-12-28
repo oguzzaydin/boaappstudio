@@ -168,7 +168,7 @@ export default function GeneralPrivacyPolicy() {
                         </p>
                         <div className="mt-4 p-6 bg-mint rounded-2xl border border-ink/15">
                             <p className="font-medium mb-2">
-                                Email: <a href="mailto:contact@boaappstudio.com" className="text-boa underline underline-offset-4">contact@boaappstudio.com</a>
+                                Email: <a href="mailto:support@boaappstudio.com" className="text-boa underline underline-offset-4">support@boaappstudio.com</a>
                             </p>
                             <p className="font-medium ">
                                 Website: <Link href="https://boaappstudio.com" className="text-boa underline underline-offset-4">https://boaappstudio.com</Link>

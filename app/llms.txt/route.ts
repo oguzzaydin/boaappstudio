@@ -50,7 +50,7 @@ export function GET() {
       .map(([label, path]) => `- [${label}](${absoluteUrl(path)})`)
       .join("\n"),
     "## Contact",
-    "- App support: support@boaappstudio.com\n- General: contact@boaappstudio.com\n- Legal: legal@boaappstudio.com",
+    "- General and app support: support@boaappstudio.com\n- Legal: legal@boaappstudio.com",
     "## Social",
     socialProfiles.map(({ name, href }) => `- ${name}: ${href}`).join("\n"),
   ].join("\n\n");

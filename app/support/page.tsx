@@ -4,7 +4,7 @@ import CopyButton from "@/components/CopyButton";
 import { appTheme } from "@/data/app-themes";
 import { apps } from "@/data/apps";
 
-const email = "contact@boaappstudio.com";
+const email = "support@boaappstudio.com";
 
 const resources = [
     { title: "Questions people ask", text: "Price, accounts, data, and iPhone.", href: "/#faq" },

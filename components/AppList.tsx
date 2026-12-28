@@ -9,12 +9,13 @@ type Layout = { span: string; shape: "wide" | "narrow" | "tall" };
 /** Tile order and size. An app that is not here gets a tall tile at the end. */
 const layouts: Record<string, Layout> = {
   lumpalarm: { span: "lg:col-span-7", shape: "wide" },
-  kasetro: { span: "lg:col-span-5", shape: "narrow" },
   sanayuruyorum: { span: "lg:col-span-5", shape: "narrow" },
+  rollbye: { span: "lg:col-span-5", shape: "narrow" },
   outdex: { span: "lg:col-span-7", shape: "wide" },
   fakeincomingcall: { span: "lg:col-span-4", shape: "tall" },
-  rollbye: { span: "lg:col-span-4", shape: "tall" },
   "cengel-bulmaca": { span: "lg:col-span-4", shape: "tall" },
+  // Not on Google Play yet, so it comes last.
+  kasetro: { span: "lg:col-span-4", shape: "tall" },
 };
 const tall: Layout = { span: "lg:col-span-4", shape: "tall" };
 const order = Object.keys(layouts);

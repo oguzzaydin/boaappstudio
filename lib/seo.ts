@@ -6,7 +6,7 @@ import { localeHref, type LegalLocale } from "@/data/rollbye-legal";
 export const SITE_URL = "https://boaappstudio.com";
 export const SITE_NAME = "Boa Apps Studio";
 export const TWITTER_SITE = "@boaappstudio";
-export const CONTACT_EMAIL = "contact@boaappstudio.com";
+export const CONTACT_EMAIL = "support@boaappstudio.com";
 export const OG_IMAGE = "/og-image.jpg";
 export const CONTENT_UPDATED = "2026-12-28";
 

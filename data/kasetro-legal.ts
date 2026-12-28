@@ -35,7 +35,7 @@ export const kasetroPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Who is responsible",
       paragraphs: [
-        "The data controller for Kasetro (package com.boaapps.kasetro) is Boa Apps Studio. This policy applies to the Android app and to these app pages. For any privacy question or request, write to contact@boaappstudio.com.",
+        "The data controller for Kasetro (package com.boaapps.kasetro) is Boa Apps Studio. This policy applies to the Android app and to these app pages. For any privacy question or request, write to support@boaappstudio.com.",
       ],
     },
     {
@@ -103,7 +103,7 @@ export const kasetroPrivacySections: Record<LegalLocale, LegalBlock[]> = {
     {
       heading: "Sorumlu kim",
       paragraphs: [
-        "Kasetro (paket com.boaapps.kasetro) için veri sorumlusu Boa Apps Studio’dur. Bu politika Android uygulaması ve bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için contact@boaappstudio.com adresine yazabilirsiniz.",
+        "Kasetro (paket com.boaapps.kasetro) için veri sorumlusu Boa Apps Studio’dur. Bu politika Android uygulaması ve bu uygulama sayfaları için geçerlidir. Gizlilikle ilgili her soru veya talep için support@boaappstudio.com adresine yazabilirsiniz.",
       ],
     },
     {
@@ -286,13 +286,13 @@ export const kasetroDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         heading: "6. Purchase records",
         bullets: [
           "Google Play manages your purchase history and refunds. Deleting app data does not cancel the purchase. You can bring it back with “Restore my purchase”.",
-          "If you bought the Kasetro Pack, RevenueCat keeps a purchase record linked to an anonymous ID. To delete it, email contact@boaappstudio.com with the order number from your Google Play receipt if you can.",
+          "If you bought the Kasetro Pack, RevenueCat keeps a purchase record linked to an anonymous ID. To delete it, email support@boaappstudio.com with the order number from your Google Play receipt if you can.",
         ],
       },
       {
         heading: "7. How to contact us",
         paragraphs: [
-          "Email contact@boaappstudio.com with the subject “Kasetro data deletion” and tell us what you want deleted. We aim to reply within 30 days.",
+          "Email support@boaappstudio.com with the subject “Kasetro data deletion” and tell us what you want deleted. We aim to reply within 30 days.",
         ],
       },
     ],
@@ -339,13 +339,13 @@ export const kasetroDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         heading: "6. Satın alma kayıtları",
         bullets: [
           "Satın alma geçmişinizi ve iadeleri Google Play yönetir. Uygulama verilerini silmek satın almayı iptal etmez. “Satın almayı geri yükle” ile geri getirebilirsiniz.",
-          "Kasetro Paketi satın aldıysanız RevenueCat, anonim bir kimliğe bağlı bir satın alma kaydı tutar. Silinmesi için, mümkünse Google Play makbuzunuzdaki sipariş numarasıyla contact@boaappstudio.com adresine yazın.",
+          "Kasetro Paketi satın aldıysanız RevenueCat, anonim bir kimliğe bağlı bir satın alma kaydı tutar. Silinmesi için, mümkünse Google Play makbuzunuzdaki sipariş numarasıyla support@boaappstudio.com adresine yazın.",
         ],
       },
       {
         heading: "7. Bize nasıl ulaşırsınız",
         paragraphs: [
-          "Konu satırına “Kasetro veri silme” yazarak contact@boaappstudio.com adresine e-posta gönderin ve neyin silinmesini istediğinizi belirtin. 30 gün içinde yanıt vermeyi amaçlarız.",
+          "Konu satırına “Kasetro veri silme” yazarak support@boaappstudio.com adresine e-posta gönderin ve neyin silinmesini istediğinizi belirtin. 30 gün içinde yanıt vermeyi amaçlarız.",
         ],
       },
     ],
