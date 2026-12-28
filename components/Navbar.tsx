@@ -5,6 +5,9 @@ import { usePathname } from "next/navigation";
 import LocaleText, { LocaleLink } from "@/components/LocaleText";
 import BoaMark from "@/components/BoaMark";
 
+/** Top of the sky on the home page and on the app pages with a shop, see .evening in globals.css. */
+const EVENING = { bg: "#0d2238", fg: "#fff" };
+
 type NavbarProps = {
   /** Background and text colour of each app page, by app id. */
   colors: Record<string, { bg: string; fg: string }>;
@@ -12,11 +15,9 @@ type NavbarProps = {
 
 export default function Navbar({ colors }: NavbarProps) {
   const [section, id] = usePathname().split("/").filter(Boolean);
-  const color = (section === "apps" && id && colors[id]) || {
-    // The home page stage sets these while an app is open on its phone.
-    bg: "var(--stage-bg, var(--color-ground))",
-    fg: "var(--stage-fg, var(--color-ink))",
-  };
+  const color = section
+    ? (section === "apps" && id && colors[id]) || { bg: "var(--color-ground)", fg: "var(--color-ink)" }
+    : EVENING;
 
   return (
     <header className="transition-colors duration-350" style={{ background: color.bg, color: color.fg }}>

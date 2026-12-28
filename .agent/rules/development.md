@@ -180,9 +180,9 @@ Purpose:
 ## 09. Visual & UX Rules
 
 Design principles:
-- The boa is the brand: it swallowed the apps. It is drawn in `components/HomePhone.tsx` (home page) and `components/BoaMark.tsx` (icon, same drawing as `public/icon.svg`)
+- The home page is Boa Street: every app is a shop (`components/Shopfront.tsx`, windows in `data/shops.ts`). The boa stays in the icon, `components/BoaMark.tsx`, same drawing as `public/icon.svg`
 - Studio colors are tokens in `app/globals.css`: ink, boa green, blush, sun, mint
-- Each app has its own colors, short name and "How it works" steps in `data/app-themes.ts`. **A new app needs an entry there**
+- Each app has its own colors, short name and "How it works" steps in `data/app-themes.ts`. **A new app needs an entry there**. Its shop window goes in `data/shops.ts`; without one the shop shows the app icon
 - Gabarito for headings, Onest for text
 - Legal pages stay plain and easy to read
 

@@ -16,13 +16,14 @@ const onest = Onest({
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { appPitch } from "@/data/app-pitch";
 import { appThemes } from "@/data/app-themes";
 import { SITE_NAME, STUDIO_DESCRIPTION, TWITTER_SITE } from "@/lib/seo";
 
-const navColors = Object.fromEntries(Object.entries(appThemes).map(([id, { bg, fg }]) => [id, { bg, fg }]));
+const navColors = Object.fromEntries(Object.entries(appThemes).map(([id, { bg, fg }]) => [id, appPitch[id] ? { bg: "#0d2238", fg: "#fff" } : { bg, fg }]));
 
 export const viewport: Viewport = {
-  themeColor: "#e6ecf7",
+  themeColor: "#0d2238",
 };
 
 // Titles, canonicals and social images are set per page with pageMetadata().

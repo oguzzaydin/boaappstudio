@@ -65,9 +65,10 @@ Derleme, tip kontrolü ve lint temiz, `npm test` 8/8 geçti, adres karşılaşt�
 
 Kullanıcı pembeyi ve genel renkleri beğenmedi, uygulama sayfalarının tanıtım sayfası gibi olmasını ve "Nasıl çalışır?" bölümünün denenebilmesini istedi. Yukarıdaki "Seven apps. One hungry boa." fikri bırakıldı.
 
-- Ana sayfa: `components/HomePhone.tsx` ve `components/NeedList.tsx`, metinler `data/home-copy.ts` (EN/TR, `/?lang=tr`). Uygulamayı yutan boa denendi, kullanıcı beğenmedi, geri alındı. Uygulamalar bölümü ve uygulama sayfası üstü için kullanıcıya üç seçenek çizildi
+- Ana sayfa "Boa Sokağı": `components/Street.tsx` (kayan sokak), `components/Shopfront.tsx` (bir dükkân), `components/ShopGrid.tsx` (alttaki liste), metinler `data/home-copy.ts` (EN/TR, sayılar uygulama listesinden gelir). Kullanıcı üç çizimi de beğendi ve yeni uygulama eklemeye hangisinin uygun olduğunu sordu, sokak bu yüzden seçildi. Kullanıcının kesin onayı bekleniyor
+- Yeni uygulama eklemek: `data/apps.ts` (kayıt ve mağaza linki) yeterli, dükkân ikonla açılır. Kısa ad, cümle ve renk için `data/app-themes.ts`, vitrin için `data/shops.ts`, "Bugün neye ihtiyacın var?" cümlesi için `data/home-copy.ts` içindeki `needs`. Google Play linki yoksa dükkânda "Yakında" kepengi çıkar. 8 ve 12 uygulamayla denendi
 - Menü ve sayfa altı `?lang=tr` olan sayfalarda Türkçe (`components/LocaleText.tsx`). `/apps`, `/support` ve sitenin genel yasal sayfaları hâlâ yalnızca İngilizce
-- Uygulama sayfasının üstündeki animasyon: `components/ScreenLoop.tsx`, kareler `data/app-themes.ts` içindeki `loop` alanında, dosyalar `public/screenshots/<uygulama>/<dil>/loop-N.webp` (gerçek mağaza ekranlarından kesildi)
+- Uygulama sayfasının üstündeki animasyon: `components/ScreenLoop.tsx`, kareler `data/app-themes.ts` içindeki `loop` alanında, dosyalar `public/screenshots/<uygulama>/<dil>/loop-N.webp` (gerçek mağaza ekranlarından kesildi). Durdurma düğmesi `components/MotionButton.tsx`
 - Denemeler: `components/AppDemo.tsx`, yedi uygulama, EN/TR, her biri `data/app-themes.ts` içindeki üç adımla aynı
 - Yeni uygulama sayfası: `components/AppPitchPage.tsx`, metni `data/app-pitch.ts`. Şimdilik yalnızca Outdex. Kaydı olmayan uygulama eski düzeni (`AppLanding.tsx`) kullanır
 - Kasetro'nun yayın sürümünde radyo yok: tanıtım metinlerinden ve görsellerden çıkarıldı, yasal metinlere dokunulmadı
@@ -84,7 +85,6 @@ Kullanıcı pembeyi ve genel renkleri beğenmedi, uygulama sayfalarının tanıt
 ## Bilinen eksikler
 
 - Türkçe sayfalarda Google Play rozetinin görseli İngilizce
-- Ana sayfa, `/apps` ve destek sayfası yalnızca İngilizce
-- Boa çizimine en fazla 7 uygulama sığıyor. Sekizinci için `BoaHero.tsx` içindeki `order` ve `points` genişletilmeli
+- `/apps` ve destek sayfası yalnızca İngilizce
 - Kasetro'nun Google Play linki yok (`data/apps.ts`), sayfada "Coming to Google Play" yazıyor
 - Canlı sitede art arda istek atınca Vercel 403 güvenlik sayfası çıktı, aralıklı üç istek 200 döndü. Arama botlarının erişimi test edilmedi

@@ -4,12 +4,15 @@ import type { ReactNode } from "react";
 import FAQ from "@/components/FAQ";
 import HowItWorks from "@/components/HowItWorks";
 import LocaleSwitch from "@/components/LocaleSwitch";
+import MotionButton from "@/components/MotionButton";
 import ScreenLoop from "@/components/ScreenLoop";
 import ScreenshotStrip from "@/components/ScreenshotStrip";
+import Shopfront from "@/components/Shopfront";
 import { appTheme } from "@/data/app-themes";
 import type { AppPitch } from "@/data/app-pitch";
 import type { AppData } from "@/data/apps";
 import type { LegalLocale } from "@/data/rollbye-legal";
+import { inLocale, shopFor } from "@/data/shops";
 
 type AppPitchPageProps = {
   app: AppData;
@@ -35,17 +38,18 @@ type AppPitchPageProps = {
 /** App page as a landing page: what it is, a playable phone, why, for whom, and every question. */
 export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, legalLinks }: AppPitchPageProps) {
   const theme = appTheme(app.id);
+  const shop = shopFor(app.id, app.icon);
   const [heroShot, ...moreShots] = app.screenshots;
 
   return (
     <div lang={locale} style={{ color: theme.ink }}>
-      <section style={{ background: theme.bg, color: theme.fg }}>
+      <section className="evening">
         <div className="shell">
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <Link href="/apps" className="py-2.5 font-semibold underline underline-offset-4">{labels.allApps}</Link>
             <LocaleSwitch path={`/apps/${app.id}`} locale={locale} />
           </div>
-          <div className="grid gap-10 pt-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="grid gap-10 pt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
             <div className="flex flex-col items-start self-center lg:pb-16">
               <h1>
                 <span className="flex items-center gap-3 text-lg font-semibold">
@@ -68,20 +72,24 @@ export default function AppPitchPage({ app, pitch, locale, labels, storeBadges, 
                 ))}
               </ul>
             </div>
-            {theme.loop ? (
-              <div className="w-[82%] max-w-[330px] justify-self-center self-end lg:w-full">
-                <ScreenLoop
-                  frames={theme.loop.map(({ file, alt, tap }) => ({ src: heroShot.replace(/[^/]+$/, file), alt: alt[locale], tap }))}
-                  pause={labels.pause}
-                  play={labels.play}
-                />
+            <Shopfront shop={shop} name={theme.shortName || app.name} locale={locale} className="shop-big w-full max-w-[560px] justify-self-center self-end">
+              {shop.stand?.map(({ src, style }) => (
+                <Image key={src} src={inLocale(src, locale)} alt="" width={300} height={300} sizes="180px" className="absolute h-auto" style={style} />
+              ))}
+              <div className="absolute left-1/2 top-[5cqw] w-[45cqw] -translate-x-1/2">
+                {theme.loop ? (
+                  <ScreenLoop
+                    frames={theme.loop.map(({ file, alt, tap }) => ({ src: heroShot.replace(/[^/]+$/, file), alt: alt[locale], tap }))}
+                  />
+                ) : heroShot ? (
+                  <Image src={heroShot} alt={app.screenshotAlts?.[0] ?? app.name} width={800} height={1422} priority sizes="300px" className="rounded-t-3xl" />
+                ) : null}
               </div>
-            ) : heroShot ? (
-              <div className="mx-auto w-[82%] max-w-[330px] self-end overflow-hidden rounded-t-[2.25rem]">
-                <Image src={heroShot} alt={app.screenshotAlts?.[0] ?? app.name} width={800} height={1422} priority sizes="(min-width: 1024px) 380px, 78vw" className="block aspect-[1/1.55] w-full object-cover object-top" />
-              </div>
-            ) : null}
+            </Shopfront>
           </div>
+        </div>
+        <div className="street-road">
+          <div className="shell flex justify-end py-3.5">{theme.loop ? <MotionButton pause={labels.pause} play={labels.play} /> : null}</div>
         </div>
       </section>
 
