@@ -8,8 +8,8 @@ type PageProps = {
 };
 
 const description = {
-  en: "How Ciltara handles data: shelf photos and books stay on your phone, no account, no ads, no usage tracking, and an optional one-time package.",
-  tr: "Ciltara verileri nasıl işler: raf fotoğrafları ve kitaplar telefonda kalır, hesap, reklam ve kullanım ölçümü yoktur, paket isteğe bağlıdır.",
+  en: "How Ciltara handles data: shelf photos and books stay on your phone, no account, no ads, no tracking inside the app, and an optional one-time package.",
+  tr: "Ciltara verileri nasıl işler: raf fotoğrafları ve kitaplar telefonda kalır, hesap, reklam ve uygulama içi kullanım takibi yoktur, paket isteğe bağlıdır.",
 };
 
 export async function generateMetadata({ searchParams }: PageProps) {

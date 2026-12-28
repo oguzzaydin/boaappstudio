@@ -28,7 +28,7 @@ const texts = {
 
 Last updated: December 28, 2026
 
-In short: your shelf photos and your books stay on your phone. There is no account, no advertising and no usage tracking. The app connects only to the store and to RevenueCat, so that you can buy and restore the package.
+In short: your shelf photos and your books stay on your phone. There is no account, no advertising and no tracking of how you use the app. The app connects only to the store and to RevenueCat, so that you can buy and restore the package.
 
 ## Who is responsible
 The data controller for Ciltara (package \`com.boaapps.ciltara\`) is Boa Apps Studio. Write to support@boaappstudio.com with any question or request.
@@ -62,15 +62,16 @@ The app keeps your photos and shelf information out of your phone's automatic cl
 The package is paid once. It is not a subscription.
 - **Payment** is taken by Google Play or the App Store. Your card and bank details never reach us.
 - **Verification:** to verify and restore your purchase we use RevenueCat, Inc., acting on our behalf. RevenueCat processes a random, anonymous user ID; your purchase record for this app (product, transaction record, status, time, country, currency, price); and basic technical data (app and system version, language, IP address of the request).
+- **Country and sales statistics:** RevenueCat works out the country you are in (approximate location) from the IP address of the request. We also use the purchase records and the country to see how many times the package is sold and in which countries.
 - This connection is made when the app opens, to check whether you own the package, even if you have not bought anything.
 - No photo, book title, note, person's name or email address is sent to RevenueCat.
 
 ## Advertising and tracking
-The app has no ads and does not read an advertising ID. It sends no usage statistics and no automatic crash reports.
+The app has no ads and does not read an advertising ID. What you tap in the app and which books you add are not tracked, and no automatic crash reports are sent. The only statistics come from the purchase records described above.
 
 ## Legal bases
 - Performance of a contract (GDPR Art. 6(1)(b); KVKK Art. 5(2)(c)): providing and restoring the package you bought.
-- Legitimate interests (GDPR Art. 6(1)(f); KVKK Art. 5(2)(f)): preventing purchase fraud and answering support requests.
+- Legitimate interests (GDPR Art. 6(1)(f); KVKK Art. 5(2)(f)): preventing purchase fraud, answering support requests and following the sales of the package as statistics.
 - Legal obligations (GDPR Art. 6(1)(c); KVKK Art. 5(2)(ç)): keeping records that tax and accounting rules require.
 
 ## Sharing and international transfers
@@ -90,7 +91,7 @@ If the way the app uses data changes, we will update this page and the date abov
 
 Son güncelleme: 28 Aralık 2026
 
-Kısaca: Raf fotoğraflarınız ve kitaplarınız telefonunuzda kalır. Hesap yoktur, reklam yoktur, kullanım ölçümü yoktur. Uygulama yalnızca paketi satın almanız ve geri yüklemeniz için mağazaya ve RevenueCat'e bağlanır.
+Kısaca: Raf fotoğraflarınız ve kitaplarınız telefonunuzda kalır. Hesap yoktur, reklam yoktur, uygulama içi kullanım takibi yoktur. Uygulama yalnızca paketi satın almanız ve geri yüklemeniz için mağazaya ve RevenueCat'e bağlanır.
 
 ## Sorumlu kim
 Ciltara (paket \`com.boaapps.ciltara\`) için veri sorumlusu Boa Apps Studio'dur. Sorularınız ve talepleriniz için support@boaappstudio.com adresine yazabilirsiniz.
@@ -124,15 +125,16 @@ Uygulama fotoğraflarınızı ve raf bilgilerinizi telefonun otomatik bulut yede
 Paket bir kez ödenir, abonelik değildir.
 - **Ödeme:** Google Play veya App Store tarafından alınır. Kart ve banka bilgileriniz bize ulaşmaz.
 - **Doğrulama:** Satın almanızı doğrulamak ve geri yüklemek için bizim adımıza çalışan RevenueCat, Inc. kullanılır. RevenueCat şunları işler: rastgele üretilen anonim bir kullanıcı kimliği, bu uygulamadaki satın alma kaydınız (ürün, işlem kaydı, durum, zaman, ülke, para birimi, fiyat) ve temel teknik bilgiler (uygulama ve işletim sistemi sürümü, dil, isteğin IP adresi).
+- **Ülke ve satış istatistiği:** RevenueCat, isteğin IP adresinden bulunduğunuz ülkeyi (yaklaşık konum) çıkarır. Satın alma kayıtlarını ve ülke bilgisini, paketin kaç kez ve hangi ülkelerde satıldığını görmek için de kullanırız.
 - Paketinizin olup olmadığına bakmak için bu bağlantı, satın alma yapmasanız da uygulama açılırken kurulur.
 - RevenueCat'e fotoğraf, kitap adı, not, kişi adı veya e-posta gönderilmez.
 
 ## Reklam ve ölçüm
-Uygulamada reklam yoktur ve reklam kimliği okunmaz. Kullanım ölçümü ve otomatik çökme raporu gönderilmez.
+Uygulamada reklam yoktur ve reklam kimliği okunmaz. Uygulamada neye dokunduğunuz, hangi kitapları eklediğiniz izlenmez ve otomatik çökme raporu gönderilmez. Tek istatistik, yukarıda anlatılan satın alma kayıtlarından çıkar.
 
 ## Hukuki sebepler
 - Sözleşmenin ifası (GDPR m.6/1-b, KVKK m.5/2-c): satın aldığınız paketi sağlamak ve geri yüklemek.
-- Meşru menfaat (GDPR m.6/1-f, KVKK m.5/2-f): satın almalarda sahteciliği önlemek ve destek taleplerini yanıtlamak.
+- Meşru menfaat (GDPR m.6/1-f, KVKK m.5/2-f): satın almalarda sahteciliği önlemek, destek taleplerini yanıtlamak ve paketin satışlarını istatistik olarak izlemek.
 - Hukuki yükümlülük (GDPR m.6/1-c, KVKK m.5/2-ç): vergi ve muhasebe kurallarının gerektirdiği kayıtları saklamak.
 
 ## Paylaşım ve yurt dışına aktarım
