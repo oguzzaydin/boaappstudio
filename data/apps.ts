@@ -719,6 +719,143 @@ export const apps: AppData[] = [
   },
 
   {
+    id: "kasetro",
+    name: "Kasetro: Cassette Home Screen",
+    version: "1.0.0",
+    icon: "/icons/kasetro.png",
+    screenshots: [
+      "/screenshots/kasetro/en/1.webp",
+      "/screenshots/kasetro/en/2.webp",
+      "/screenshots/kasetro/en/3.webp",
+      "/screenshots/kasetro/en/4.webp",
+      "/screenshots/kasetro/en/5.webp",
+      "/screenshots/kasetro/en/6.webp"
+    ],
+    storeLinks: {
+      googlePlay: "#"
+    },
+    privacyPolicy: "/apps/kasetro/privacy",
+    termsUrl: "/apps/kasetro/terms",
+    deleteDataUrl: "/apps/kasetro/delete-data",
+    packageName: "com.boaapps.kasetro",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "ANDROID",
+    ogImage: "/og/kasetro.jpg",
+    ogImageWidth: 1024,
+    ogImageHeight: 500,
+    locales: ["en", "tr"],
+    tagline: "Turn your phone’s home screen into a cassette player.",
+    description: "Kasetro turns the home screen of your Android phone into a cassette player. Your apps become small tapes, the play key starts the radio, and the big cassette’s label shows your day.",
+    screenshotAlts: [
+      "Red cassette player home screen with a flip clock, a big cassette, and app tapes.",
+      "Radio with a lit dial and six station keys.",
+      "Look screen with six cassette designs.",
+      "A mixtape with apps on side A and side B.",
+      "Bedside clock for the night, with big digits and a dim cassette.",
+      "The home screen in the Night color."
+    ],
+    monetization: "Free • optional pack",
+    monetizationNote: "The app is free. The optional Kasetro Pack is one payment, not a subscription. It opens the other colors and cassettes and lets you make your own color.",
+    adNote: "No ad appears by itself. You watch one only if you choose to, to try a color or cassette for 24 hours.",
+    features: [
+      "Your apps sit on the home screen as small tapes",
+      "The play key starts the radio, and six keys save your stations",
+      "When your music app is playing, the same keys control it",
+      "The big cassette’s label shows the day, your alarm, or your own words",
+      "Mixtapes that keep apps together",
+      "Different colors and cassettes, and a bedside clock for the night",
+      "A widget page, backup, and hidden apps",
+      "One button at the top of Settings takes you back to your old home screen"
+    ],
+    lastUpdated: "December 28, 2026",
+    collectionLimits: "The names of your apps, your searches, your label text, and your settings stay on your phone and are not sent to Boa Apps Studio. There is no account and no server. The app does not request access to your location, contacts, microphone, camera, or photos. Notification access and the calendar are optional.",
+    dataUsageNote: "The names of your apps and what you write stay on your phone, and there is no account. The radio list comes from radio-browser.info. Google AdMob is used for ads you choose to watch, Google Firebase for usage counts if you say yes, and RevenueCat to validate the pack.",
+    advertisingIntro: "Ads run only if you choose to watch a video, and usage counts only if you say yes. The names of your apps and what you write are not sent to these services.",
+    advertisingServices: [
+      {
+        name: "Google AdMob",
+        description: "Shows the video ads you choose to watch to try a color or cassette. It may process your IP address, approximate location, device information, and advertising ID. It does not start until you choose to watch an ad."
+      }
+    ],
+    analyticsServices: [
+      {
+        name: "Google Firebase Analytics",
+        description: "Processes which features are used, technical details such as device type and country, and a random installation ID. It does not run in any country before you say yes."
+      }
+    ],
+    childrenPrivacyNote: "Kasetro is not directed at children under 13, and we do not knowingly collect personal data from them. If you believe a child has given us personal data, contact us and we will help delete it. We do not sell personal data.",
+    privacyHighlights: [
+      {
+        icon: "Smartphone",
+        title: "Your Apps Stay on Your Phone",
+        description: "Which apps you use and what you search for is never sent anywhere.",
+        color: "emerald"
+      },
+      {
+        icon: "Shield",
+        title: "No Account Required",
+        description: "There is nothing to sign up for.",
+        color: "blue"
+      },
+      {
+        icon: "Lock",
+        title: "You Are Asked First",
+        description: "Usage counts stay off until you say yes. You see an ad only if you choose to watch one.",
+        color: "purple"
+      }
+    ],
+    dataCollection: [
+      {
+        icon: "Smartphone",
+        title: "Data on your phone",
+        description: "Your app list, colors, tapes, label text, and settings are stored only on your phone."
+      },
+      {
+        icon: "MapPin",
+        title: "Country code for the radio",
+        description: "A country code is sent to radio-browser.info to find stations near you. The directory and the station you play can see your IP address. No location permission is requested."
+      },
+      {
+        icon: "BarChart",
+        title: "Usage counts",
+        description: "If you say yes, Google Firebase Analytics processes feature usage and an installation ID. You can turn it off in Settings."
+      },
+      {
+        icon: "Eye",
+        title: "Ads",
+        description: "If you choose to watch a video ad, Google AdMob may process device information and the advertising ID."
+      },
+      {
+        icon: "Database",
+        title: "Purchases",
+        description: "The pack is processed by Google Play and validated by RevenueCat with an anonymous ID. Your card details never reach us."
+      }
+    ],
+    ogImageAlt: "Kasetro: an Android home screen that looks like a cassette player.",
+    faqs: [
+      {
+        question: "How do I go back to my old home screen?",
+        answer: "Tap the Color button and open Settings. The button to go back is at the top. Your apps stay where they are."
+      },
+      {
+        question: "Do I need Spotify for the radio?",
+        answer: "No. The play key starts the radio, and an internet connection is enough. When your music app is playing, the same keys control it."
+      },
+      {
+        question: "Will I see ads on my home screen?",
+        answer: "No. You watch a video only if you choose to, to try a color or cassette for 24 hours."
+      },
+      {
+        question: "Is it free?",
+        answer: "Yes. The home screen, the radio, two colors, and two cassettes are free. The optional pack is one payment, with no subscription."
+      },
+      {
+        question: "Is there an iPhone version?",
+        answer: "No. iPhone does not allow another home screen. Kasetro is for phones with Android 8 or newer."
+      }
+    ]
+  },
+  {
     id: "outdex",
     name: "Outdex: App Blocker Quests",
     version: "1.0.0",
