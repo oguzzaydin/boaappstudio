@@ -729,7 +729,8 @@ export const apps: AppData[] = [
       "/screenshots/kasetro/en/3.webp",
       "/screenshots/kasetro/en/4.webp",
       "/screenshots/kasetro/en/5.webp",
-      "/screenshots/kasetro/en/6.webp"
+      "/screenshots/kasetro/en/6.webp",
+      "/screenshots/kasetro/en/permissions.webp"
     ],
     storeLinks: {
       googlePlay: "#"
@@ -752,7 +753,8 @@ export const apps: AppData[] = [
       "Look screen with six cassette designs.",
       "A mixtape with apps on side A and side B.",
       "Bedside clock for the night, with big digits and a dim cassette.",
-      "The home screen in the Night color."
+      "The home screen in the Night color.",
+      "First start: calendar and notification access, both optional, each with its reason."
     ],
     monetization: "Free • optional pack",
     monetizationNote: "The app is free. The optional Kasetro Pack is one payment, not a subscription. It opens the other colors and cassettes and lets you make your own color.",
