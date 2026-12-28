@@ -26,7 +26,8 @@ export async function generateMetadata({ params }: PageProps) {
     return pageMetadata({
         title: `${app.name} Terms of Service`,
         description: `Terms of service for ${app.name}, published by Boa Apps Studio.`,
-        path: `/terms-of-service/${app.id}`,
+        // Points to the page the stores link to, when the app has its own.
+        path: app.termsUrl ?? `/terms-of-service/${app.id}`,
     });
 }
 

@@ -20,12 +20,12 @@ const meta = {
     en: {
         title: "Terms of Use: Kasetro",
         description:
-            "Terms of use for Kasetro: what the lock can do, doing quests safely, the free version, and optional Kasetro Plus.",
+            "Terms of use for Kasetro: using it as your home screen, internet radio, the free version, and the optional one-time Kasetro Pack.",
     },
     tr: {
         title: "Kullanım Koşulları: Kasetro",
         description:
-            "Kasetro kullanım koşulları: kilidin yapabildikleri, güvenli görevler, ücretsiz sürüm ve isteğe bağlı Kasetro Plus.",
+            "Kasetro kullanım koşulları: ana ekran olarak kullanma, internet radyosu, ücretsiz sürüm ve isteğe bağlı tek seferlik Kasetro Paketi.",
     },
 };
 
@@ -35,6 +35,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
         title: meta[locale].title,
         description: meta[locale].description,
         path: kasetroLegalPaths.terms,
+        locale,
     });
 }
 

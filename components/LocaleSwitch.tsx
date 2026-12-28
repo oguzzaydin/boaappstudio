@@ -7,25 +7,28 @@ type LocaleSwitchProps = {
   locale: LegalLocale;
 };
 
-export default function LocaleSwitch({ path, locale }: LocaleSwitchProps) {
-  const itemClass = (active: boolean) =>
-    `px-2.5 py-1 rounded-md transition-colors ${
-      active
-        ? "bg-slate-900 text-white"
-        : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"
-    }`;
+const languages = [
+  { code: "en", label: "English" },
+  { code: "tr", label: "Türkçe" },
+] as const;
 
+export default function LocaleSwitch({ path, locale }: LocaleSwitchProps) {
   return (
-    <nav
-      className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 text-[11px] font-bold tracking-wide"
-      aria-label="Language"
-    >
-      <Link href={localeHref(path, "en")} hrefLang="en" className={itemClass(locale === "en")}>
-        EN
-      </Link>
-      <Link href={localeHref(path, "tr")} hrefLang="tr" className={itemClass(locale === "tr")}>
-        TR
-      </Link>
+    <nav className="flex gap-1 font-semibold" aria-label={locale === "tr" ? "Dil" : "Language"}>
+      {languages.map(({ code, label }) => (
+        <Link
+          key={code}
+          href={localeHref(path, code)}
+          hrefLang={code}
+          lang={code}
+          aria-current={locale === code ? "page" : undefined}
+          className={`rounded-xl px-3 py-2.5 ${
+            locale === code ? "ring-2 ring-inset ring-current" : "hover:underline hover:underline-offset-4"
+          }`}
+        >
+          {label}
+        </Link>
+      ))}
     </nav>
   );
 }

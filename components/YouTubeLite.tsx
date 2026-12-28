@@ -15,7 +15,7 @@ export default function YouTubeLite({ videoId, title, poster, posterAlt }: YouTu
     const [active, setActive] = useState(false);
 
     return (
-        <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
+        <div className="relative aspect-video w-full overflow-hidden rounded-[2rem] bg-ink">
             {active ? (
                 <iframe
                     className="absolute inset-0 h-full w-full"
@@ -28,7 +28,7 @@ export default function YouTubeLite({ videoId, title, poster, posterAlt }: YouTu
             ) : (
                 <a
                     href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`}
-                    className="absolute inset-0 block focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+                    className="absolute inset-0 block"
                     onClick={(event) => {
                         event.preventDefault();
                         setActive(true);
@@ -41,7 +41,7 @@ export default function YouTubeLite({ videoId, title, poster, posterAlt }: YouTu
                         sizes="(min-width: 1024px) 800px, 100vw"
                         className="object-cover"
                     />
-                    <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-900 shadow-lg">
+                    <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-ink">
                         <Play className="ml-1 h-7 w-7" aria-hidden="true" fill="currentColor" />
                     </span>
                 </a>

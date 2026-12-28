@@ -184,7 +184,7 @@ export default function AppTermsOfService({
     const appHref = showLocaleSwitch ? localeHref(`/apps/${app.id}`, locale) : `/apps/${app.id}`;
 
     return (
-        <div className="min-h-screen bg-slate-50 pb-20">
+        <div lang={locale} className="bg-white pb-24">
             <JsonLd
                 data={breadcrumbJsonLd([
                     { name: "Home", path: "/" },
@@ -193,23 +193,23 @@ export default function AppTermsOfService({
                 ])}
             />
             {/* Top Navigation */}
-            <div className="bg-white border-b border-slate-200">
-                <div className={"container mx-auto px-4 py-4 sm:px-6 lg:px-8" + (showLocaleSwitch ? " flex items-center justify-between gap-4" : "")}>
-                    <Link href={appHref} className="inline-flex items-center text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors">
+            <div className="border-b-2 border-ink/10">
+                <div className={"shell py-4" + (showLocaleSwitch ? " flex items-center justify-between gap-4" : "")}>
+                    <Link href={appHref} className="inline-flex items-center text-sm font-semibold text-ink/75 hover:underline hover:underline-offset-4">
                         <ArrowLeft className="mr-2 h-4 w-4" /> {t.back(app.name)}
                     </Link>
                     {showLocaleSwitch ? <LocaleSwitch path={canonicalPath} locale={locale} /> : null}
                 </div>
             </div>
 
-            <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
+            <div className="shell py-12">
                 <div className="mb-12">
-                    <h1 className="text-4xl font-extrabold text-slate-900 mb-4">{t.title}</h1>
-                    <p className="text-lg text-slate-600 max-w-3xl leading-relaxed">
+                    <h1 className="display-md mb-4">{t.title}</h1>
+                    <p className="text-lg text-ink/85 max-w-3xl leading-relaxed">
                         {t.intro(app.name)}
                     </p>
-                    <div className="mt-4 flex items-center text-sm text-slate-500">
-                        <span className="inline-block w-4 h-[1px] bg-slate-400 mr-2"></span>
+                    <div className="mt-4 flex items-center text-sm text-ink/75">
+                        <span className="inline-block w-4 h-[1px] bg-ink mr-2"></span>
                         {t.lastUpdated} {updated}
                     </div>
                 </div>
@@ -218,13 +218,13 @@ export default function AppTermsOfService({
                     {/* Sidebar Navigation */}
                     <div className="hidden lg:block lg:col-span-3">
                         <div className="sticky top-12">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 ml-3">{t.contents}</h3>
+                            <h3 className="font-display text-lg font-bold mb-4 ml-3">{t.contents}</h3>
                             <nav className="space-y-1">
                                 {navItems.map((item) => (
                                     <a
                                         key={item.id}
                                         href={`#${item.id}`}
-                                        className="block px-3 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-white rounded-lg transition-colors"
+                                        className="block px-3 py-2 text-sm font-medium text-ink/85 hover:bg-mint rounded-lg transition-colors"
                                     >
                                         {item.label}
                                     </a>
@@ -237,33 +237,33 @@ export default function AppTermsOfService({
                     <div className="lg:col-span-9 space-y-16">
 
                         <section id="acceptance-of-terms" className="scroll-mt-24">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-4">{heading("s1")}</h2>
-                            <p className="text-slate-600 leading-relaxed mb-4">
+                            <h2 className="font-display text-3xl font-bold tracking-tight mb-4">{heading("s1")}</h2>
+                            <p className="text-ink/85 leading-relaxed mb-4">
                                 {t.s1p1(app.name)}
                             </p>
-                            <p className="text-slate-600 leading-relaxed">
+                            <p className="text-ink/85 leading-relaxed">
                                 {t.s1p2}
                             </p>
                         </section>
 
                         <section id="use-license" className="scroll-mt-24">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-4">{heading("s2")}</h2>
-                            <p className="text-slate-600 leading-relaxed mb-4">
+                            <h2 className="font-display text-3xl font-bold tracking-tight mb-4">{heading("s2")}</h2>
+                            <p className="text-ink/85 leading-relaxed mb-4">
                                 {t.s2p1}
                             </p>
-                            <p className="text-slate-600 font-medium mb-2">{t.s2agree}</p>
+                            <p className="text-ink/85 font-medium mb-2">{t.s2agree}</p>
                             <ul className="space-y-3 mb-6">
                                 {t.s2bullets.map((item, i) => (
-                                    <li key={i} className="flex items-start text-slate-600 leading-relaxed">
-                                        <span className="mr-3 mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+                                    <li key={i} className="flex items-start text-ink/85 leading-relaxed">
+                                        <span className="mr-3 mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-boa" />
                                         {item}
                                     </li>
                                 ))}
                             </ul>
 
-                            <div className="rounded-xl bg-blue-50 p-6 border border-blue-100 flex gap-4">
-                                <Info className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
-                                <p className="text-sm text-blue-900 leading-relaxed">
+                            <div className="rounded-3xl bg-mint p-6 flex gap-4">
+                                <Info className="h-5 w-5 text-boa shrink-0 mt-0.5" />
+                                <p className="text-sm leading-relaxed">
                                     {t.openSource}
                                 </p>
                             </div>
@@ -271,19 +271,19 @@ export default function AppTermsOfService({
 
                         {extraSections.map((block, index) => (
                             <section key={extraIds[index]} id={extraIds[index]} className="scroll-mt-24">
-                                <h2 className="text-2xl font-bold text-slate-900 mb-4">
+                                <h2 className="font-display text-3xl font-bold tracking-tight mb-4">
                                     {`${index + 3}. ${block.heading}`}
                                 </h2>
                                 {block.paragraphs?.map((paragraph) => (
-                                    <p key={paragraph} className="text-slate-600 leading-relaxed mb-4 last:mb-0">
+                                    <p key={paragraph} className="text-ink/85 leading-relaxed mb-4 last:mb-0">
                                         {paragraph}
                                     </p>
                                 ))}
                                 {block.bullets && block.bullets.length > 0 ? (
                                     <ul className="space-y-3 mt-4">
                                         {block.bullets.map((item) => (
-                                            <li key={item} className="flex items-start text-slate-600 leading-relaxed">
-                                                <span className="mr-3 mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+                                            <li key={item} className="flex items-start text-ink/85 leading-relaxed">
+                                                <span className="mr-3 mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-boa" />
                                                 {item}
                                             </li>
                                         ))}
@@ -293,58 +293,58 @@ export default function AppTermsOfService({
                         ))}
 
                         <section id="privacy-data" className="scroll-mt-24">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-4">{heading("s3")}</h2>
-                            <p className="text-slate-600 leading-relaxed mb-4">
+                            <h2 className="font-display text-3xl font-bold tracking-tight mb-4">{heading("s3")}</h2>
+                            <p className="text-ink/85 leading-relaxed mb-4">
                                 {t.s3p1}
                             </p>
-                            <p className="text-slate-600 leading-relaxed">
+                            <p className="text-ink/85 leading-relaxed">
                                 {t.s3p2a}
-                                <Link href={privacyHref ?? app.privacyPolicy} className="text-blue-600 hover:underline font-medium">{t.s3p2b}</Link>
+                                <Link href={privacyHref ?? app.privacyPolicy} className="text-boa underline underline-offset-4 font-medium">{t.s3p2b}</Link>
                                 {t.s3p2c}
                             </p>
                             {privacyNote ? (
-                                <p className="text-slate-600 leading-relaxed mt-4">{privacyNote}</p>
+                                <p className="text-ink/85 leading-relaxed mt-4">{privacyNote}</p>
                             ) : null}
                         </section>
 
                         <section id="user-conduct" className="scroll-mt-24">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-4">{heading("s4")}</h2>
-                            <p className="text-slate-600 leading-relaxed mb-4">
+                            <h2 className="font-display text-3xl font-bold tracking-tight mb-4">{heading("s4")}</h2>
+                            <p className="text-ink/85 leading-relaxed mb-4">
                                 {t.s4p1}
                             </p>
-                            <p className="text-slate-600 leading-relaxed">
+                            <p className="text-ink/85 leading-relaxed">
                                 {t.s4p2}
                             </p>
                         </section>
 
                         <section id="disclaimer" className="scroll-mt-24">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-4">{heading("s5")}</h2>
-                            <p className="text-slate-600 leading-relaxed mb-4">
+                            <h2 className="font-display text-3xl font-bold tracking-tight mb-4">{heading("s5")}</h2>
+                            <p className="text-ink/85 leading-relaxed mb-4">
                                 {t.s5p1}
                             </p>
-                            <p className="text-slate-600 leading-relaxed">
+                            <p className="text-ink/85 leading-relaxed">
                                 {t.s5p2}
                             </p>
                         </section>
 
                         <section id="limitation-of-liability" className="scroll-mt-24">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-4">{heading("s6")}</h2>
-                            <p className="text-slate-600 leading-relaxed">
+                            <h2 className="font-display text-3xl font-bold tracking-tight mb-4">{heading("s6")}</h2>
+                            <p className="text-ink/85 leading-relaxed">
                                 {t.s6p1}
                             </p>
                         </section>
 
                         <section id="contact-us" className="scroll-mt-24">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-6">{heading("s7")}</h2>
-                            <p className="text-slate-600 leading-relaxed mb-6">
+                            <h2 className="font-display text-3xl font-bold tracking-tight mb-6">{heading("s7")}</h2>
+                            <p className="text-ink/85 leading-relaxed mb-6">
                                 {t.s7p1}
                             </p>
 
                             <a
                                 href="mailto:legal@boaappstudio.com"
-                                className="inline-flex items-center justify-center rounded-lg bg-white px-6 py-4 text-sm font-bold text-slate-900 border border-slate-200 shadow-sm transition-all hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5"
+                                className="inline-flex items-center justify-center rounded-2xl bg-ink px-6 py-4 font-semibold text-white"
                             >
-                                <Mail className="mr-2 h-4 w-4 text-slate-500" />
+                                <Mail className="mr-2 h-4 w-4" />
                                 legal@boaappstudio.com
                             </a>
                         </section>

@@ -1,21 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc; /* slate-50 */
-  --foreground: #0f172a; /* slate-900 */
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #0a2b21;
+  --color-boa: #0b5d43;
+  --color-boa-light: #6fcb97;
+  --color-blush: #f9b9d0;
+  --color-sun: #ffd23f;
+  --color-tongue: #e8364f;
+  --color-mint: #e3f5ea;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-gabarito), var(--font-onest), ui-sans-serif, system-ui, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 3px solid #3d5afe;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+@utility display-xl {
+  font-family: var(--font-gabarito), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.25rem, 6.9vw, 6.1rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+@utility display-lg {
+  font-family: var(--font-gabarito), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@utility display-md {
+  font-family: var(--font-gabarito), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.35rem, 4.6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }

@@ -20,6 +20,7 @@ export async function generateMetadata({ searchParams }: PageProps) {
         title: app.name,
         description: app.description,
         path: rollbyeLegalPaths.app,
+        locale,
         image: app.ogImage,
     });
 }
