@@ -1,5 +1,6 @@
 import type { LegalLocale } from "./rollbye-legal";
 import { cengelPitch } from "./pitch/cengel.ts";
+import { ciltaraPitch } from "./pitch/ciltara.ts";
 import { dozelumpPitch } from "./pitch/dozelump.ts";
 import { fakeCallPitch } from "./pitch/fake-call.ts";
 import { kasetroPitch } from "./pitch/kasetro.ts";
@@ -35,6 +36,7 @@ export const appPitch: Record<string, Record<LegalLocale, AppPitch>> = {
   sanayuruyorum: walkingPitch,
   kasetro: kasetroPitch,
   lumpalarm: dozelumpPitch,
+  ciltara: ciltaraPitch,
   outdex: {
     en: {
       headline: "The app lock you open by finding things",

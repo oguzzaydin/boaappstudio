@@ -1,8 +1,11 @@
+import type { AppData } from "@/data/apps";
 import type { LegalBlock, LegalDoc, LegalLocale } from "@/data/rollbye-legal";
 
+export const CILTARA_APP_ID = "ciltara";
 export const CILTARA_UPDATED = "2026-12-28";
 
 export const ciltaraLegalPaths = {
+  app: "/apps/ciltara",
   privacy: "/apps/ciltara/privacy",
   terms: "/apps/ciltara/terms",
   deleteData: "/apps/ciltara/delete-data",
@@ -285,4 +288,58 @@ export const ciltaraDocs = {
   privacy: both(texts.privacy),
   terms: both(texts.terms),
   deleteData: both(texts.deleteData),
+};
+
+export const ciltaraTr: Partial<AppData> = {
+  name: "Ciltara: Kitaplık Tarayıcı",
+  tagline: "Kitaplığın telefonunda, tek fotoğrafla.",
+  description:
+    "Kitaplığının fotoğrafını çek. Ciltara fotoğraftaki kitapları bulur, her birinin sırtını keser ve telefonundaki rafa dizer. Kitaplarını internetsiz ara, ödünç verdiğini unutma, okuma süreni ve kaldığın sayfayı tut.",
+  screenshots: ["shelf", "photo", "have", "lent", "reading", "year"].map((name) => `/screenshots/ciltara/tr/${name}.webp`),
+  screenshotAlts: [
+    "Raf ekranı: kendi sırtlarıyla duran kitaplar, biri Elif’te.",
+    "Raf fotoğrafı: bulunan 12 kitabın her biri sarı çizgiyle çevrili.",
+    "Kafka araması: rafta zaten duran iki kitap.",
+    "Moby Dick’in sayfası: 12 gündür Elif’te, kibarca hatırlatma düğmesi var.",
+    "Okuma ekranı: süre 24:36, Suç ve Ceza’nın 412. sayfası.",
+    "2026’da biten kitaplar, yüksekliğiyle birlikte bir yığın halinde.",
+  ],
+  monetization: "Ücretsiz • isteğe bağlı paket",
+  monetizationNote:
+    "Ücretsiz sürüm bir kitaplıkta 50 kitap tutar. İsteğe bağlı paket tek ödemedir, abonelik değildir; kitap ve kitaplık sınırını kaldırır, bütün duvar ve raf renklerini açar.",
+  adNote: "Reklam yoktur.",
+  ogImageAlt: "Renkli kitaplarla dolu bir raf ve “Kitaplığın, tek fotoğrafla” yazısı.",
+  features: [
+    "Rafının tek fotoğrafından kitapları bulur",
+    "Kendi kitaplarının gerçek sırtlarını gösterir",
+    "Kitap ya da yazar adıyla internetsiz arama",
+    "Ödünç kitaplar için isim, hatırlatma ve kibar bir mesaj",
+    "Her kitap için okuma süresi, sayfa ve not",
+    "Bu yıl bitirdiğin kitaplar bir yığın olarak",
+    "Dosyaya yedek, tablo olarak dışa aktarma, Goodreads’ten getirme",
+    "Duvar ve raf renkleri, paylaşmak için raf resmi",
+  ],
+  lastUpdated: "28 Aralık 2026",
+  faqs: [
+    {
+      question: "Her kitabı bulur mu?",
+      answer: "Her zaman değil. Bulduğu sırtları işaretler; kenarını düzeltebilir, kaçırdığı kitabı ekleyebilirsin. Yıpranmış ya da süslü sırtlarda adı elle yazman gerekebilir.",
+    },
+    {
+      question: "İnternetsiz çalışır mı?",
+      answer: "Evet. Kitaplar telefonunda bulunur ve okunur. Uygulama internete yalnızca mağazadaki satın alma için bağlanır.",
+    },
+    {
+      question: "iPhone’da var mı?",
+      answer: "Henüz yok ama planlanıyor. Ciltara önce Google Play’e, Android 7 ve üstü telefonlar için geliyor.",
+    },
+    {
+      question: "Ücretsiz mi?",
+      answer: "Evet. Bir kitaplıkta 50 kitap, iki duvar ve iki raf rengi ücretsizdir. Reklam yoktur. İsteğe bağlı, tek ödemelik paket sınırları kaldırır.",
+    },
+    {
+      question: "Telefon değiştirince ne olur?",
+      answer: "Rafın yalnızca telefonunda durur, bu yüzden önce dosyaya yedek al. Sonra yeni telefonda o yedeği yükle.",
+    },
+  ],
 };

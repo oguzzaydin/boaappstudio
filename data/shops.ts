@@ -81,6 +81,17 @@ export const shops: Record<string, Shop> = {
       { src: "/shops/walking/tilki.webp", style: { width: "24%", right: "1.5%", bottom: "4%", rotate: "-5deg" } },
     ],
   },
+  ciltara: {
+    wall: "#12302b",
+    sign: "#ffc82e",
+    back: "#c9d9d2",
+    art: [{ src: "/shops/ciltara/shelf-{locale}.webp", style: { width: "100%", left: 0, bottom: 0 } }],
+    screen: "/shops/ciltara/reading-{locale}.webp",
+    stand: [
+      { src: "/shops/ciltara/books-{locale}.webp", style: { width: "24%", left: "1.5%", bottom: 0 } },
+      { src: "/shops/ciltara/stack-{locale}.webp", style: { width: "25%", right: "1%", bottom: 0 } },
+    ],
+  },
   kasetro: {
     wall: "#c9341f",
     sign: "#ffe3b0",
