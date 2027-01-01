@@ -46,11 +46,11 @@ Glowcrew is a single-player game in which you draw neon lines to fight ghosts. T
 We do not see or receive any of this. Your phone's own backup may include it: Google backup on Android, or iCloud or computer backup on iPhone. Google or Apple provides that backup, and you control it in your phone's settings.
 
 ## What we do not ask for
-The app does not ask for your name, email address, location, contacts, photos, camera or microphone.
+The app does not ask for your name, email address, contacts, photos, camera or microphone, and it does not use GPS. Only your country is worked out, as explained below.
 
 ## Usage statistics and crash reports
 In the European Economic Area, the United Kingdom and Switzerland, both are off until you agree. Everywhere, you can turn them off in the game's settings at any time.
-- **Google Firebase Analytics** processes when the game is opened and played, which chapters are passed, whether the shop is opened and which steps of a purchase are reached, technical details such as phone model, system version, app version, language and country, a random ID of the app installation, and the random support ID that is also used for purchases (see below). Google works out the country from the IP address of the request. Your drawings are never included.
+- **Google Firebase Analytics** processes when the game is opened and played, which chapters are passed, whether the shop is opened and which steps of a purchase are reached, technical details such as phone model, system version, app version, language and country, a random ID of the app installation, and the random support ID that is also used for purchases (see below). Google works out the country (approximate location) from the IP address of the request. Because of the support ID, these statistics can be matched with your purchase record, but not with your name. Your drawings are never included.
 - **Google Firebase Crashlytics** processes the crash record, the phone model and its state at that moment, the app version, and a random installation ID if the game crashes, so that we can fix the problem.
 
 We use them to see where players get stuck and what to repair. They are not used for advertising.
@@ -108,11 +108,11 @@ Glowcrew, neon çizgiler çizerek hayaletlerle savaştığınız tek kişilik bi
 Bunları biz görmeyiz ve almayız. Telefonunuzun kendi yedeği bunları içerebilir: Android'de Google yedeği, iPhone'da iCloud ya da bilgisayar yedeği. Bu yedeği Google veya Apple sağlar, siz de telefonunuzun ayarlarından yönetirsiniz.
 
 ## Neleri istemeyiz
-Uygulama adınızı, e-posta adresinizi, konumunuzu, kişilerinizi, fotoğraflarınızı, kameranızı ve mikrofonunuzu istemez.
+Uygulama adınızı, e-posta adresinizi, kişilerinizi, fotoğraflarınızı, kameranızı ve mikrofonunuzu istemez, GPS kullanmaz. Yalnızca bulunduğunuz ülke, aşağıda anlatıldığı gibi belirlenir.
 
 ## Kullanım istatistikleri ve çökme raporları
 Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de ikisi de siz kabul edene kadar kapalıdır. Nerede olursanız olun, oyunun ayarlarından istediğiniz zaman kapatabilirsiniz.
-- **Google Firebase Analytics:** Oyunun ne zaman açıldığını ve oynandığını, hangi bölümlerin geçildiğini, mağazanın açılıp açılmadığını ve satın almada hangi adıma gelindiğini, telefon modeli, işletim sistemi sürümü, uygulama sürümü, dil ve ülke gibi teknik bilgileri, uygulama kurulumuna ait rastgele bir kimliği ve satın almalarda da kullanılan rastgele destek kimliğini (aşağıda) işler. Google, ülkeyi isteğin IP adresinden çıkarır. Çizimleriniz hiçbir zaman dahil edilmez.
+- **Google Firebase Analytics:** Oyunun ne zaman açıldığını ve oynandığını, hangi bölümlerin geçildiğini, mağazanın açılıp açılmadığını ve satın almada hangi adıma gelindiğini, telefon modeli, işletim sistemi sürümü, uygulama sürümü, dil ve ülke gibi teknik bilgileri, uygulama kurulumuna ait rastgele bir kimliği ve satın almalarda da kullanılan rastgele destek kimliğini (aşağıda) işler. Google, ülkeyi (yaklaşık konum) isteğin IP adresinden çıkarır. Destek kimliği nedeniyle bu istatistikler satın alma kaydınızla eşleştirilebilir, adınızla eşleştirilemez. Çizimleriniz hiçbir zaman dahil edilmez.
 - **Google Firebase Crashlytics:** Oyun çökerse sorunu düzeltebilmemiz için çökme kaydını, telefon modelini ve telefonun o anki durumunu, uygulama sürümünü ve rastgele bir kurulum kimliğini işler.
 
 Bunları oyuncuların nerede takıldığını ve neyi onarmamız gerektiğini görmek için kullanırız. Reklam için kullanılmazlar.
@@ -266,6 +266,16 @@ Oyun, satın almaları denetlemek için RevenueCat'te aynı destek kimliğiyle b
 };
 
 export const glowcrewTr: Partial<AppData> = {
+  screenshots: ["circle", "sign", "boss", "crew", "arena", "trail"].map((name) => `/screenshots/glowcrew/tr/${name}.webp`),
+  screenshotAlts: [
+      "Parmak, Meksiko sokağında bir hayalet kalabalığının çevresine neon çember çiziyor.",
+      "Mavi neon yıldızın çizildiği tahta, beş renk ve Tabelayı as düğmesi.",
+      "Ekip, Tokyo’da dev bir şemsiye hayaleti olan Kasa-obake ile savaşıyor.",
+      "İstanbul sokağında beş kişilik ekip: kurye, hemşire, güvenlik, fırıncı ve taksici, her birinin seviyesi yazıyor.",
+      "Arena savaşı: senin ekibin, bilgisayar rakibin ekibine karşı.",
+      "Işıkların yolu: Meksiko, Tokyo ve İstanbul, her patrondan bir ipucuyla.",
+    ],
+  ogImageAlt: "Glowcrew yazısı ve neon çemberin içinde üç hayalet.",
   tagline: "Neon çiz. Hayalet yakala. Şehri aydınlat.",
   description:
     "Glowcrew, çizerek oynadığın bir idle RPG. Hayaletleri neon bir çizgiyle çembere al, patlasınlar. Kendi neon tabelanı tasarla, senin için savaşsın. Gece vardiyası ekibin sen yokken de kazanmaya devam eder.",

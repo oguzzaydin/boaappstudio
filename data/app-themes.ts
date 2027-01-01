@@ -201,6 +201,16 @@ export const appThemes: Record<string, AppTheme> = {
     fg: "#171a2b",
     ink: "#171a2b",
     band: "#dcef3f",
+    loop: {
+      folder: "/screenshots/glowcrew/{locale}",
+      size: [500, 1087],
+      frames: [
+        { alt: { en: "A neon loop closes around the ghosts.", tr: "Neon çember hayaletlerin çevresinde kapanıyor." } },
+        { tap: [50, 80], alt: { en: "A neon star is drawn. Tap Hang the sign.", tr: "Neon bir yıldız çizildi. Tabelayı as düğmesine dokunuluyor." } },
+        { tap: [33, 97], alt: { en: "The crew and the neon fight a boss in Tokyo.", tr: "Ekip ve neon, Tokyo’da bir patronla savaşıyor." } },
+        { alt: { en: "The crew of five and their levels.", tr: "Beş kişilik ekip ve seviyeleri." } },
+      ],
+    },
     steps: {
       en: [
         { title: "Circle the ghosts", text: "Draw a loop with your finger. Every ghost inside it bursts." },

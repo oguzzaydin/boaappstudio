@@ -1199,7 +1199,19 @@ export const apps: AppData[] = [
     description: "Glowcrew is an idle RPG you play by drawing. Circle the ghosts with a neon line and they burst. Design your own neon sign and it fights for you. Your night shift crew keeps earning while you are away.",
     version: "1.0.0",
     icon: "/icons/glowcrew.png",
-    screenshots: [],
+    screenshots: ["circle", "sign", "boss", "crew", "arena", "trail"].map((name) => `/screenshots/glowcrew/en/${name}.webp`),
+    screenshotAlts: [
+      "A finger draws a neon loop around a crowd of ghosts on a street in Mexico City.",
+      "The drawing board with a blue neon star, five colors and the Hang the sign button.",
+      "The crew fights Kasa-obake, a giant umbrella ghost, in Tokyo.",
+      "The crew of five on a street in Istanbul: courier, nurse, guard, baker and taxi driver, each with a level.",
+      "An arena fight: your crew against the crew of a computer rival.",
+      "The trail of lights: Mexico City, Tokyo and Istanbul, with a clue from each boss.",
+    ],
+    ogImage: "/og/glowcrew.jpg",
+    ogImageAlt: "The word Glowcrew next to three ghosts inside a neon loop.",
+    ogImageWidth: 1024,
+    ogImageHeight: 500,
     storeLinks: {
       appStore: "#"
     },

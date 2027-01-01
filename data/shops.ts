@@ -97,11 +97,12 @@ export const shops: Record<string, Shop> = {
     sign: "#171a2b",
     back: "#1b2033",
     art: [{ src: "/shops/glowcrew/street.svg", style: { width: "100%", left: 0, bottom: 0 } }],
+    screen: "/shops/glowcrew/screen-{locale}.webp",
     stand: [
-      { src: "/shops/glowcrew/fog.svg", style: { width: "25%", left: "1%", top: "9%", rotate: "-6deg" } },
-      { src: "/shops/glowcrew/bat.svg", style: { width: "24%", right: "1.5%", top: "12%", rotate: "6deg" } },
-      { src: "/shops/glowcrew/courier.svg", style: { width: "28%", left: 0, bottom: 0 } },
-      { src: "/shops/glowcrew/nurse.svg", style: { width: "26%", right: 0, bottom: 0 } },
+      { src: "/shops/glowcrew/fog.svg", style: { width: "21%", left: "1%", top: "9%", rotate: "-6deg" } },
+      { src: "/shops/glowcrew/bat.svg", style: { width: "20%", right: "1.5%", top: "12%", rotate: "6deg" } },
+      { src: "/shops/glowcrew/courier.svg", style: { width: "22%", left: 0, bottom: 0 } },
+      { src: "/shops/glowcrew/nurse.svg", style: { width: "22%", right: 0, bottom: 0 } },
     ],
   },
   kasetro: {
