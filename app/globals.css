@@ -161,7 +161,7 @@
   position: relative;
   z-index: 2;
   height: 14cqw;
-  background: repeating-linear-gradient(90deg, var(--sign) 0 10cqw, color-mix(in srgb, var(--wall), #000 24%) 10cqw 20cqw);
+  background: repeating-linear-gradient(90deg, var(--awning-1, var(--sign)) 0 10cqw, var(--awning-2, color-mix(in srgb, var(--wall), #000 24%)) 10cqw 20cqw);
   clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
 }
 

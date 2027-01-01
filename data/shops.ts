@@ -9,6 +9,8 @@ export interface Shop {
   /** Colour of the building, and of the name and the awning on it. */
   wall: string;
   sign: string;
+  /** Two stripes of the awning, if they are not the colours of the sign and the wall. */
+  awning?: [string, string];
   /** Colour behind the things in the window. */
   back: string;
   /** What stands in the window. Without it, the app icon does. */
@@ -93,9 +95,10 @@ export const shops: Record<string, Shop> = {
     ],
   },
   glowcrew: {
-    wall: "#dcef3f",
-    sign: "#171a2b",
-    back: "#1b2033",
+    wall: "#9fe8cf",
+    sign: "#12332f",
+    awning: ["#e5392f", "#fff3dc"],
+    back: "#b9f2de",
     art: [{ src: "/shops/glowcrew/street.svg", style: { width: "100%", left: 0, bottom: 0 } }],
     screen: "/shops/glowcrew/screen-{locale}.webp",
     stand: [

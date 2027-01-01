@@ -8,8 +8,12 @@ type Props = { locale: LegalLocale; step: number; setStep: (step: number) => voi
 
 const W = 280;
 const H = 340;
-const LIME = "#dcef3f";
-const CYAN = "#36e0f0";
+/** The game's fairground colours: mint street and walls, red neon and awnings, cream and lime buttons. */
+const INK = "#12332f";
+const MINT = "#a8ecd3";
+const RED = "#ff4733";
+const LIME = "#c9e83a";
+const CREAM = "#fff3dc";
 /** Middle of each ghost. */
 const GHOSTS: Point[] = [[78, 128], [132, 102], [196, 130], [108, 190], [176, 202]];
 const RING: Point[] = Array.from({ length: 41 }, (_, i) => [138 + Math.cos(i / 6.4) * 112, 152 + Math.sin(i / 6.4) * 108]);
@@ -49,10 +53,11 @@ function Art({ name, x, y, size, className, delay }: { name: string; x: number; 
 function Street() {
   return (
     <g>
-      <rect width={W} height={H} fill="#22273a" />
-      <rect width={W} height="46" fill="#12141f" />
-      <rect y="46" width={W} height="7" fill="#6d7485" />
-      {[70, 140, 210, 280].map((y) => <rect key={y} x={W / 2 - 3} y={y} width="6" height="34" fill="#ffd34d" opacity="0.55" />)}
+      <rect width={W} height={H} fill="#57b59c" />
+      <rect width={W} height="46" fill={CREAM} />
+      {Array.from({ length: 7 }, (_, i) => <path key={i} d={`M${i * 40} 0h40v24a20 14 0 0 1-40 0z`} fill={i % 2 ? CREAM : "#e5392f"} stroke={INK} strokeWidth="2" />)}
+      <rect y="46" width={W} height="7" fill={INK} />
+      {[70, 140, 210, 280].map((y) => <rect key={y} x={W / 2 - 3} y={y} width="6" height="34" fill={CREAM} opacity="0.6" />)}
     </g>
   );
 }
@@ -125,9 +130,9 @@ export default function GlowcrewDemo({ locale, step, setStep }: Props) {
   };
 
   const frame = (title: string, text: string, picture: ReactNode, keys: ReactNode, label?: string) => (
-    <div className="flex h-full flex-col bg-[#12141f] pb-8 pt-12 text-[15px] leading-snug text-white">
+    <div className="flex h-full flex-col pb-8 pt-12 text-[15px] leading-snug" style={{ background: MINT, color: INK }}>
       <div className="px-5">
-        <p className="font-display text-[27px] font-extrabold leading-[1.05] tracking-tight" style={{ color: LIME }}>{title}</p>
+        <p className="font-display text-[27px] font-extrabold leading-[1.05] tracking-tight">{title}</p>
         <p className="mt-2 min-h-[2.75em]" aria-live="polite">{text}</p>
       </div>
       <svg
@@ -149,7 +154,7 @@ export default function GlowcrewDemo({ locale, step, setStep }: Props) {
       onClick={onClick}
       disabled={disabled}
       className="min-h-12 flex-1 rounded-2xl px-3 py-2 font-semibold transition-transform active:scale-95 disabled:opacity-40"
-      style={quiet ? { background: "#2b3044", color: "#fff" } : { background: LIME, color: "#171a2b" }}
+      style={quiet ? { background: CREAM, color: INK, border: `2px solid ${INK}` } : { background: LIME, color: INK, border: `2px solid ${INK}` }}
     >
       {text}
     </button>
@@ -170,10 +175,10 @@ export default function GlowcrewDemo({ locale, step, setStep }: Props) {
       text,
       <>
         <Street />
-        {left === 0 ? <rect width={W} height={H} fill="#ffe27a" opacity="0.22" /> : null}
+        {left === 0 ? <rect width={W} height={H} fill="#ffe27a" opacity="0.35" /> : null}
         <Art name="courier" x={54} y={284} size={96} />
         {GHOSTS.map(([x, y], index) => <Art key={index} name="fog" x={x} y={y} size={74} className={caught.includes(index) ? "demo-burst" : undefined} />)}
-        {line.length > 1 ? <Neon lines={[line]} color={CYAN} /> : null}
+        {line.length > 1 ? <Neon lines={[line]} color={RED} /> : null}
       </>,
       left === 0
         ? key(tr ? "Şimdi tabelanı çiz" : "Now draw your sign", () => go(1))
@@ -188,14 +193,14 @@ export default function GlowcrewDemo({ locale, step, setStep }: Props) {
       tr ? "Kendi tabelanı çiz" : "Draw your own sign",
       tr ? "Ne çizersen neona döner. Adının baş harfi olabilir." : "Whatever you draw turns into neon. Try your initial.",
       <>
-        <rect width={W} height={H} fill="#1b1e28" />
+        <rect width={W} height={H} fill="#1d4a43" />
         {Array.from({ length: 9 }, (_, row) => (
-          <g key={row} stroke="#2b3044" strokeWidth="2">
+          <g key={row} stroke="#2b5f56" strokeWidth="2">
             <path d={`M0 ${row * 40}H${W}`} />
             {Array.from({ length: 5 }, (_, column) => <path key={column} d={`M${column * 70 + (row % 2) * 35} ${row * 40}v40`} />)}
           </g>
         ))}
-        <Neon lines={sign} color={LIME} />
+        <Neon lines={sign} color={RED} />
       </>,
       <>
         {ready ? key(tr ? "Sil" : "Clear", () => setSign([]), true) : key(tr ? "Hazır yıldız" : "Use a star", () => setSign([STAR]), true)}
@@ -214,7 +219,7 @@ export default function GlowcrewDemo({ locale, step, setStep }: Props) {
       <Art name="courier" x={54} y={292} size={90} />
       <Art name="nurse" x={226} y={292} size={90} />
       {GHOSTS.map(([x, y], index) => <Art key={index} name={index % 2 ? "bat" : "fog"} x={x} y={y} size={70} className="demo-burst" delay={0.9 + index * 0.45} />)}
-      <Neon lines={hung} color={LIME} className="demo-sign" />
+      <Neon lines={hung} color={RED} className="demo-sign" />
     </>,
     key(tr ? "Baştan dene" : "Play again", () => go(0)),
   );
