@@ -40,7 +40,7 @@ export const glowcrewPitch: Record<LegalLocale, AppPitch> = {
         title: "Your data",
         known: [4],
         more: [
-          { question: "What do you collect?", answer: "Your progress and your sign stay on your phone. Google Firebase is used for usage statistics and crash reports, RevenueCat checks purchases, and Google AdMob shows the ads. You can turn the statistics and crash reports off in the game’s settings. In Europe they stay off until you agree, and you are asked about ads too." },
+          { question: "What do you collect?", answer: "Your progress and your sign stay on your phone. Google Firebase is used for usage statistics and crash reports, RevenueCat checks purchases, and Google AdMob shows the ads. You can turn the statistics and crash reports off in the game’s settings. On iPhone, and on Android in Europe, they stay off until you agree. In Europe you are asked about ads too." },
           { question: "How do I delete everything?", answer: "Uninstall the game to delete what is on your phone. The data deletion page explains how to ask for the rest." },
         ],
       },
@@ -84,7 +84,7 @@ export const glowcrewPitch: Record<LegalLocale, AppPitch> = {
         title: "Verilerin",
         known: [4],
         more: [
-          { question: "Hangi verileri topluyorsunuz?", answer: "İlerlemen ve tabelan telefonunda kalır. Kullanım istatistikleri ve çökme raporları için Google Firebase, satın alma doğrulaması için RevenueCat, reklamlar için Google AdMob kullanılır. İstatistik ve çökme raporlarını oyunun ayarlarından kapatabilirsin. Avrupa’da sen kabul edene kadar kapalıdır, reklamlar için de önce sana sorulur." },
+          { question: "Hangi verileri topluyorsunuz?", answer: "İlerlemen ve tabelan telefonunda kalır. Kullanım istatistikleri ve çökme raporları için Google Firebase, satın alma doğrulaması için RevenueCat, reklamlar için Google AdMob kullanılır. İstatistik ve çökme raporlarını oyunun ayarlarından kapatabilirsin. iPhone’da her yerde, Android’de ise Avrupa’da sen kabul edene kadar kapalıdır. Avrupa’da reklamlar için de önce sana sorulur." },
           { question: "Her şeyi nasıl silerim?", answer: "Telefonundakileri silmek için oyunu kaldır. Kalanların silinmesini nasıl isteyeceğin veri silme sayfasında yazar." },
         ],
       },

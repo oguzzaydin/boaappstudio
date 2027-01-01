@@ -49,7 +49,7 @@ We do not see or receive any of this. Your phone's own backup may include it: Go
 The app does not ask for your name, email address, contacts, photos, camera or microphone, and it does not use GPS. Only your country or approximate location is worked out from your IP address, as explained below.
 
 ## Usage statistics and crash reports
-In the European Economic Area, the United Kingdom and Switzerland, both are off until you agree. Everywhere, you can turn them off in the game's settings at any time.
+On iPhone, both are off in every country until you agree. On Android, both are off until you agree in the European Economic Area, the United Kingdom and Switzerland. Everywhere, you can turn them off in the game's settings at any time.
 - **Google Firebase Analytics** processes when the game is opened and played, which chapters are passed, whether the shop is opened and which steps of a purchase are reached, technical details such as phone model, system version, app version, language and country, a random ID of the app installation, and the random support ID that is also used for purchases (see below). Google works out the country (approximate location) from the IP address of the request. Because of the support ID, these statistics can be matched with your purchase record, but not with your name. Your drawings are never included.
 - **Google Firebase Crashlytics** processes the crash record, the phone model and its state at that moment, the app version, and a random installation ID if the game crashes, so that we can fix the problem.
 
@@ -74,7 +74,7 @@ To show ads, measure them and prevent fraud, Google processes your IP address an
 ## Legal bases
 - Consent (GDPR Art. 6(1)(a)): usage statistics, crash reports and ads where you are asked first. You can withdraw it in the game's settings.
 - Performance of a contract (GDPR Art. 6(1)(b); KVKK Art. 5(2)(c)): providing and restoring what you bought.
-- Legitimate interests (GDPR Art. 6(1)(f); KVKK Art. 5(2)(f)): preventing purchase fraud, answering support requests, following sales as statistics and, in countries where you are not asked first, keeping the game free with ads, and usage statistics and crash reports that you can turn off.
+- Legitimate interests (GDPR Art. 6(1)(f); KVKK Art. 5(2)(f)): preventing purchase fraud, answering support requests, following sales as statistics and, where you are not asked first, keeping the game free with ads, and usage statistics and crash reports that you can turn off.
 - Legal obligations (GDPR Art. 6(1)(c); KVKK Art. 5(2)(ç)): keeping records that tax and accounting rules require.
 
 ## Sharing and international transfers
@@ -119,7 +119,7 @@ Bunları biz görmeyiz ve almayız. Telefonunuzun kendi yedeği bunları içereb
 Uygulama adınızı, e-posta adresinizi, kişilerinizi, fotoğraflarınızı, kameranızı ve mikrofonunuzu istemez, GPS kullanmaz. Yalnızca ülkeniz ya da yaklaşık konumunuz, aşağıda anlatıldığı gibi IP adresinizden belirlenir.
 
 ## Kullanım istatistikleri ve çökme raporları
-Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de ikisi de siz kabul edene kadar kapalıdır. Nerede olursanız olun, oyunun ayarlarından istediğiniz zaman kapatabilirsiniz.
+iPhone'da ikisi de siz kabul edene kadar her ülkede kapalıdır. Android'de Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de siz kabul edene kadar kapalıdır. Nerede olursanız olun, oyunun ayarlarından istediğiniz zaman kapatabilirsiniz.
 - **Google Firebase Analytics:** Oyunun ne zaman açıldığını ve oynandığını, hangi bölümlerin geçildiğini, mağazanın açılıp açılmadığını ve satın almada hangi adıma gelindiğini, telefon modeli, işletim sistemi sürümü, uygulama sürümü, dil ve ülke gibi teknik bilgileri, uygulama kurulumuna ait rastgele bir kimliği ve satın almalarda da kullanılan rastgele destek kimliğini (aşağıda) işler. Google, ülkeyi (yaklaşık konum) isteğin IP adresinden çıkarır. Destek kimliği nedeniyle bu istatistikler satın alma kaydınızla eşleştirilebilir, adınızla eşleştirilemez. Çizimleriniz hiçbir zaman dahil edilmez.
 - **Google Firebase Crashlytics:** Oyun çökerse sorunu düzeltebilmemiz için çökme kaydını, telefon modelini ve telefonun o anki durumunu, uygulama sürümünü ve rastgele bir kurulum kimliğini işler.
 
@@ -144,7 +144,7 @@ Google; reklam göstermek, ölçmek ve sahteciliği önlemek için IP adresinizi
 ## Hukuki sebepler
 - Açık rıza (GDPR m.6/1-a): önce size sorulan yerlerde kullanım istatistikleri, çökme raporları ve reklamlar. Rızanızı oyunun ayarlarından geri alabilirsiniz.
 - Sözleşmenin ifası (GDPR m.6/1-b, KVKK m.5/2-c): satın aldıklarınızı sağlamak ve geri yüklemek.
-- Meşru menfaat (GDPR m.6/1-f, KVKK m.5/2-f): satın almalarda sahteciliği önlemek, destek taleplerini yanıtlamak, satışları istatistik olarak izlemek ve önce sorulmayan ülkelerde, oyunu reklamla ücretsiz tutmak ile kapatabileceğiniz kullanım istatistikleri ve çökme raporları.
+- Meşru menfaat (GDPR m.6/1-f, KVKK m.5/2-f): satın almalarda sahteciliği önlemek, destek taleplerini yanıtlamak, satışları istatistik olarak izlemek ve önce sorulmayan yerlerde, oyunu reklamla ücretsiz tutmak ile kapatabileceğiniz kullanım istatistikleri ve çökme raporları.
 - Hukuki yükümlülük (GDPR m.6/1-c, KVKK m.5/2-ç): vergi ve muhasebe kurallarının gerektirdiği kayıtları saklamak.
 
 ## Paylaşım ve yurt dışına aktarım
