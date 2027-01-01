@@ -50,14 +50,14 @@ The app does not ask for your name, email address, location, contacts, photos, c
 
 ## Usage statistics and crash reports
 In the European Economic Area, the United Kingdom and Switzerland, both are off until you agree. Everywhere, you can turn them off in the game's settings at any time.
-- **Google Firebase Analytics** processes when the game is opened and played, which chapters are passed, whether the shop is opened and which steps of a purchase are reached, technical details such as phone model, system version, app version, language and country, and a random ID of the app installation. Google works out the country from the IP address of the request. Your drawings are never included.
+- **Google Firebase Analytics** processes when the game is opened and played, which chapters are passed, whether the shop is opened and which steps of a purchase are reached, technical details such as phone model, system version, app version, language and country, a random ID of the app installation, and the random support ID that is also used for purchases (see below). Google works out the country from the IP address of the request. Your drawings are never included.
 - **Google Firebase Crashlytics** processes the crash record, the phone model and its state at that moment, the app version, and a random installation ID if the game crashes, so that we can fix the problem.
 
 We use them to see where players get stuck and what to repair. They are not used for advertising.
 
 ## Optional purchases
 - **Payment** is taken by Google Play or the App Store. Your card and bank details never reach us.
-- **Verification:** to verify and restore purchases we use RevenueCat, Inc., acting on our behalf. RevenueCat processes a random, anonymous user ID; your purchase history in this app (product, transaction record, status, time, country, currency, price); and basic technical data (app and system version, language, IP address of the request).
+- **Verification:** to verify and restore purchases we use RevenueCat, Inc., acting on our behalf. RevenueCat processes a random user ID that does not contain your name (the support ID at the bottom of the game's settings); your purchase history in this app (product, transaction record, status, time, country, currency, price); and basic technical data (app and system version, language, IP address of the request).
 - **Country and sales statistics:** RevenueCat works out the country you are in (approximate location) from the IP address of the request. We also use the purchase records and the country to see what is sold and in which countries.
 - This connection is made when the game opens, to check what you own, even if you have not bought anything.
 
@@ -75,7 +75,8 @@ Data is shared only with the store you use (Google or Apple), Google Firebase an
 
 ## How long data is kept
 - Information on your phone: until you delete it or uninstall the game.
-- Usage statistics and crash reports: for the period set in Google Firebase, or until we delete them at your request.
+- Usage statistics: for up to 14 months after you last play, or until we delete them at your request.
+- Crash reports: Google Firebase Crashlytics keeps them for 90 days, then starts removing them.
 - Purchase records: as long as needed to provide what you bought and meet legal obligations.
 - Support emails: as long as needed to handle your request.
 
@@ -83,7 +84,7 @@ Data is shared only with the store you use (Google or Apple), Google Firebase an
 Glowcrew is not directed at children under 13, and we do not knowingly collect personal data from them. If you think a child has given us personal data, write to us and we will help delete it.
 
 ## Your rights
-Depending on where you live, you may have the right to access, correct, delete or transfer your data and to object to its processing. Users in Türkiye have the rights in Article 11 of the KVKK. Write to support@boaappstudio.com and we will reply within 30 days. Because there is no account, please include your store order number if you ask about a purchase. You can also complain to your local data protection authority.
+Depending on where you live, you may have the right to access, correct, delete or transfer your data and to object to its processing. Users in Türkiye have the rights in Article 11 of the KVKK. Write to support@boaappstudio.com and we will reply within 30 days. Because there is no account, please include your support ID, or your store order number if you ask about a purchase. You can also complain to your local data protection authority.
 
 ## Changes
 If the way the app uses data changes, we will update this page and the date above.`,
@@ -111,14 +112,14 @@ Uygulama adınızı, e-posta adresinizi, konumunuzu, kişilerinizi, fotoğraflar
 
 ## Kullanım istatistikleri ve çökme raporları
 Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de ikisi de siz kabul edene kadar kapalıdır. Nerede olursanız olun, oyunun ayarlarından istediğiniz zaman kapatabilirsiniz.
-- **Google Firebase Analytics:** Oyunun ne zaman açıldığını ve oynandığını, hangi bölümlerin geçildiğini, mağazanın açılıp açılmadığını ve satın almada hangi adıma gelindiğini, telefon modeli, işletim sistemi sürümü, uygulama sürümü, dil ve ülke gibi teknik bilgileri ve uygulama kurulumuna ait rastgele bir kimliği işler. Google, ülkeyi isteğin IP adresinden çıkarır. Çizimleriniz hiçbir zaman dahil edilmez.
+- **Google Firebase Analytics:** Oyunun ne zaman açıldığını ve oynandığını, hangi bölümlerin geçildiğini, mağazanın açılıp açılmadığını ve satın almada hangi adıma gelindiğini, telefon modeli, işletim sistemi sürümü, uygulama sürümü, dil ve ülke gibi teknik bilgileri, uygulama kurulumuna ait rastgele bir kimliği ve satın almalarda da kullanılan rastgele destek kimliğini (aşağıda) işler. Google, ülkeyi isteğin IP adresinden çıkarır. Çizimleriniz hiçbir zaman dahil edilmez.
 - **Google Firebase Crashlytics:** Oyun çökerse sorunu düzeltebilmemiz için çökme kaydını, telefon modelini ve telefonun o anki durumunu, uygulama sürümünü ve rastgele bir kurulum kimliğini işler.
 
 Bunları oyuncuların nerede takıldığını ve neyi onarmamız gerektiğini görmek için kullanırız. Reklam için kullanılmazlar.
 
 ## İsteğe bağlı satın almalar
 - **Ödeme:** Google Play veya App Store tarafından alınır. Kart ve banka bilgileriniz bize ulaşmaz.
-- **Doğrulama:** Satın almaları doğrulamak ve geri yüklemek için bizim adımıza çalışan RevenueCat, Inc. kullanılır. RevenueCat şunları işler: rastgele üretilen anonim bir kullanıcı kimliği, bu uygulamadaki satın alma geçmişiniz (ürün, işlem kaydı, durum, zaman, ülke, para birimi, fiyat) ve temel teknik bilgiler (uygulama ve işletim sistemi sürümü, dil, isteğin IP adresi).
+- **Doğrulama:** Satın almaları doğrulamak ve geri yüklemek için bizim adımıza çalışan RevenueCat, Inc. kullanılır. RevenueCat şunları işler: rastgele üretilen ve adınızı içermeyen bir kullanıcı kimliği (oyunun ayarlarının altındaki destek kimliği), bu uygulamadaki satın alma geçmişiniz (ürün, işlem kaydı, durum, zaman, ülke, para birimi, fiyat) ve temel teknik bilgiler (uygulama ve işletim sistemi sürümü, dil, isteğin IP adresi).
 - **Ülke ve satış istatistiği:** RevenueCat, isteğin IP adresinden bulunduğunuz ülkeyi (yaklaşık konum) çıkarır. Satın alma kayıtlarını ve ülke bilgisini, neyin hangi ülkelerde satıldığını görmek için de kullanırız.
 - Neye sahip olduğunuza bakmak için bu bağlantı, satın alma yapmasanız da oyun açılırken kurulur.
 
@@ -136,7 +137,8 @@ Veriler yalnızca yukarıdaki amaçlarla, kullandığınız mağaza (Google veya
 
 ## Ne kadar saklanır
 - Telefonunuzdaki bilgiler: siz silene veya oyunu kaldırana kadar.
-- Kullanım istatistikleri ve çökme raporları: Google Firebase'de ayarlı süre boyunca ya da talebinizle biz silene kadar.
+- Kullanım istatistikleri: son oynadığınız tarihten sonra en fazla 14 ay ya da talebinizle biz silene kadar.
+- Çökme raporları: Google Firebase Crashlytics bunları 90 gün tutar, sonra silmeye başlar.
 - Satın alma kayıtları: satın aldıklarınızı sağlamak ve yasal yükümlülükleri yerine getirmek için gereken süre boyunca.
 - Destek e-postaları: talebinizi sonuçlandırmak için gereken süre boyunca.
 
@@ -144,7 +146,7 @@ Veriler yalnızca yukarıdaki amaçlarla, kullandığınız mağaza (Google veya
 Glowcrew 13 yaşından küçük çocuklara yönelik değildir ve onlardan bilerek kişisel veri toplamayız. Bir çocuğun bize kişisel veri verdiğini düşünüyorsanız yazın, silinmesine yardımcı olalım.
 
 ## Haklarınız
-Yaşadığınız yere göre verilerinize erişme, düzeltilmesini veya silinmesini isteme, işlemeye itiraz etme ve verilerinizi taşıma haklarınız olabilir. Türkiye'deki kullanıcılar KVKK'nın 11. maddesindeki haklara sahiptir. support@boaappstudio.com adresine yazın, 30 gün içinde yanıt veririz. Hesap olmadığı için, bir satın alma hakkında yazıyorsanız mağaza sipariş numaranızı ekleyin. Bulunduğunuz yerdeki veri koruma kurumuna da şikâyette bulunabilirsiniz.
+Yaşadığınız yere göre verilerinize erişme, düzeltilmesini veya silinmesini isteme, işlemeye itiraz etme ve verilerinizi taşıma haklarınız olabilir. Türkiye'deki kullanıcılar KVKK'nın 11. maddesindeki haklara sahiptir. support@boaappstudio.com adresine yazın, 30 gün içinde yanıt veririz. Hesap olmadığı için, destek kimliğinizi ya da bir satın alma hakkında yazıyorsanız mağaza sipariş numaranızı ekleyin. Bulunduğunuz yerdeki veri koruma kurumuna da şikâyette bulunabilirsiniz.
 
 ## Değişiklikler
 Uygulamanın veri kullanımı değişirse bu sayfayı ve üstteki tarihi güncelleriz.`,
@@ -231,10 +233,12 @@ Glowcrew has no account, and we run no server that holds your progress. You can 
 Deleted progress cannot be brought back by us. A copy may remain in your phone's own backup, at Google or in iCloud. You can delete it in your phone's backup settings.
 
 ## Usage statistics and crash reports
-Turn them off in the game's settings to stop new records. Existing records are linked only to a random installation ID, not to your name. To have them deleted, email support@boaappstudio.com with the subject "Glowcrew data deletion" before you uninstall the game, so that we can help you find the ID they are linked to.
+Turn them off in the game's settings to stop new records. Existing records are not linked to your name.
+- **Usage statistics** are linked to the random support ID at the bottom of the game's settings. Copy it before you uninstall the game and email it to support@boaappstudio.com with the subject "Glowcrew data deletion". Without this ID we cannot tell which records are yours.
+- **Crash reports** do not contain the support ID, so we cannot find the ones that came from your phone. Google Firebase Crashlytics keeps them for 90 days, then starts removing them.
 
 ## Purchase record
-To check purchases, the game keeps an anonymous record at RevenueCat. To have it deleted, email support@boaappstudio.com with the subject "Glowcrew data deletion" and include your store order number if you have one. Without an order number we may not be able to tell which anonymous record is yours.
+To check purchases, the game keeps a record at RevenueCat under the same support ID. To have it deleted, email support@boaappstudio.com with the subject "Glowcrew data deletion" and include your support ID, or your store order number if you have one. Without either we may not be able to tell which record is yours.
 
 We will reply within 30 days. Records that the law requires us to keep may remain for as long as needed. Google and Apple keep your order history in their stores, and we cannot delete it. Having the record deleted is not a refund.`,
     tr: `# Verilerinizi silin: Glowcrew
@@ -250,10 +254,12 @@ Glowcrew'da hesap yoktur, ilerlemenizi tutan bir sunucumuz da yoktur. Telefonunu
 Silinen ilerlemeyi biz geri getiremeyiz. Telefonunuzun kendi yedeğinde, Google'da veya iCloud'da bir kopya kalabilir. Bunu telefonunuzun yedekleme ayarlarından silebilirsiniz.
 
 ## Kullanım istatistikleri ve çökme raporları
-Yeni kayıt oluşmaması için oyunun ayarlarından kapatın. Var olan kayıtlar adınıza değil, yalnızca rastgele bir kurulum kimliğine bağlıdır. Sildirmek için oyunu kaldırmadan önce support@boaappstudio.com adresine "Glowcrew veri silme" konulu bir e-posta gönderin, kayıtların bağlı olduğu kimliği bulmanıza yardımcı olalım.
+Yeni kayıt oluşmaması için oyunun ayarlarından kapatın. Var olan kayıtlar adınıza bağlı değildir.
+- **Kullanım istatistikleri**, oyunun ayarlarının altında görünen rastgele destek kimliğine bağlıdır. Oyunu kaldırmadan önce bu kimliği kopyalayın ve "Glowcrew veri silme" konusuyla support@boaappstudio.com adresine gönderin. Bu kimlik olmadan hangi kayıtların size ait olduğunu bulamayız.
+- **Çökme raporları** destek kimliğini içermez, bu yüzden sizin telefonunuzdan gelenleri bulamayız. Google Firebase Crashlytics bunları 90 gün tutar, sonra silmeye başlar.
 
 ## Satın alma kaydı
-Oyun, satın almaları denetlemek için RevenueCat'te anonim bir kayıt tutar. Bu kaydı sildirmek için support@boaappstudio.com adresine "Glowcrew veri silme" konulu bir e-posta gönderin ve varsa mağaza sipariş numaranızı ekleyin. Sipariş numarası olmadan anonim kaydın size ait olduğunu bulamayabiliriz.
+Oyun, satın almaları denetlemek için RevenueCat'te aynı destek kimliğiyle bir kayıt tutar. Bu kaydı sildirmek için support@boaappstudio.com adresine "Glowcrew veri silme" konulu bir e-posta gönderin ve destek kimliğinizi ya da varsa mağaza sipariş numaranızı ekleyin. İkisi de yoksa hangi kaydın size ait olduğunu bulamayabiliriz.
 
 30 gün içinde yanıt veririz. Yasaların saklamamızı istediği kayıtlar gereken süre boyunca kalabilir. Google Play ve App Store'daki sipariş geçmişinizi Google ve Apple tutar, biz silemeyiz. Kaydı sildirmek para iadesi anlamına gelmez.`,
   }),
