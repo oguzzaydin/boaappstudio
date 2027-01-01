@@ -1201,7 +1201,7 @@ export const apps: AppData[] = [
     icon: "/icons/glowcrew.png",
     screenshots: ["circle", "sign", "boss", "crew", "arena", "trail"].map((name) => `/screenshots/glowcrew/en/${name}.webp`),
     screenshotAlts: [
-      "A finger draws a neon loop around a crowd of ghosts on a street in Mexico City.",
+      "A red neon loop drawn around a crowd of ghosts on a street in Mexico City.",
       "The drawing board with a blue neon star, five colors and the Hang the sign button.",
       "The crew fights Kasa-obake, a giant umbrella ghost, in Tokyo.",
       "The crew of five on a street in Istanbul: courier, nurse, guard, baker and taxi driver, each with a level.",

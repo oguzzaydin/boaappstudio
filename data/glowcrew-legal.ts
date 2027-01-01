@@ -268,7 +268,7 @@ Oyun, satın almaları denetlemek için RevenueCat'te aynı destek kimliğiyle b
 export const glowcrewTr: Partial<AppData> = {
   screenshots: ["circle", "sign", "boss", "crew", "arena", "trail"].map((name) => `/screenshots/glowcrew/tr/${name}.webp`),
   screenshotAlts: [
-      "Meksiko sokağında bir hayalet kalabalığı ve çember çizmeye başlayan parmak.",
+      "Meksiko sokağında bir hayalet kalabalığının çevresine çizilen kırmızı neon çember.",
       "Mavi neon yıldızın çizildiği tahta, beş renk ve Tabelayı as düğmesi.",
       "Ekip, Tokyo’da dev bir şemsiye hayaleti olan Kasa-obake ile savaşıyor.",
       "İstanbul sokağında beş kişilik ekip: kurye, hemşire, güvenlik, fırıncı ve taksici, her birinin seviyesi yazıyor.",
