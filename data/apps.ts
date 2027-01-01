@@ -1215,9 +1215,9 @@ export const apps: AppData[] = [
     storeLinks: {
       appStore: "#"
     },
-    monetization: "Free • optional purchases",
-    monetizationNote: "The game is free, and you can finish the story without paying. The shop sells tips, longer shifts while you are away, neon colors, and a Night Ticket with a second row of rewards. None of them is a subscription.",
-    adNote: "There are no ads and no loot boxes for money.",
+    monetization: "Free • with ads • optional purchases",
+    monetizationNote: "The game is free, and you can finish the story without paying. The shop sells tips, longer shifts while you are away, neon colors, a Night Ticket with a second row of rewards, and ad removal. None of them is a subscription.",
+    adNote: "There are no ads during a fight and no loot boxes for money. One payment removes the ads that appear now and then after a boss.",
     privacyPolicy: "/apps/glowcrew/privacy",
     termsUrl: "/apps/glowcrew/terms",
     deleteDataUrl: "/apps/glowcrew/delete-data",
@@ -1235,11 +1235,11 @@ export const apps: AppData[] = [
       "Your crew earns for up to 8 hours while you are away",
       "A power card of your choice for the crew after each boss"
     ],
-    lastUpdated: "January 1, 2027",
+    lastUpdated: "January 2, 2027",
     faqs: [
       {
         question: "Can I play without internet?",
-        answer: "Yes. The fights, the story, and the arena work offline. You need internet only to buy something or restore a purchase."
+        answer: "Yes. The fights, the story, and the arena work offline. You need internet only to buy something, restore a purchase, or watch a video for a reward."
       },
       {
         question: "Do I play against real people?",
