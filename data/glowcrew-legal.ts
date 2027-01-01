@@ -2,7 +2,7 @@ import type { AppData } from "./apps";
 import { both } from "./ciltara-legal";
 
 export const GLOWCREW_APP_ID = "glowcrew";
-export const GLOWCREW_UPDATED = "2027-01-01";
+export const GLOWCREW_UPDATED = "2027-01-02";
 
 export const glowcrewLegalPaths = {
   app: "/apps/glowcrew",
@@ -28,9 +28,9 @@ export const glowcrewDocs = {
   privacy: both({
     en: `# Privacy Policy: Glowcrew
 
-Last updated: January 1, 2027
+Last updated: January 2, 2027
 
-In short: your progress and your drawings stay on your phone. There is no account and there are no ads. Google Firebase is used for usage statistics and crash reports, which you can turn off, and RevenueCat is used to check purchases.
+In short: your progress and your drawings stay on your phone. There is no account. The game shows ads from Google AdMob. Google Firebase is used for usage statistics and crash reports, which you can turn off, and RevenueCat is used to check purchases.
 
 ## Who is responsible
 The data controller for Glowcrew (package \`com.boaapps.glowcrew\`) is Boa Apps Studio. This policy applies to the Android and iPhone versions. Write to support@boaappstudio.com with any question or request.
@@ -46,14 +46,14 @@ Glowcrew is a single-player game in which you draw neon lines to fight ghosts. T
 We do not see or receive any of this. Your phone's own backup may include it: Google backup on Android, or iCloud or computer backup on iPhone. Google or Apple provides that backup, and you control it in your phone's settings.
 
 ## What we do not ask for
-The app does not ask for your name, email address, contacts, photos, camera or microphone, and it does not use GPS. Only your country is worked out, as explained below.
+The app does not ask for your name, email address, contacts, photos, camera or microphone, and it does not use GPS. Only your country or approximate location is worked out from your IP address, as explained below.
 
 ## Usage statistics and crash reports
 In the European Economic Area, the United Kingdom and Switzerland, both are off until you agree. Everywhere, you can turn them off in the game's settings at any time.
 - **Google Firebase Analytics** processes when the game is opened and played, which chapters are passed, whether the shop is opened and which steps of a purchase are reached, technical details such as phone model, system version, app version, language and country, a random ID of the app installation, and the random support ID that is also used for purchases (see below). Google works out the country (approximate location) from the IP address of the request. Because of the support ID, these statistics can be matched with your purchase record, but not with your name. Your drawings are never included.
 - **Google Firebase Crashlytics** processes the crash record, the phone model and its state at that moment, the app version, and a random installation ID if the game crashes, so that we can fix the problem.
 
-We use them to see where players get stuck and what to repair. They are not used for advertising.
+We use them to see where players get stuck and what to repair. We do not use them to choose the ads you see.
 
 ## Optional purchases
 - **Payment** is taken by Google Play or the App Store. Your card and bank details never reach us.
@@ -62,21 +62,29 @@ We use them to see where players get stuck and what to repair. They are not used
 - This connection is made when the game opens, to check what you own, even if you have not bought anything.
 
 ## Advertising
-The app has no ads and does not use an advertising ID. We do not track you across other companies' apps or websites.
+The game shows ads from Google AdMob in two places:
+- **Videos you choose to watch** for a reward. They start only when you tap a button that says so.
+- **A full-screen ad now and then after a boss fight.** There are no ads in the middle of a fight. The one-time "Remove ads" purchase turns these off. The videos you choose to watch stay.
+
+To show ads, measure them and prevent fraud, Google processes your IP address and the approximate location worked out from it, device and advertising identifiers, how you interact with the ads and the app, and diagnostic and performance data. Google may share this data with its advertising partners. Google explains it on the page [How Google uses data](https://policies.google.com/technologies/partner-sites).
+- **Android:** the advertising ID is used, and ads may be personalized. You can reset or delete this ID in your phone's settings.
+- **iPhone:** we do not ask for permission to track you, the advertising identifier (IDFA) is not read, and ads are not personalized.
+- **European Economic Area, United Kingdom and Switzerland:** before any ad, Google's consent window asks for your choice, and you can refuse. You can change your choice in the game under Settings, "Ad privacy options".
 
 ## Legal bases
-- Consent (GDPR Art. 6(1)(a)): usage statistics and crash reports where you are asked first. You can withdraw it in the game's settings.
+- Consent (GDPR Art. 6(1)(a)): usage statistics, crash reports and ads where you are asked first. You can withdraw it in the game's settings.
 - Performance of a contract (GDPR Art. 6(1)(b); KVKK Art. 5(2)(c)): providing and restoring what you bought.
-- Legitimate interests (GDPR Art. 6(1)(f); KVKK Art. 5(2)(f)): preventing purchase fraud, answering support requests, following sales as statistics and, in countries where you are not asked first, usage statistics and crash reports that you can turn off.
+- Legitimate interests (GDPR Art. 6(1)(f); KVKK Art. 5(2)(f)): preventing purchase fraud, answering support requests, following sales as statistics and, in countries where you are not asked first, keeping the game free with ads, and usage statistics and crash reports that you can turn off.
 - Legal obligations (GDPR Art. 6(1)(c); KVKK Art. 5(2)(ç)): keeping records that tax and accounting rules require.
 
 ## Sharing and international transfers
-Data is shared only with the store you use (Google or Apple), Google Firebase and RevenueCat, for the purposes above. We do not sell or rent your personal data. We may disclose information if the law requires it. These companies may process data in other countries, including the United States. Transfers rely on safeguards such as Standard Contractual Clauses or an adequacy decision and, for users in Türkiye, on Article 9 of the KVKK.
+Data is shared only with the store you use (Google or Apple), Google Firebase, Google AdMob and its advertising partners, and RevenueCat, for the purposes above. We do not sell or rent your personal data for money. We may disclose information if the law requires it. These companies may process data in other countries, including the United States. Transfers rely on safeguards such as Standard Contractual Clauses or an adequacy decision and, for users in Türkiye, on Article 9 of the KVKK.
 
 ## How long data is kept
 - Information on your phone: until you delete it or uninstall the game.
 - Usage statistics: for up to 14 months after you last play, or until we delete them at your request.
 - Crash reports: Google Firebase Crashlytics keeps them for 90 days, then starts removing them.
+- Advertising data: Google keeps it for the periods in its own privacy policy. We hold no copy linked to you.
 - Purchase records: as long as needed to provide what you bought and meet legal obligations.
 - Support emails: as long as needed to handle your request.
 
@@ -90,9 +98,9 @@ Depending on where you live, you may have the right to access, correct, delete o
 If the way the app uses data changes, we will update this page and the date above.`,
     tr: `# Gizlilik Politikası: Glowcrew
 
-Son güncelleme: 1 Ocak 2027
+Son güncelleme: 2 Ocak 2027
 
-Kısaca: İlerlemeniz ve çizimleriniz telefonunuzda kalır. Hesap ve reklam yoktur. Kullanım istatistikleri ve çökme raporları için kapatabileceğiniz Google Firebase, satın almaları doğrulamak için RevenueCat kullanılır.
+Kısaca: İlerlemeniz ve çizimleriniz telefonunuzda kalır. Hesap yoktur. Oyunda Google AdMob reklamları gösterilir. Kullanım istatistikleri ve çökme raporları için kapatabileceğiniz Google Firebase, satın almaları doğrulamak için RevenueCat kullanılır.
 
 ## Sorumlu kim
 Glowcrew (paket \`com.boaapps.glowcrew\`) için veri sorumlusu Boa Apps Studio'dur. Bu politika Android ve iPhone sürümleri için geçerlidir. Sorularınız ve talepleriniz için support@boaappstudio.com adresine yazabilirsiniz.
@@ -108,14 +116,14 @@ Glowcrew, neon çizgiler çizerek hayaletlerle savaştığınız tek kişilik bi
 Bunları biz görmeyiz ve almayız. Telefonunuzun kendi yedeği bunları içerebilir: Android'de Google yedeği, iPhone'da iCloud ya da bilgisayar yedeği. Bu yedeği Google veya Apple sağlar, siz de telefonunuzun ayarlarından yönetirsiniz.
 
 ## Neleri istemeyiz
-Uygulama adınızı, e-posta adresinizi, kişilerinizi, fotoğraflarınızı, kameranızı ve mikrofonunuzu istemez, GPS kullanmaz. Yalnızca bulunduğunuz ülke, aşağıda anlatıldığı gibi belirlenir.
+Uygulama adınızı, e-posta adresinizi, kişilerinizi, fotoğraflarınızı, kameranızı ve mikrofonunuzu istemez, GPS kullanmaz. Yalnızca ülkeniz ya da yaklaşık konumunuz, aşağıda anlatıldığı gibi IP adresinizden belirlenir.
 
 ## Kullanım istatistikleri ve çökme raporları
 Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de ikisi de siz kabul edene kadar kapalıdır. Nerede olursanız olun, oyunun ayarlarından istediğiniz zaman kapatabilirsiniz.
 - **Google Firebase Analytics:** Oyunun ne zaman açıldığını ve oynandığını, hangi bölümlerin geçildiğini, mağazanın açılıp açılmadığını ve satın almada hangi adıma gelindiğini, telefon modeli, işletim sistemi sürümü, uygulama sürümü, dil ve ülke gibi teknik bilgileri, uygulama kurulumuna ait rastgele bir kimliği ve satın almalarda da kullanılan rastgele destek kimliğini (aşağıda) işler. Google, ülkeyi (yaklaşık konum) isteğin IP adresinden çıkarır. Destek kimliği nedeniyle bu istatistikler satın alma kaydınızla eşleştirilebilir, adınızla eşleştirilemez. Çizimleriniz hiçbir zaman dahil edilmez.
 - **Google Firebase Crashlytics:** Oyun çökerse sorunu düzeltebilmemiz için çökme kaydını, telefon modelini ve telefonun o anki durumunu, uygulama sürümünü ve rastgele bir kurulum kimliğini işler.
 
-Bunları oyuncuların nerede takıldığını ve neyi onarmamız gerektiğini görmek için kullanırız. Reklam için kullanılmazlar.
+Bunları oyuncuların nerede takıldığını ve neyi onarmamız gerektiğini görmek için kullanırız. Size gösterilecek reklamları seçmek için kullanmayız.
 
 ## İsteğe bağlı satın almalar
 - **Ödeme:** Google Play veya App Store tarafından alınır. Kart ve banka bilgileriniz bize ulaşmaz.
@@ -124,21 +132,29 @@ Bunları oyuncuların nerede takıldığını ve neyi onarmamız gerektiğini g�
 - Neye sahip olduğunuza bakmak için bu bağlantı, satın alma yapmasanız da oyun açılırken kurulur.
 
 ## Reklam
-Uygulamada reklam yoktur ve reklam kimliği kullanılmaz. Sizi başka şirketlerin uygulamalarında veya sitelerinde izlemeyiz.
+Oyunda iki yerde Google AdMob reklamı gösterilir:
+- **Ödül için izlemeyi seçtiğiniz videolar.** Yalnızca bunu söyleyen bir düğmeye dokunduğunuzda başlar.
+- **Patron savaşından sonra arada bir çıkan tam ekran reklam.** Savaşın ortasında reklam çıkmaz. Bir kez alınan "Reklamları kaldır" bunları kapatır. İzlemeyi seçtiğiniz videolar kalır.
+
+Google; reklam göstermek, ölçmek ve sahteciliği önlemek için IP adresinizi ve ondan bulunan yaklaşık konumu, cihaz ve reklam kimliklerini, reklamlarla ve uygulamayla etkileşiminizi, teşhis ve performans verilerini işler. Google bu verileri reklam ortaklarıyla paylaşabilir. Ayrıntıları [Google verileri nasıl kullanır](https://policies.google.com/technologies/partner-sites?hl=tr) sayfasında anlatır.
+- **Android:** Reklam kimliği kullanılır ve reklamlar kişiselleştirilebilir. Bu kimliği telefonunuzun ayarlarından sıfırlayabilir veya silebilirsiniz.
+- **iPhone:** Sizi izlemek için izin istemeyiz, reklam kimliği (IDFA) okunmaz ve reklamlar kişiselleştirilmez.
+- **Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre:** Reklamdan önce Google'ın izin penceresi seçiminizi sorar, izin vermeyebilirsiniz. Seçiminizi oyunda Ayarlar bölümündeki "Reklam gizliliği seçenekleri"nden değiştirebilirsiniz.
 
 ## Hukuki sebepler
-- Açık rıza (GDPR m.6/1-a): önce size sorulan yerlerde kullanım istatistikleri ve çökme raporları. Rızanızı oyunun ayarlarından geri alabilirsiniz.
+- Açık rıza (GDPR m.6/1-a): önce size sorulan yerlerde kullanım istatistikleri, çökme raporları ve reklamlar. Rızanızı oyunun ayarlarından geri alabilirsiniz.
 - Sözleşmenin ifası (GDPR m.6/1-b, KVKK m.5/2-c): satın aldıklarınızı sağlamak ve geri yüklemek.
-- Meşru menfaat (GDPR m.6/1-f, KVKK m.5/2-f): satın almalarda sahteciliği önlemek, destek taleplerini yanıtlamak, satışları istatistik olarak izlemek ve önce sorulmayan ülkelerde, kapatabileceğiniz kullanım istatistikleri ile çökme raporları.
+- Meşru menfaat (GDPR m.6/1-f, KVKK m.5/2-f): satın almalarda sahteciliği önlemek, destek taleplerini yanıtlamak, satışları istatistik olarak izlemek ve önce sorulmayan ülkelerde, oyunu reklamla ücretsiz tutmak ile kapatabileceğiniz kullanım istatistikleri ve çökme raporları.
 - Hukuki yükümlülük (GDPR m.6/1-c, KVKK m.5/2-ç): vergi ve muhasebe kurallarının gerektirdiği kayıtları saklamak.
 
 ## Paylaşım ve yurt dışına aktarım
-Veriler yalnızca yukarıdaki amaçlarla, kullandığınız mağaza (Google veya Apple), Google Firebase ve RevenueCat ile paylaşılır. Kişisel verilerinizi satmayız ve kiralamayız. Yasanın gerektirdiği durumlarda bilgi açıklayabiliriz. Bu şirketler verileri Amerika Birleşik Devletleri dahil başka ülkelerde işleyebilir. Aktarımlar standart sözleşme hükümleri veya yeterlilik kararı gibi güvencelere, Türkiye'deki kullanıcılar için KVKK'nın 9. maddesine dayanır.
+Veriler yalnızca yukarıdaki amaçlarla, kullandığınız mağaza (Google veya Apple), Google Firebase, Google AdMob ve reklam ortakları ile RevenueCat'le paylaşılır. Kişisel verilerinizi para karşılığında satmayız ve kiralamayız. Yasanın gerektirdiği durumlarda bilgi açıklayabiliriz. Bu şirketler verileri Amerika Birleşik Devletleri dahil başka ülkelerde işleyebilir. Aktarımlar standart sözleşme hükümleri veya yeterlilik kararı gibi güvencelere, Türkiye'deki kullanıcılar için KVKK'nın 9. maddesine dayanır.
 
 ## Ne kadar saklanır
 - Telefonunuzdaki bilgiler: siz silene veya oyunu kaldırana kadar.
 - Kullanım istatistikleri: son oynadığınız tarihten sonra en fazla 14 ay ya da talebinizle biz silene kadar.
 - Çökme raporları: Google Firebase Crashlytics bunları 90 gün tutar, sonra silmeye başlar.
+- Reklam verileri: Google bunları kendi gizlilik politikasındaki süreler boyunca tutar. Sizinle bağlantılı bir kopyası bizde yoktur.
 - Satın alma kayıtları: satın aldıklarınızı sağlamak ve yasal yükümlülükleri yerine getirmek için gereken süre boyunca.
 - Destek e-postaları: talebinizi sonuçlandırmak için gereken süre boyunca.
 
@@ -154,7 +170,7 @@ Uygulamanın veri kullanımı değişirse bu sayfayı ve üstteki tarihi güncel
   terms: both({
     en: `# Terms of Use: Glowcrew
 
-Last updated: January 1, 2027
+Last updated: January 2, 2027
 
 Glowcrew is provided by Boa Apps Studio. By using the app you accept these terms.
 
@@ -164,8 +180,9 @@ Glowcrew is a single-player game for entertainment. The rivals in the arena are 
 ## Free game and optional purchases
 The game is free and the story can be finished without paying. Gold, chests and other rewards can be earned by playing.
 - The store shows the price before you confirm. No purchase is a subscription and none renews by itself.
-- **Bought once:** the First Shift pack, the Night Ticket, Overtime and Neon colours are paid once, have no end date and stay with the store account you bought them with. The restore option in the game's shop brings them back with the same store account. A purchase made on Google Play does not carry over to the App Store, or the other way round.
+- **Bought once:** the First Shift pack, the Night Ticket, Overtime, Neon colours and Remove ads are paid once, have no end date and stay with the store account you bought them with. The restore option in the game's shop brings them back with the same store account. A purchase made on Google Play does not carry over to the App Store, or the other way round.
 - **Bought again and again:** the tip packs are added to your progress when you buy them. They cannot be restored after you use them or delete your progress.
+- **Remove ads** turns off the full-screen ads after boss fights. Videos you choose to watch for a reward stay, because they start only when you tap them.
 - Chests are not sold for money, and no purchase contains one.
 - The store you bought from handles payments and refunds under its own terms. What you received may be taken back if a purchase is refunded.
 
@@ -187,7 +204,7 @@ The app is provided as is. To the extent the law allows, we are not liable for i
 If these terms change, we will update this page and the date above. Questions: support@boaappstudio.com`,
     tr: `# Kullanım Koşulları: Glowcrew
 
-Son güncelleme: 1 Ocak 2027
+Son güncelleme: 2 Ocak 2027
 
 Glowcrew'u Boa Apps Studio sunar. Uygulamayı kullanarak bu koşulları kabul edersiniz.
 
@@ -197,8 +214,9 @@ Glowcrew eğlence amaçlı, tek kişilik bir oyundur. Arenadaki rakipleri bilgis
 ## Ücretsiz oyun ve isteğe bağlı satın almalar
 Oyun ücretsizdir ve hikâye para ödemeden bitirilebilir. Altın, sandık ve diğer ödüller oynayarak kazanılabilir.
 - Fiyat, siz onaylamadan önce mağazada gösterilir. Hiçbir satın alma abonelik değildir ve kendiliğinden yenilenmez.
-- **Bir kez alınanlar:** İlk Vardiya paketi, Gece Bileti, Uzun mesai ve Neon renkleri bir kez ödenir, süresi dolmaz ve satın aldığınız mağaza hesabında kalır. Oyunun mağazasındaki geri yükleme seçeneği bunları aynı mağaza hesabıyla geri getirir. Google Play'den alınan App Store'da, App Store'dan alınan Google Play'de geçmez.
+- **Bir kez alınanlar:** İlk Vardiya paketi, Gece Bileti, Uzun mesai, Neon renkleri ve Reklamları kaldır bir kez ödenir, süresi dolmaz ve satın aldığınız mağaza hesabında kalır. Oyunun mağazasındaki geri yükleme seçeneği bunları aynı mağaza hesabıyla geri getirir. Google Play'den alınan App Store'da, App Store'dan alınan Google Play'de geçmez.
 - **Tekrar alınabilenler:** Bahşiş paketleri satın aldığınızda ilerlemenize eklenir. Kullandıktan ya da ilerlemenizi sildikten sonra geri yüklenemez.
+- **Reklamları kaldır**, patron savaşından sonraki tam ekran reklamları kapatır. Ödül için izlemeyi seçtiğiniz videolar kalır, çünkü yalnızca siz dokununca başlar.
 - Sandıklar parayla satılmaz ve hiçbir satın almanın içinde sandık yoktur.
 - Ödeme ve iadeleri satın aldığınız mağaza kendi koşullarına göre yürütür. İade edilen bir satın almayla gelenler geri alınabilir.
 
@@ -222,7 +240,7 @@ Koşullar değişirse bu sayfayı ve üstteki tarihi güncelleriz. Sorularınız
   deleteData: both({
     en: `# Delete your data: Glowcrew
 
-Last updated: January 1, 2027
+Last updated: January 2, 2027
 
 Glowcrew has no account, and we run no server that holds your progress. You can delete what is on your phone right away. For the records at Google Firebase and RevenueCat, write to us.
 
@@ -237,13 +255,21 @@ Turn them off in the game's settings to stop new records. Existing records are n
 - **Usage statistics** are linked to the random support ID at the bottom of the game's settings. Copy it before you uninstall the game and email it to support@boaappstudio.com with the subject "Glowcrew data deletion". Without this ID we cannot tell which records are yours.
 - **Crash reports** do not contain the support ID, so we cannot find the ones that came from your phone. Google Firebase Crashlytics keeps them for 90 days, then starts removing them.
 
+## Advertising data
+Ads come from Google AdMob. We hold no advertising data linked to you, so we cannot delete it for you.
+- **Android:** reset or delete the advertising ID in Settings > Google > Ads. The place of this menu can differ between phones.
+- **iPhone:** the game does not read the advertising identifier.
+- **Europe:** change your choice in the game under Settings, "Ad privacy options".
+
+You can see and manage what Google keeps at [My Ad Center](https://myadcenter.google.com).
+
 ## Purchase record
 To check purchases, the game keeps a record at RevenueCat under the same support ID. To have it deleted, email support@boaappstudio.com with the subject "Glowcrew data deletion" and include your support ID, or your store order number if you have one. Without either we may not be able to tell which record is yours.
 
 We will reply within 30 days. Records that the law requires us to keep may remain for as long as needed. Google and Apple keep your order history in their stores, and we cannot delete it. Having the record deleted is not a refund.`,
     tr: `# Verilerinizi silin: Glowcrew
 
-Son güncelleme: 1 Ocak 2027
+Son güncelleme: 2 Ocak 2027
 
 Glowcrew'da hesap yoktur, ilerlemenizi tutan bir sunucumuz da yoktur. Telefonunuzdakileri hemen silebilirsiniz. Google Firebase ve RevenueCat'teki kayıtlar için bize yazın.
 
@@ -257,6 +283,14 @@ Silinen ilerlemeyi biz geri getiremeyiz. Telefonunuzun kendi yedeğinde, Google'
 Yeni kayıt oluşmaması için oyunun ayarlarından kapatın. Var olan kayıtlar adınıza bağlı değildir.
 - **Kullanım istatistikleri**, oyunun ayarlarının altında görünen rastgele destek kimliğine bağlıdır. Oyunu kaldırmadan önce bu kimliği kopyalayın ve "Glowcrew veri silme" konusuyla support@boaappstudio.com adresine gönderin. Bu kimlik olmadan hangi kayıtların size ait olduğunu bulamayız.
 - **Çökme raporları** destek kimliğini içermez, bu yüzden sizin telefonunuzdan gelenleri bulamayız. Google Firebase Crashlytics bunları 90 gün tutar, sonra silmeye başlar.
+
+## Reklam verileri
+Reklamlar Google AdMob'dan gelir. Bizde sizinle bağlantılı reklam verisi olmadığı için bunu sizin adınıza silemeyiz.
+- **Android:** Reklam kimliğini Ayarlar > Google > Reklamlar bölümünden sıfırlayın veya silin. Bu menünün yeri telefona göre değişebilir.
+- **iPhone:** Oyun reklam kimliğini okumaz.
+- **Avrupa:** Seçiminizi oyunda Ayarlar bölümündeki "Reklam gizliliği seçenekleri"nden değiştirin.
+
+Google'ın tuttuklarını [Reklam Merkezim](https://myadcenter.google.com) sayfasında görüp yönetebilirsiniz.
 
 ## Satın alma kaydı
 Oyun, satın almaları denetlemek için RevenueCat'te aynı destek kimliğiyle bir kayıt tutar. Bu kaydı sildirmek için support@boaappstudio.com adresine "Glowcrew veri silme" konulu bir e-posta gönderin ve destek kimliğinizi ya da varsa mağaza sipariş numaranızı ekleyin. İkisi de yoksa hangi kaydın size ait olduğunu bulamayabiliriz.
@@ -279,10 +313,10 @@ export const glowcrewTr: Partial<AppData> = {
   tagline: "Neon çiz. Hayalet yakala. Şehri aydınlat.",
   description:
     "Glowcrew, çizerek oynadığın bir idle RPG. Hayaletleri neon bir çizgiyle çembere al, patlasınlar. Kendi neon tabelanı tasarla, senin için savaşsın. Gece vardiyası ekibin sen yokken de kazanmaya devam eder.",
-  monetization: "Ücretsiz • isteğe bağlı satın alma",
+  monetization: "Ücretsiz • reklamlı • isteğe bağlı satın alma",
   monetizationNote:
-    "Oyun ücretsizdir ve hikâyeyi para ödemeden bitirebilirsin. Mağazada bahşiş, sen yokken daha uzun vardiya, neon renkleri ve ikinci bir ödül sırası açan Gece Bileti satılır. Hiçbiri abonelik değildir.",
-  adNote: "Reklam ve parayla satılan şans kutusu yoktur.",
+    "Oyun ücretsizdir ve hikâyeyi para ödemeden bitirebilirsin. Mağazada bahşiş, sen yokken daha uzun vardiya, neon renkleri ve ikinci bir ödül sırası açan Gece Bileti ve reklamları kaldırma satılır. Hiçbiri abonelik değildir.",
+  adNote: "Savaşın ortasında reklam ve parayla satılan şans kutusu yoktur. Patron savaşından sonra arada bir çıkan reklamları tek bir ödemeyle kaldırabilirsin.",
   features: [
     "Parmağınla çember ve çizgi çizerek savaş",
     "Kendi neon tabelanı tasarla, savaşa katılsın",
@@ -293,11 +327,11 @@ export const glowcrewTr: Partial<AppData> = {
     "Ekibin sen yokken 8 saate kadar kazanır",
     "Yendiğin her patrondan sonra ekibin için seçtiğin bir güç kartı",
   ],
-  lastUpdated: "1 Ocak 2027",
+  lastUpdated: "2 Ocak 2027",
   faqs: [
     {
       question: "İnternetsiz oynanır mı?",
-      answer: "Evet. Savaşlar, hikâye ve arena internetsiz çalışır. İnternet yalnızca bir şey satın alırken ya da satın aldığını geri yüklerken gerekir.",
+      answer: "Evet. Savaşlar, hikâye ve arena internetsiz çalışır. İnternet yalnızca bir şey satın alırken, satın aldığını geri yüklerken ya da ödül için video izlerken gerekir.",
     },
     {
       question: "Gerçek kişilere karşı mı oynuyorum?",

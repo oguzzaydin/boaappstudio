@@ -28,7 +28,9 @@ function slugify(heading: string) {
 }
 
 function Marked({ text }: { text: string }) {
-    return text.split(/(\*\*[^*]+\*\*|`[^`]+`|support@boaappstudio\.com)/).map((part, index) => {
+    return text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https:[^)]+\)|support@boaappstudio\.com)/).map((part, index) => {
+        const link = part.match(/^\[([^\]]+)\]\((https:[^)]+)\)$/);
+        if (link) return <a key={index} href={link[2]} className="font-semibold text-boa underline underline-offset-4">{link[1]}</a>;
         if (part.startsWith("**")) return <strong key={index} className="text-ink">{part.slice(2, -2)}</strong>;
         if (part.startsWith("`")) return <span key={index} className="break-words font-semibold">{part.slice(1, -1)}</span>;
         if (part.includes("@")) return <a key={index} href={`mailto:${part}`} className="font-semibold text-boa underline underline-offset-4">{part}</a>;
