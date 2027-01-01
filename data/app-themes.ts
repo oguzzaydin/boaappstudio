@@ -193,6 +193,37 @@ export const appThemes: Record<string, AppTheme> = {
       ],
     },
   },
+  glowcrew: {
+    shortName: "Glowcrew",
+    line: "A game where you draw neon with your finger to catch ghosts and light the street again.",
+    tr: { shortName: "Glowcrew", line: "Parmağınla neon çizip hayaletleri yakaladığın, sokağın ışıklarını geri getirdiğin oyun." },
+    bg: "#9fe8cf",
+    fg: "#12332f",
+    ink: "#12332f",
+    band: "#9fe8cf",
+    loop: {
+      folder: "/screenshots/glowcrew/{locale}",
+      size: [500, 1087],
+      frames: [
+        { alt: { en: "A neon loop closes around the ghosts.", tr: "Neon çember hayaletlerin çevresinde kapanıyor." } },
+        { tap: [50, 82], alt: { en: "A neon star is drawn. Tap Hang the sign.", tr: "Neon bir yıldız çizildi. Tabelayı as düğmesine dokunuluyor." } },
+        { tap: [30, 97], alt: { en: "The crew and the neon fight a boss in Tokyo.", tr: "Ekip ve neon, Tokyo’da bir patronla savaşıyor." } },
+        { alt: { en: "The crew of five and their levels.", tr: "Beş kişilik ekip ve seviyeleri." } },
+      ],
+    },
+    steps: {
+      en: [
+        { title: "Circle the ghosts", text: "Draw a loop with your finger. Every ghost inside it bursts." },
+        { title: "Draw your own sign", text: "A star, a letter, a cat. Whatever you draw fights for you." },
+        { title: "Put the phone down", text: "Your crew keeps working. The tips are waiting when you come back." },
+      ],
+      tr: [
+        { title: "Hayaletleri çembere al", text: "Parmağınla çevrelerine bir çember çiz. İçinde kalan hepsi patlar." },
+        { title: "Kendi tabelanı çiz", text: "Yıldız, harf, kedi. Ne çizersen senin için savaşır." },
+        { title: "Telefonu bırak", text: "Ekibin çalışmaya devam eder. Döndüğünde bahşişler seni bekler." },
+      ],
+    },
+  },
   kasetro: {
     shortName: "Kasetro",
     line: "Turns your Android home screen into a cassette player. Your apps become small tapes.",

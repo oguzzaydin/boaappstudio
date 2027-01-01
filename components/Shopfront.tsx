@@ -25,6 +25,7 @@ export default function Shopfront({ shop, name, locale, index = 0, roof, soon, c
     "--wall": shop.wall,
     "--sign": shop.sign,
     "--back": shop.back,
+    ...(shop.awning ? { "--awning-1": shop.awning[0], "--awning-2": shop.awning[1] } : {}),
     "--name": `${Math.min(13.5, 178 / name.length)}cqw`,
     "--wait": `${(index % 7) * -1.7}s`,
   } as CSSProperties;

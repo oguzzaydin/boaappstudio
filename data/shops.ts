@@ -9,6 +9,8 @@ export interface Shop {
   /** Colour of the building, and of the name and the awning on it. */
   wall: string;
   sign: string;
+  /** Two stripes of the awning, if they are not the colours of the sign and the wall. */
+  awning?: [string, string];
   /** Colour behind the things in the window. */
   back: string;
   /** What stands in the window. Without it, the app icon does. */
@@ -90,6 +92,20 @@ export const shops: Record<string, Shop> = {
     stand: [
       { src: "/shops/ciltara/books-{locale}.webp", style: { width: "24%", left: "1.5%", bottom: 0 } },
       { src: "/shops/ciltara/stack-{locale}.webp", style: { width: "25%", right: "1%", bottom: 0 } },
+    ],
+  },
+  glowcrew: {
+    wall: "#9fe8cf",
+    sign: "#12332f",
+    awning: ["#e5392f", "#fff3dc"],
+    back: "#b9f2de",
+    art: [{ src: "/shops/glowcrew/street.svg", style: { width: "100%", left: 0, bottom: 0 } }],
+    screen: "/shops/glowcrew/screen-{locale}.webp",
+    stand: [
+      { src: "/shops/glowcrew/fog.svg", style: { width: "21%", left: "1%", top: "9%", rotate: "-6deg" } },
+      { src: "/shops/glowcrew/bat.svg", style: { width: "20%", right: "1.5%", top: "12%", rotate: "6deg" } },
+      { src: "/shops/glowcrew/courier.svg", style: { width: "22%", left: 0, bottom: 0 } },
+      { src: "/shops/glowcrew/nurse.svg", style: { width: "22%", right: 0, bottom: 0 } },
     ],
   },
   kasetro: {

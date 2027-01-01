@@ -1192,6 +1192,73 @@ export const apps: AppData[] = [
       }
     ]
   },
+  {
+    id: "glowcrew",
+    name: "Glowcrew: Idle RPG",
+    tagline: "Draw neon. Catch ghosts. Light the city.",
+    description: "Glowcrew is an idle RPG you play by drawing. Circle the ghosts with a neon line and they burst. Design your own neon sign and it fights for you. Your night shift crew keeps earning while you are away.",
+    version: "1.0.0",
+    icon: "/icons/glowcrew.png",
+    screenshots: ["circle", "sign", "boss", "crew", "arena", "trail"].map((name) => `/screenshots/glowcrew/en/${name}.webp`),
+    screenshotAlts: [
+      "A red neon loop drawn around a crowd of ghosts on a street in Mexico City.",
+      "The drawing board with a blue neon star, five colors and the Hang the sign button.",
+      "The crew fights Kasa-obake, a giant umbrella ghost, in Tokyo.",
+      "The crew of five on a street in Istanbul: courier, nurse, guard, baker and taxi driver, each with a level.",
+      "An arena fight: your crew against the crew of a computer rival.",
+      "The trail of lights: Mexico City, Tokyo and Istanbul, with a clue from each boss.",
+    ],
+    ogImage: "/og/glowcrew.jpg",
+    ogImageAlt: "The word Glowcrew next to three ghosts inside a neon loop.",
+    ogImageWidth: 1024,
+    ogImageHeight: 500,
+    storeLinks: {
+      appStore: "#"
+    },
+    monetization: "Free • optional purchases",
+    monetizationNote: "The game is free, and you can finish the story without paying. The shop sells tips, longer shifts while you are away, neon colors, and a Night Ticket with a second row of rewards. None of them is a subscription.",
+    adNote: "There are no ads and no loot boxes for money.",
+    privacyPolicy: "/apps/glowcrew/privacy",
+    termsUrl: "/apps/glowcrew/terms",
+    deleteDataUrl: "/apps/glowcrew/delete-data",
+    packageName: "com.boaapps.glowcrew",
+    applicationCategory: "GameApplication",
+    operatingSystem: "ANDROID",
+    locales: ["en", "tr"],
+    features: [
+      "Draw loops and lines with your finger to fight",
+      "Design your own neon sign, and it joins the fight",
+      "A crew of five night workers: courier, nurse, guard, baker, and taxi driver",
+      "15 chapters in Mexico City, Tokyo, and Istanbul",
+      "A boss at the end of each city, and a clue about who took the lights",
+      "An arena with 49 computer rivals",
+      "Your crew earns for up to 8 hours while you are away",
+      "A power card of your choice for the crew after each boss"
+    ],
+    lastUpdated: "January 1, 2027",
+    faqs: [
+      {
+        question: "Can I play without internet?",
+        answer: "Yes. The fights, the story, and the arena work offline. You need internet only to buy something or restore a purchase."
+      },
+      {
+        question: "Do I play against real people?",
+        answer: "No. All 49 rivals in the arena are played by the computer. There is no chat and no account."
+      },
+      {
+        question: "Is it free?",
+        answer: "Yes. The whole story can be finished without paying. Purchases are optional, and the store shows the price before you confirm."
+      },
+      {
+        question: "When can I download it?",
+        answer: "It is not out yet. We are preparing it for Google Play and the App Store. The store links will appear on this page."
+      },
+      {
+        question: "What happens when I change phones?",
+        answer: "Your progress is kept on your phone, not on a server of ours. It moves to a new phone only if your phone’s own backup brings it along. Purchases other than tip packs can be restored with the same store account."
+      }
+    ]
+  },
 
   // {
   //   id: "fake-low-battery",
