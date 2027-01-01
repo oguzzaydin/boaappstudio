@@ -18,12 +18,12 @@ const meta = {
     en: {
         title: "Privacy Policy: Kasetro",
         description:
-            "How Kasetro handles data: no account, what stays only on your phone, notification and calendar access, usage statistics only if you say yes, ads you choose to watch, and the optional Kasetro Pack.",
+            "How Kasetro handles data: no account, what stays only on your phone, notification and calendar access, usage statistics and crash reports only if you say yes, ads you choose to watch, and the optional Kasetro Pack.",
     },
     tr: {
         title: "Gizlilik Politikası: Kasetro",
         description:
-            "Kasetro verileri nasıl işler: hesap yok, yalnızca telefonda kalanlar, bildirim ve takvim izni, yalnızca evet dersen kullanım sayıları, kendi seçtiğin reklamlar ve isteğe bağlı Kasetro Paketi.",
+            "Kasetro verileri nasıl işler: hesap yok, yalnızca telefonda kalanlar, bildirim ve takvim izni, yalnızca evet dersen kullanım sayıları ve çökme raporları, kendi seçtiğin reklamlar ve isteğe bağlı Kasetro Paketi.",
     },
 };
 
