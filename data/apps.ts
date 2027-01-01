@@ -770,8 +770,8 @@ export const apps: AppData[] = [
     ],
     lastUpdated: "December 28, 2026",
     collectionLimits: "The names of your apps, your searches, your label text, and your settings stay on your phone and are not sent to Boa Apps Studio. There is no account and no server. The app does not request access to your location, contacts, microphone, camera, or photos. Notification access and the calendar are optional.",
-    dataUsageNote: "The names of your apps and what you write stay on your phone, and there is no account. Google AdMob is used for ads you choose to watch, Google Firebase for usage counts if you say yes, and RevenueCat to validate the pack.",
-    advertisingIntro: "Ads run only if you choose to watch a video, and usage counts only if you say yes. The names of your apps and what you write are not sent to these services.",
+    dataUsageNote: "The names of your apps and what you write stay on your phone, and there is no account. Google AdMob is used for ads you choose to watch, Google Firebase for usage counts and crash reports if you say yes, and RevenueCat to validate the pack.",
+    advertisingIntro: "Ads run only if you choose to watch a video, and usage counts and crash reports only if you say yes. The names of your apps and what you write are not sent to these services.",
     advertisingServices: [
       {
         name: "Google AdMob",
@@ -782,6 +782,10 @@ export const apps: AppData[] = [
       {
         name: "Google Firebase Analytics",
         description: "Processes which features are used, technical details such as device type and country, and a random installation ID. It does not run in any country before you say yes."
+      },
+      {
+        name: "Google Firebase Crashlytics",
+        description: "If Kasetro crashes, processes the kind of the error, its place in the code, the phone's model and Android version, and a random installation ID. The text of error messages is not sent. It does not run before you say yes."
       }
     ],
     childrenPrivacyNote: "Kasetro is not directed at children under 13, and we do not knowingly collect personal data from them. If you believe a child has given us personal data, contact us and we will help delete it. We do not sell personal data.",
@@ -801,7 +805,7 @@ export const apps: AppData[] = [
       {
         icon: "Lock",
         title: "You Are Asked First",
-        description: "Usage counts stay off until you say yes. You see an ad only if you choose to watch one.",
+        description: "Usage counts and crash reports stay off until you say yes. You see an ad only if you choose to watch one.",
         color: "purple"
       }
     ],
@@ -813,8 +817,8 @@ export const apps: AppData[] = [
       },
       {
         icon: "BarChart",
-        title: "Usage counts",
-        description: "If you say yes, Google Firebase Analytics processes feature usage and an installation ID. You can turn it off in Settings."
+        title: "Usage counts and crash reports",
+        description: "If you say yes, Google Firebase Analytics processes feature usage and an installation ID, and Crashlytics processes crash reports. You can turn it off in Settings."
       },
       {
         icon: "Eye",

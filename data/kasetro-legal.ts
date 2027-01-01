@@ -2,7 +2,7 @@ import type { AppData } from "./apps";
 import type { LegalBlock, LegalDoc, LegalLocale } from "./rollbye-legal";
 
 export const KASETRO_APP_ID = "kasetro";
-export const KASETRO_UPDATED = "2026-12-28";
+export const KASETRO_UPDATED = "2027-01-01";
 
 export const kasetroLegalPaths = {
   app: "/apps/kasetro",
@@ -69,9 +69,10 @@ export const kasetroPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       ],
     },
     {
-      heading: "Usage statistics, only if you say yes",
+      heading: "Usage statistics and crash reports, only if you say yes",
       paragraphs: [
-        "Kasetro asks whether it may count how it is used. It stays off until you say yes, in every country. If you agree, Google Firebase Analytics processes which features are used, technical details such as device type and country, and a random ID of the app installation. The names of your apps, your searches, notifications, songs, calendar, and label text are never included. You can turn it off in Settings at any time.",
+        "Kasetro asks whether it may count how it is used and report crashes. It stays off until you say yes, in every country. If you agree, Google Firebase Analytics processes which features are used, technical details such as device type and country, and a random ID of the app installation. The names of your apps, your searches, notifications, songs, calendar, and label text are never included. You can turn it off in Settings at any time.",
+        "With the same permission, if Kasetro crashes, Google Firebase Crashlytics receives the kind of the error, its place in the code, the phone's model and Android version, the phone's state at that moment (such as free memory), and a random installation ID. The text of error messages is removed before sending, because it can contain the name of an app. Crash reports start with version 1.0.2.",
       ],
     },
     {
@@ -131,9 +132,10 @@ export const kasetroPrivacySections: Record<LegalLocale, LegalBlock[]> = {
       ],
     },
     {
-      heading: "Kullanım sayıları, yalnızca evet derseniz",
+      heading: "Kullanım sayıları ve çökme raporları, yalnızca evet derseniz",
       paragraphs: [
-        "Kasetro, nasıl kullanıldığını sayıp sayamayacağını size sorar. Hangi ülkede olursanız olun, siz evet diyene kadar kapalı kalır. Kabul ederseniz Google Firebase Analytics; hangi özelliklerin kullanıldığını, cihaz türü ve ülke gibi teknik bilgileri ve uygulama kurulumuna ait rastgele bir kimliği işler. Uygulamalarınızın adları, aramalarınız, bildirimleriniz, şarkılarınız, takviminiz ve etiket yazınız hiçbir zaman dahil edilmez. Ayarlar’dan istediğiniz zaman kapatabilirsiniz.",
+        "Kasetro, nasıl kullanıldığını sayıp sayamayacağını ve çökmeleri bildirip bildiremeyeceğini size sorar. Hangi ülkede olursanız olun, siz evet diyene kadar kapalı kalır. Kabul ederseniz Google Firebase Analytics; hangi özelliklerin kullanıldığını, cihaz türü ve ülke gibi teknik bilgileri ve uygulama kurulumuna ait rastgele bir kimliği işler. Uygulamalarınızın adları, aramalarınız, bildirimleriniz, şarkılarınız, takviminiz ve etiket yazınız hiçbir zaman dahil edilmez. Ayarlar’dan istediğiniz zaman kapatabilirsiniz.",
+        "Aynı izinle, Kasetro çökerse Google Firebase Crashlytics hatanın türünü, koddaki yerini, telefonun modelini ve Android sürümünü, telefonun o anki durumunu (boş bellek gibi) ve rastgele bir kurulum kimliğini alır. Hata mesajlarının metni gönderilmeden önce silinir, çünkü içinde bir uygulamanın adı geçebilir. Çökme raporları 1.0.2 sürümüyle başlar.",
       ],
     },
     {
@@ -259,9 +261,9 @@ export const kasetroDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         ],
       },
       {
-        heading: "4. Usage statistics",
+        heading: "4. Usage statistics and crash reports",
         paragraphs: [
-          "Usage statistics are collected only if you said yes. Turn off “Usage counts” in Settings to stop them. This also resets the random installation ID on your phone. The records are linked only to that ID, not to your name. To ask about deleting existing records, use the email address below.",
+          "Usage statistics and crash reports are collected only if you said yes. Turn off “Counts and crash reports” in Settings (“Usage counts” before version 1.0.2) to stop them. Crash reports that are still on your phone are deleted then. This also resets the random installation ID on your phone. The records are linked only to that ID, not to your name. To ask about deleting existing records, use the email address below.",
         ],
       },
       {
@@ -312,9 +314,9 @@ export const kasetroDeleteDataDocs: Record<LegalLocale, LegalDoc> = {
         ],
       },
       {
-        heading: "4. Kullanım sayıları",
+        heading: "4. Kullanım sayıları ve çökme raporları",
         paragraphs: [
-          "Kullanım sayıları yalnızca evet dediyseniz toplanır. Durdurmak için Ayarlar’da “Kullanım sayıları” seçeneğini kapatın. Bu, telefonunuzdaki rastgele kurulum kimliğini de sıfırlar. Kayıtlar adınıza değil, yalnızca bu kimliğe bağlıdır. Var olan kayıtların silinmesini sormak için aşağıdaki e-posta adresini kullanın.",
+          "Kullanım sayıları ve çökme raporları yalnızca evet dediyseniz toplanır. Durdurmak için Ayarlar’da “Kullanım sayıları ve çökme raporları” seçeneğini (1.0.2 öncesinde “Kullanım sayıları”) kapatın. Telefonda bekleyen çökme raporları da o zaman silinir. Bu, telefonunuzdaki rastgele kurulum kimliğini de sıfırlar. Kayıtlar adınıza değil, yalnızca bu kimliğe bağlıdır. Var olan kayıtların silinmesini sormak için aşağıdaki e-posta adresini kullanın.",
         ],
       },
       {
@@ -372,9 +374,9 @@ export const kasetroTr: Partial<AppData> = {
   collectionLimits:
     "Uygulamalarınızın adları, aramalarınız, etiket yazınız ve ayarlarınız telefonunuzda kalır ve Boa Apps Studio’ya gönderilmez. Hesap ve sunucu yoktur. Uygulama konum, rehber, mikrofon, kamera veya fotoğraf erişimi istemez. Bildirim erişimi ve takvim isteğe bağlıdır.",
   dataUsageNote:
-    "Uygulamalarının adları ve yazdıkların telefonunda kalır; hesap yoktur. İzlemeyi seçtiğin reklamlar için Google AdMob, evet dersen kullanım sayıları için Google Firebase, paket doğrulaması için RevenueCat kullanılır.",
+    "Uygulamalarının adları ve yazdıkların telefonunda kalır; hesap yoktur. İzlemeyi seçtiğin reklamlar için Google AdMob, evet dersen kullanım sayıları ve çökme raporları için Google Firebase, paket doğrulaması için RevenueCat kullanılır.",
   advertisingIntro:
-    "Reklam yalnızca siz bir video izlemeyi seçerseniz, kullanım sayıları ise yalnızca evet derseniz çalışır. Uygulamalarınızın adları ve yazdıklarınız bu hizmetlere gönderilmez.",
+    "Reklam yalnızca siz bir video izlemeyi seçerseniz, kullanım sayıları ve çökme raporları ise yalnızca evet derseniz çalışır. Uygulamalarınızın adları ve yazdıklarınız bu hizmetlere gönderilmez.",
   advertisingServices: [
     {
       name: "Google AdMob",
@@ -387,6 +389,11 @@ export const kasetroTr: Partial<AppData> = {
       name: "Google Firebase Analytics",
       description:
         "Hangi özelliklerin kullanıldığını, cihaz türü ve ülke gibi teknik bilgileri ve rastgele bir kurulum kimliğini işler. Siz evet demeden hiçbir ülkede çalışmaz.",
+    },
+    {
+      name: "Google Firebase Crashlytics",
+      description:
+        "Kasetro çökerse hatanın türünü, koddaki yerini, telefonun modelini, Android sürümünü ve rastgele bir kurulum kimliğini işler. Hata mesajlarının metni gönderilmez. Siz evet demeden çalışmaz.",
     },
   ],
   childrenPrivacyNote:
@@ -402,7 +409,7 @@ export const kasetroTr: Partial<AppData> = {
     {
       icon: "Lock",
       title: "Önce sana sorulur",
-      description: "Kullanım sayıları sen evet diyene kadar kapalıdır. Reklamı ancak kendin seçersen izlersin.",
+      description: "Kullanım sayıları ve çökme raporları sen evet diyene kadar kapalıdır. Reklamı ancak kendin seçersen izlersin.",
       color: "purple",
     },
   ],
@@ -415,9 +422,9 @@ export const kasetroTr: Partial<AppData> = {
     },
     {
       icon: "BarChart",
-      title: "Kullanım sayıları",
+      title: "Kullanım sayıları ve çökme raporları",
       description:
-        "Evet derseniz Google Firebase Analytics özellik kullanımını ve bir kurulum kimliğini işler. Ayarlar’dan kapatabilirsiniz.",
+        "Evet derseniz Google Firebase Analytics özellik kullanımını ve bir kurulum kimliğini, Crashlytics ise çökme raporlarını işler. Ayarlar’dan kapatabilirsiniz.",
     },
     {
       icon: "Eye",
