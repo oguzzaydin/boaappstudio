@@ -193,6 +193,27 @@ export const appThemes: Record<string, AppTheme> = {
       ],
     },
   },
+  glowcrew: {
+    shortName: "Glowcrew",
+    line: "A game where you draw neon with your finger to catch ghosts and light the street again.",
+    tr: { shortName: "Glowcrew", line: "Parmağınla neon çizip hayaletleri yakaladığın, sokağın ışıklarını geri getirdiğin oyun." },
+    bg: "#dcef3f",
+    fg: "#171a2b",
+    ink: "#171a2b",
+    band: "#dcef3f",
+    steps: {
+      en: [
+        { title: "Circle the ghosts", text: "Draw a loop with your finger. Every ghost inside it bursts." },
+        { title: "Draw your own sign", text: "A star, a letter, a cat. Whatever you draw fights for you." },
+        { title: "Put the phone down", text: "Your crew keeps working. The tips are waiting when you come back." },
+      ],
+      tr: [
+        { title: "Hayaletleri çembere al", text: "Parmağınla çevrelerine bir çember çiz. İçinde kalan hepsi patlar." },
+        { title: "Kendi tabelanı çiz", text: "Yıldız, harf, kedi. Ne çizersen senin için savaşır." },
+        { title: "Telefonu bırak", text: "Ekibin çalışmaya devam eder. Döndüğünde bahşişler seni bekler." },
+      ],
+    },
+  },
   kasetro: {
     shortName: "Kasetro",
     line: "Turns your Android home screen into a cassette player. Your apps become small tapes.",

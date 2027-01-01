@@ -9,6 +9,7 @@ export const needs: Record<string, Record<LegalLocale, string>> = {
   sanayuruyorum: { en: "I miss someone", tr: "Birini özledim" },
   "cengel-bulmaca": { en: "I want a real Turkish crossword", tr: "Gazete bulmacası çözmek istiyorum" },
   kasetro: { en: "My home screen is boring", tr: "Ana ekranım çok sıkıcı" },
+  glowcrew: { en: "I want a game that plays on without me", tr: "Ben yokken de süren bir oyun istiyorum" },
   ciltara: { en: "Do I already have this book?", tr: "Bu kitap bende var mıydı?" },
 };
 

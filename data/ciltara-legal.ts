@@ -282,7 +282,8 @@ function parse(text: string): LegalDoc {
   };
 }
 
-const both = (text: Record<LegalLocale, string>) => ({ en: parse(text.en), tr: parse(text.tr) });
+/** Also used by data/glowcrew-legal.ts. */
+export const both = (text: Record<LegalLocale, string>) => ({ en: parse(text.en), tr: parse(text.tr) });
 
 export const ciltaraDocs = {
   privacy: both(texts.privacy),

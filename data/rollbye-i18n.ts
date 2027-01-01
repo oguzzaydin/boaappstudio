@@ -4,6 +4,7 @@ import { FIC_APP_ID, fakeIncomingCallTr } from "./fakeincomingcall-legal";
 import { CENGEL_APP_ID, cengelTr } from "./cengel-bulmaca-legal";
 import { DOZELUMP_APP_ID, dozelumpTr } from "./lumpalarm-legal";
 import { CILTARA_APP_ID, ciltaraTr } from "./ciltara-legal";
+import { GLOWCREW_APP_ID, glowcrewTr } from "./glowcrew-legal";
 import { KASETRO_APP_ID, kasetroTr } from "./kasetro-legal";
 import { OUTDEX_APP_ID, outdexTr } from "./outdex-legal";
 import { SY_APP_ID, syTr } from "./sanayuruyorum-legal";
@@ -174,6 +175,9 @@ export function applyAppLocale(app: AppData, locale: LegalLocale): AppData {
   }
   if (locale === "tr" && app.id === CILTARA_APP_ID) {
     return { ...app, ...ciltaraTr };
+  }
+  if (locale === "tr" && app.id === GLOWCREW_APP_ID) {
+    return { ...app, ...glowcrewTr };
   }
   if (locale === "tr" && app.id === OUTDEX_APP_ID) {
     return { ...app, ...outdexTr };

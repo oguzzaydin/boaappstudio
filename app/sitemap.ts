@@ -4,6 +4,7 @@ import { CENGEL_APP_ID, CENGEL_UPDATED } from "@/data/cengel-bulmaca-legal";
 import { FIC_APP_ID, FIC_UPDATED } from "@/data/fakeincomingcall-legal";
 import { KASETRO_APP_ID, KASETRO_UPDATED } from "@/data/kasetro-legal";
 import { CILTARA_APP_ID, CILTARA_UPDATED } from "@/data/ciltara-legal";
+import { GLOWCREW_APP_ID, GLOWCREW_UPDATED } from "@/data/glowcrew-legal";
 import { DOZELUMP_APP_ID, DOZELUMP_UPDATED } from "@/data/lumpalarm-legal";
 import { OUTDEX_APP_ID, OUTDEX_UPDATED } from "@/data/outdex-legal";
 import { SY_APP_ID, SY_UPDATED } from "@/data/sanayuruyorum-legal";
@@ -18,6 +19,7 @@ const legalUpdated: Record<string, string> = {
     [DOZELUMP_APP_ID]: DOZELUMP_UPDATED,
     [KASETRO_APP_ID]: KASETRO_UPDATED,
     [CILTARA_APP_ID]: CILTARA_UPDATED,
+    [GLOWCREW_APP_ID]: GLOWCREW_UPDATED,
 };
 
 /** One entry for each language, and each one lists both. */

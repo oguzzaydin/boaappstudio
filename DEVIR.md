@@ -78,6 +78,8 @@ Kullanıcı pembeyi ve genel renkleri beğenmedi, uygulama sayfalarının tanıt
 
 - Ciltara eklendi: yasal sayfalar 28 Aralık 2026'da yayında, metinler `data/ciltara-legal.ts` içinde ve uygulamanın `docs/web/` taslaklarıyla aynı kalmalı. Dükkânı ve sayfası `data/pitch/ciltara.ts`, görseller Ciltara'nın mağaza ekranları ve kendi kitap çizimleri.
 
+- Glowcrew (oyun) eklendi: `data/glowcrew-legal.ts`, `data/pitch/glowcrew.ts`, denenebilir oyun `components/GlowcrewDemo.tsx`, çizimler oyunun kendi `art.js` dosyasından (`public/shops/glowcrew`). Mağazada değil, mağaza bağlantısı yok. İlk sürüm 15 bölüm ve 3 şehir, arena rakipleri bilgisayar. Eksik: gerçek ekran görüntüleri (`screenshots`, `loop`, vitrindeki `screen`), son ikon, paylaşım görseli ve gizlilik metninin yayın sürümüyle karşılaştırılması
+
 ## Kalan işler
 
 `main` alındı, çakışma yok. Yılan küçüldü, destek adresi her yerde support@boaappstudio.com oldu. Bu yüzden karşılaştırmada e-posta satırları da değişmiş görünür.

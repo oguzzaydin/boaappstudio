@@ -92,6 +92,18 @@ export const shops: Record<string, Shop> = {
       { src: "/shops/ciltara/stack-{locale}.webp", style: { width: "25%", right: "1%", bottom: 0 } },
     ],
   },
+  glowcrew: {
+    wall: "#dcef3f",
+    sign: "#171a2b",
+    back: "#1b2033",
+    art: [{ src: "/shops/glowcrew/street.svg", style: { width: "100%", left: 0, bottom: 0 } }],
+    stand: [
+      { src: "/shops/glowcrew/fog.svg", style: { width: "25%", left: "1%", top: "9%", rotate: "-6deg" } },
+      { src: "/shops/glowcrew/bat.svg", style: { width: "24%", right: "1.5%", top: "12%", rotate: "6deg" } },
+      { src: "/shops/glowcrew/courier.svg", style: { width: "28%", left: 0, bottom: 0 } },
+      { src: "/shops/glowcrew/nurse.svg", style: { width: "26%", right: 0, bottom: 0 } },
+    ],
+  },
   kasetro: {
     wall: "#c9341f",
     sign: "#ffe3b0",

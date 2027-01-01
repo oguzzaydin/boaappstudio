@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Glowcrew from "@/components/GlowcrewDemo";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import type { LegalLocale } from "@/data/rollbye-legal";
 
@@ -575,6 +576,7 @@ const demos: Record<string, (props: DemoProps) => ReactNode> = {
   lumpalarm: Dozelump,
   kasetro: Kasetro,
   ciltara: Ciltara,
+  glowcrew: Glowcrew,
 };
 
 export function hasDemo(id: string): boolean {
